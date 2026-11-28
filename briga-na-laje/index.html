@@ -141,15 +141,32 @@ kbd{display:inline-block;min-width:22px;padding:3px 6px;border-radius:5px;backgr
 @keyframes pulse{to{transform:scale(1.08)}}
 
 @media (max-width:760px){
-  .roster{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .overlay{background:rgba(21,15,36,.9)}
-  .keys{grid-template-columns:minmax(0,1fr)}
+  body:not(.rotated) .roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:not(.rotated) .overlay{background:rgba(21,15,36,.9)}
+  body:not(.rotated) .keys{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-height:480px){
-  .logo span{font-size:44px}
-  .panel{gap:12px}
-  .card .ds{display:none}
-}
+/* Celular em pé: gira o jogo 90° para jogar deitado, mesmo com a rotação automática travada */
+body.rotated{padding:0}
+body.rotated #app{position:fixed;top:0;left:var(--vw,100vw);width:var(--vh,100vh);height:var(--vw,100vw);
+  transform-origin:0 0;transform:rotate(90deg);box-sizing:border-box;
+  padding:8px max(12px,env(safe-area-inset-bottom,0px)) 8px max(12px,env(safe-area-inset-top,0px))}
+body.rotated .overlay{padding-left:max(20px,env(safe-area-inset-top,0px));padding-right:max(20px,env(safe-area-inset-bottom,0px))}
+body.rotated #touch{padding-left:max(14px,env(safe-area-inset-top,0px));padding-right:max(14px,env(safe-area-inset-bottom,0px))}
+/* Tela baixa (celular deitado): menus compactos para caber sem rolar */
+body.short .logo{flex-direction:row;align-items:baseline;gap:12px;transform:rotate(-2deg)}
+body.short .logo span{font-size:40px}
+body.short .logo span.small{font-size:16px;margin:0}
+body.short .panel{gap:10px}
+body.short .lead,body.short .card .ds,body.short .stats,body.short #selHint{display:none}
+body.short .btn{padding:10px 16px 9px;font-size:17px}
+body.short .btn.ghost{padding:8px 14px;font-size:14px}
+body.short h2{font-size:24px}
+body.short .card{padding:8px 8px 10px}
+body.short .card .nm{font-size:16px}
+body.short .card canvas{aspect-ratio:16/11;object-fit:cover}
+body.short #resultPortrait{width:120px;height:105px}
+body.short .result-name{font-size:36px}
+body.short details.controls{padding-top:8px}
 @media (prefers-reduced-motion:reduce){
   .btn,.card{transition:none}
   #tbtns button.x.ready{animation:none}
@@ -437,7 +454,8 @@ const NOINPUT={l:false,r:false,u:false,d:false,pP:false,kP:false,sP:false};
   const dp=$('dpad'),cells={u:dp.querySelector('.u'),d:dp.querySelector('.d'),l:dp.querySelector('.l'),r:dp.querySelector('.r')};
   let pid=null;
   function setDir(x,y){
-    const r=dp.getBoundingClientRect();const dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2);const t=r.width*.16;
+    const r=dp.getBoundingClientRect();let dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2);const t=r.width*.16;
+    if(document.body.classList.contains('rotated')){const sx=dx;dx=dy;dy=-sx}
     touch.l=dx<-t;touch.r=dx>t;touch.u=dy<-t*1.3;touch.d=dy>t*1.3;
     for(const k in cells)cells[k].classList.toggle('on',!!touch[k]);
   }
@@ -995,13 +1013,19 @@ const randomPair=()=>{const a=R()*4|0;let b=R()*4|0;if(b===a)b=(a+1+(R()*3|0))%4
 
 /* ================= render ================= */
 function resize(){
-  const r=$('app').getBoundingClientRect();
-  let w=r.width,h=w*9/16;if(h>r.height){h=r.height;w=h*16/9}
+  const b=document.body,de=document.documentElement;
+  de.style.setProperty('--vw',innerWidth+'px');de.style.setProperty('--vh',innerHeight+'px');
+  b.classList.toggle('rotated',isTouch&&innerHeight>innerWidth);
+  const app=$('app'),cs=getComputedStyle(app);
+  const aw=app.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const ah=app.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  b.classList.toggle('short',ah<520);
+  let w=aw,h=w*9/16;if(h>ah){h=ah;w=h*16/9}
   const wr=$('wrap');wr.style.width=w+'px';wr.style.height=h+'px';
   const dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=Math.max(1,Math.round(w*dpr));cv.height=Math.max(1,Math.round(h*dpr));
 }
-addEventListener('resize',resize);
+addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,150));
 
 function drawProj(c,p){
   c.save();c.translate(p.x,p.y);c.globalCompositeOperation='lighter';
@@ -1130,11 +1154,20 @@ function goTitle(){
   setTimeout(()=>$('btnCpu').focus({preventScroll:true}),30);
 }
 for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{
-  SFX.init();G.demo=false;G.vsCPU=b.dataset.mode==='cpu';SFX.confirm();openSelect();
+  SFX.init();tryLandscape();G.demo=false;G.vsCPU=b.dataset.mode==='cpu';SFX.confirm();openSelect();
 });
 for(const r of document.querySelectorAll('input[name=diff]'))r.addEventListener('change',()=>{G.diff=r.value;store('bnl-diff',r.value);SFX.blip()});
 {const d=store('bnl-diff');if(d&&DIFF[d]){G.diff=d;const el=$('d-'+d);if(el)el.checked=true}}
 
+/* No celular: tenta tela cheia travada na horizontal (onde o navegador deixa) */
+function tryLandscape(){
+  if(!isTouch)return;
+  const lock=()=>{try{const o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(()=>{})}catch(e){}};
+  try{
+    const el=document.documentElement;
+    if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen({navigationUI:'hide'}).then(lock,()=>{});else lock();
+  }catch(e){}
+}
 /* select */
 let sel={stage:0,cur:0,picks:[0,1]};
 const cards=[];
