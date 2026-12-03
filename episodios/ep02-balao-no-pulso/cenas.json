@@ -1,0 +1,446 @@
+{
+ "titulo": "O balão no pulso",
+ "cenas": [
+  {
+   "fundo": "praca",
+   "desfoque": 6,
+   "texto": "Nesse lugar, todo mundo nasce com um *balão* preso no pulso.",
+   "itens": [
+    {
+     "tipo": "balao",
+     "de": "f1",
+     "mao": "e",
+     "cor": "azul",
+     "tam": "medio",
+     "blur": 2,
+     "fase": 1
+    },
+    {
+     "tipo": "pers",
+     "id": "f1",
+     "src": "figurantes/figurante-01.svg",
+     "x": 190,
+     "y": 1330,
+     "h": 560,
+     "blur": 2
+    },
+    {
+     "tipo": "balao",
+     "de": "f3",
+     "mao": "d",
+     "cor": "amarelo",
+     "tam": "grande",
+     "blur": 2,
+     "fase": 2
+    },
+    {
+     "tipo": "pers",
+     "id": "f3",
+     "src": "figurantes/figurante-03.svg",
+     "x": 400,
+     "y": 1290,
+     "h": 520,
+     "blur": 2
+    },
+    {
+     "tipo": "balao",
+     "de": "f6",
+     "mao": "e",
+     "cor": "menta",
+     "tam": "medio",
+     "blur": 2,
+     "fase": 3
+    },
+    {
+     "tipo": "pers",
+     "id": "f6",
+     "src": "figurantes/figurante-06.svg",
+     "x": 700,
+     "y": 1310,
+     "h": 540,
+     "blur": 2
+    },
+    {
+     "tipo": "balao",
+     "de": "f8",
+     "mao": "d",
+     "cor": "rosa",
+     "tam": "grande",
+     "blur": 2,
+     "fase": 4
+    },
+    {
+     "tipo": "pers",
+     "id": "f8",
+     "src": "figurantes/figurante-08.svg",
+     "x": 910,
+     "y": 1350,
+     "h": 580,
+     "blur": 2
+    },
+    {
+     "tipo": "balao",
+     "de": "lu",
+     "mao": "e",
+     "cor": "coral",
+     "tam": "medio"
+    },
+    {
+     "tipo": "pers",
+     "id": "lu",
+     "src": "lucas/lucas-parado-feliz.svg",
+     "x": 560,
+     "y": 1790,
+     "h": 1000
+    }
+   ]
+  },
+  {
+   "fundo": "praca",
+   "desfoque": 7,
+   "texto": "E ele *enche* toda vez que alguém pensa em você.",
+   "zoom": [
+    1.05,
+    1.25
+   ],
+   "foco": "45% 45%",
+   "itens": [
+    {
+     "tipo": "balao",
+     "de": "lu",
+     "mao": "e",
+     "cor": "coral",
+     "tam": "medio",
+     "crescer": [
+      1,
+      1.45
+     ]
+    },
+    {
+     "tipo": "pers",
+     "id": "lu",
+     "src": "lucas/lucas-parado-surpreso.svg",
+     "x": 560,
+     "y": 1790,
+     "h": 1000
+    }
+   ]
+  },
+  {
+   "fundo": "praca",
+   "desfoque": 6,
+   "texto": "Gente muito querida anda com balão *gigante*. Tem criança que quase sai *voando*.",
+   "itens": [
+    {
+     "tipo": "balao",
+     "de": "a",
+     "mao": "e",
+     "cor": "rosa",
+     "tam": "gigante"
+    },
+    {
+     "tipo": "pers",
+     "id": "a",
+     "src": "figurantes/figurante-04.svg",
+     "x": 250,
+     "y": 1760,
+     "h": 860
+    },
+    {
+     "tipo": "balao",
+     "de": "b",
+     "mao": "d",
+     "cor": "menta",
+     "tam": "grande",
+     "fase": 2
+    },
+    {
+     "tipo": "pers",
+     "id": "b",
+     "src": "figurantes/figurante-02.svg",
+     "x": 820,
+     "y": 1790,
+     "h": 900
+    },
+    {
+     "tipo": "balao",
+     "de": "c",
+     "mao": "d",
+     "cor": "amarelo",
+     "tam": "gigante",
+     "fase": 1
+    },
+    {
+     "tipo": "pers",
+     "id": "c",
+     "src": "figurantes/figurante-07.svg",
+     "x": 560,
+     "y": 1150,
+     "h": 560
+    }
+   ]
+  },
+  {
+   "fundo": "rua",
+   "desfoque": 7,
+   "texto": "A Dona Cida tinha o balão mais *murcho* da cidade. Morava *sozinha*. Os filhos, longe.",
+   "itens": [
+    {
+     "tipo": "pers",
+     "id": "dc",
+     "src": "dona-cida/dona-cida-triste-triste.svg",
+     "x": 560,
+     "y": 1800,
+     "h": 1150
+    },
+    {
+     "tipo": "balao",
+     "de": "dc",
+     "mao": "e",
+     "cor": "lilas",
+     "tam": "murcho"
+    }
+   ]
+  },
+  {
+   "fundo": "rua",
+   "desfoque": 7,
+   "texto": "Ela escondia o balão dentro da *bolsa*, pra ninguém ver.",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "foco": "60% 60%",
+   "itens": [
+    {
+     "tipo": "pers",
+     "id": "dc",
+     "src": "dona-cida/dona-cida-parado-preocupado.svg",
+     "x": 520,
+     "y": 1800,
+     "h": 1150
+    },
+    {
+     "tipo": "prop",
+     "src": "props/bolsa.svg",
+     "x": 642,
+     "y": 1544,
+     "w": 280
+    }
+   ]
+  },
+  {
+   "fundo": "rua",
+   "desfoque": 7,
+   "texto": "Um dia, o Lucas *reparou*. E teve uma ideia.",
+   "itens": [
+    {
+     "tipo": "pers",
+     "id": "dc",
+     "src": "dona-cida/dona-cida-triste-triste.svg",
+     "x": 840,
+     "y": 1430,
+     "h": 620,
+     "blur": 3
+    },
+    {
+     "tipo": "balao",
+     "de": "dc",
+     "mao": "e",
+     "cor": "lilas",
+     "tam": "murcho",
+     "blur": 3
+    },
+    {
+     "tipo": "balao",
+     "de": "lu",
+     "mao": "e",
+     "cor": "coral",
+     "tam": "medio"
+    },
+    {
+     "tipo": "pers",
+     "id": "lu",
+     "src": "lucas/lucas-parado-surpreso.svg",
+     "x": 330,
+     "y": 1800,
+     "h": 1000
+    }
+   ]
+  },
+  {
+   "fundo": "quarto",
+   "desfoque": 6,
+   "texto": "Toda noite, antes de dormir, ele pensava *nela*. De propósito. Um minuto inteiro.",
+   "itens": [
+    {
+     "tipo": "pers",
+     "id": "lu",
+     "src": "lucas/lucas-parado-sonhando.svg",
+     "x": 420,
+     "y": 1820,
+     "h": 1050
+    },
+    {
+     "tipo": "prop",
+     "src": "props/bolha-pensamento.svg",
+     "x": 730,
+     "y": 380,
+     "w": 520
+    },
+    {
+     "tipo": "pers",
+     "id": "dcb",
+     "src": "dona-cida/dona-cida-parado-feliz.svg",
+     "x": 740,
+     "y": 800,
+     "h": 420
+    }
+   ]
+  },
+  {
+   "fundo": "rua",
+   "desfoque": 7,
+   "texto": "O balão dela começou a *encher*. Só um pouco.",
+   "itens": [
+    {
+     "tipo": "balao",
+     "de": "dc",
+     "mao": "e",
+     "cor": "lilas",
+     "tam": "pequeno",
+     "crescer": [
+      0.7,
+      1.25
+     ]
+    },
+    {
+     "tipo": "pers",
+     "id": "dc",
+     "src": "dona-cida/dona-cida-parado-preocupado.svg",
+     "x": 560,
+     "y": 1800,
+     "h": 1150
+    }
+   ]
+  },
+  {
+   "fundo": "praca",
+   "desfoque": 6,
+   "texto": "Aí o Lucas contou pros *amigos*. Os amigos contaram pros *pais*. E os pais, pros *vizinhos*.",
+   "itens": [
+    {
+     "tipo": "pers",
+     "src": "figurantes/figurante-04.svg",
+     "x": 150,
+     "y": 1500,
+     "h": 700,
+     "blur": 1
+    },
+    {
+     "tipo": "pers",
+     "src": "figurantes/figurante-02.svg",
+     "x": 930,
+     "y": 1500,
+     "h": 720,
+     "blur": 1
+    },
+    {
+     "tipo": "pers",
+     "src": "figurantes/figurante-07.svg",
+     "x": 360,
+     "y": 1700,
+     "h": 800
+    },
+    {
+     "tipo": "pers",
+     "src": "lucas/lucas-parado-sonhando.svg",
+     "x": 700,
+     "y": 1800,
+     "h": 950
+    }
+   ]
+  },
+  {
+   "fundo": "praca",
+   "desfoque": 6,
+   "texto": "Um mês depois, a Dona Cida atravessou a praça com o *maior* balão da cidade.",
+   "itens": [
+    {
+     "tipo": "pers",
+     "src": "figurantes/figurante-03.svg",
+     "x": 140,
+     "y": 1380,
+     "h": 600,
+     "blur": 3
+    },
+    {
+     "tipo": "pers",
+     "src": "figurantes/figurante-06.svg",
+     "x": 950,
+     "y": 1400,
+     "h": 620,
+     "blur": 3
+    },
+    {
+     "tipo": "balao",
+     "de": "dc",
+     "mao": "e",
+     "cor": "lilas",
+     "tam": "gigante",
+     "k": 1.25
+    },
+    {
+     "tipo": "pers",
+     "id": "dc",
+     "src": "dona-cida/dona-cida-acenando-feliz.svg",
+     "x": 560,
+     "y": 1800,
+     "h": 1100
+    }
+   ]
+  },
+  {
+   "fundo": "praca",
+   "desfoque": 9,
+   "texto": "E ninguém nunca contou pra ela *por quê*.",
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "itens": [
+    {
+     "tipo": "balao",
+     "de": "dc",
+     "mao": "e",
+     "cor": "lilas",
+     "tam": "gigante",
+     "k": 1.0
+    },
+    {
+     "tipo": "pers",
+     "id": "dc",
+     "src": "dona-cida/dona-cida-parado-feliz.svg",
+     "x": 540,
+     "y": 2700,
+     "h": 2300
+    }
+   ]
+  },
+  {
+   "fundo": "noite-bokeh",
+   "desfoque": 0,
+   "texto": "Pensar em alguém não custa nada. Mas pra quem tá sozinho, muda tudo.",
+   "licao": "Pensar em alguém não custa <b>nada</b>.<br><br>Mas pra quem tá sozinho, muda <b>tudo</b>.",
+   "itens": []
+  },
+  {
+   "fundo": "noite-bokeh",
+   "desfoque": 0,
+   "texto": "Em quem você pensou hoje? Comenta o nome.",
+   "duracao": 3.5,
+   "licao": "Em quem você<br>pensou hoje?<br><br><b>Comenta o nome</b>",
+   "itens": []
+  }
+ ]
+}

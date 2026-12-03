@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Episódio — Lições do Lucas</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: "Baloo 2"; font-weight: 800; src: url("../assets/fontes/Baloo2-800.ttf"); }
+  html, body { margin: 0; background: #111; }
+  #tela { position: relative; width: 1080px; height: 1920px; overflow: hidden; margin: 0 auto; background: #000; }
+  #mundo { position: absolute; inset: 0; transform-origin: 50% 55%; }
+  #mundo img { position: absolute; }
+  #fx { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; mix-blend-mode: screen; }
+  #vinheta { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(26,21,48,.45) 100%); }
+  #legenda { position: absolute; left: 40px; right: 40px; top: 1530px; text-align: center; font: 800 100px/1.05 "Baloo 2";
+             color: #fff; -webkit-text-stroke: 14px #2E2A36; paint-order: stroke fill; filter: drop-shadow(0 6px 0 rgba(46,42,54,.55)); }
+  #legenda b { color: #F7C948; }
+  #licao { position: absolute; left: 90px; right: 90px; top: 560px; text-align: center; font: 800 96px/1.15 "Baloo 2"; color: #fff;
+           text-shadow: 0 8px 24px rgba(10,14,40,.6); display: none; }
+  #licao b { color: #F7C948; }
+</style>
+</head>
+<body>
+<!--
+  Monta um episódio inteiro a partir de episodios/<ep>/cenas.json.
+  Abrir:  npx serve .   →  /compositor/episodio.html?ep=ep02-balao-no-pulso&t=12.5   (t = segundo do vídeo)
+  O render (ferramentas/render_episodio.py) chama window.quadro(segundo) e captura #tela quadro a quadro.
+-->
+<div id="tela">
+  <div id="mundo"></div>
+  <img id="fx" src="../assets/efeitos/luz-grao-vinheta.svg">
+  <div id="vinheta"></div>
+  <div id="licao"></div>
+  <div id="legenda"></div>
+</div>
+<script src="ancoras.js"></script>
+<script>
+const A = '../assets/';
+const params = new URLSearchParams(location.search);
+const EP = params.get('ep');
+const PALAVRAS_POR_SEG = 2.6;
+
+function palavras(txt) { return txt.replace(/\*/g, '').trim().split(/\s+/).filter(Boolean); }
+function duracaoCena(c) { return c.duracao || Math.max(2.6, palavras(c.texto || '').length / PALAVRAS_POR_SEG + 0.7); }
+function pedacos(txt) {          // legenda em blocos de até 3 palavras, quebrando na pontuação
+  const ws = txt.trim().split(/\s+/), out = []; let cur = [];
+  for (const w of ws) { cur.push(w); if (cur.length === 3 || /[.,!?…:]$/.test(w.replace(/\*/g, ''))) { out.push(cur); cur = []; } }
+  if (cur.length) out.push(cur);
+  return out.map((p) => p.join(' ').replace(/\*([^*]+)\*/g, '<b>$1</b>'));
+}
+
+let CENAS = [], INICIO = [], TOTAL = 0, atual = -1;
+const mundo = document.getElementById('mundo');
+
+function montar(c) {
+  mundo.innerHTML = '';
+  const fundo = new Image(); fundo.src = A + 'cenarios/' + c.fundo + '.svg';
+  Object.assign(fundo.style, { left: '-40px', top: '-40px', width: '1160px', height: '2000px', filter: `blur(${c.desfoque ?? 5}px)` });
+  mundo.appendChild(fundo);
+  const geo = {};                           // geometria de cada personagem (pra prender balão no pulso)
+  for (const it of c.itens || []) if (it.tipo === 'pers') {
+    const pe = it.src.includes('lucas/') ? 1090 : 1072, s = it.h / 1100;
+    geo[it.id || it.src] = { s, left: it.x - 300 * s, top: it.y - pe * s, src: it.src, flip: it.flip };
+  }
+  c._els = [];
+  for (const it of c.itens || []) {
+    const im = new Image(); im.dataset.tipo = it.tipo;
+    if (it.tipo === 'pers') {
+      const g = geo[it.id || it.src];
+      im.src = A + 'personagens/' + it.src;
+      Object.assign(im.style, { left: g.left + 'px', top: g.top + 'px', height: it.h + 'px', filter: it.blur ? `blur(${it.blur}px)` : 'none',
+                                transform: it.flip ? 'scaleX(-1)' : 'none' });
+    } else if (it.tipo === 'balao') {
+      const g = geo[it.de]; const anc = (ANCORAS[g.src] || {})[it.mao || 'e'] || [300, 700];
+      const hx = g.flip ? 600 - anc[0] : anc[0];
+      const k = it.k || 1, H = 1100 * g.s * k, Wd = 520 * g.s * k;
+      im.src = A + `efeitos/balao/balao-${it.cor}-${it.tam}.svg`;
+      Object.assign(im.style, { left: (g.left + hx * g.s - Wd / 2) + 'px', top: (g.top + anc[1] * g.s - H) + 'px', height: H + 'px',
+                                transformOrigin: '50% 100%', filter: it.blur ? `blur(${it.blur}px)` : 'none' });
+      im._it = it;
+    } else if (it.tipo === 'prop') {
+      im.src = A + it.src;
+      Object.assign(im.style, { left: (it.x - it.w / 2) + 'px', top: it.y + 'px', width: it.w + 'px' });
+    }
+    mundo.appendChild(im); c._els.push(im);
+  }
+  document.getElementById('licao').style.display = c.licao ? 'block' : 'none';
+  document.getElementById('licao').innerHTML = (c.licao || '').replace(/\*([^*]+)\*/g, '<b>$1</b>');
+}
+
+window.quadro = (seg) => {
+  let i = INICIO.findIndex((ini, k) => seg >= ini && seg < ini + duracaoCena(CENAS[k]));
+  if (i < 0) i = CENAS.length - 1;
+  const c = CENAS[i];
+  if (i !== atual) { montar(c); atual = i; }
+  const local = seg - INICIO[i], dur = duracaoCena(c), t = Math.min(1, local / dur);
+  const z0 = c.zoom ? c.zoom[0] : 1, z1 = c.zoom ? c.zoom[1] : 1.08;
+  mundo.style.transformOrigin = c.foco || '50% 55%';
+  mundo.style.transform = `scale(${z0 + (z1 - z0) * (1 - Math.pow(1 - t, 2))})`;
+  for (const el of c._els) if (el.dataset.tipo === 'balao') {
+    const it = el._it; const cres = it.crescer ? it.crescer[0] + (it.crescer[1] - it.crescer[0]) * Math.min(1, t * 1.3) : 1;
+    const pendurado = it.tam === 'murcho' ? ' scaleY(-1)' : '';   // balão murcho fica caído, pendurado embaixo da mão
+    el.style.transform = `translateY(${Math.sin(seg * 2.2 + (it.fase || 0)) * (pendurado ? 3 : 8)}px) scale(${cres})${pendurado}`;
+  }
+  const ps = pedacos(c.texto || ''); const pw = ps.map((p) => palavras(p.replace(/<[^>]+>/g, '')).length);
+  const tot = pw.reduce((a, b) => a + b, 0) || 1; let acc = 0, idx = 0;
+  const falado = Math.min(1, local / Math.max(0.1, dur - 0.5));
+  for (let k = 0; k < ps.length; k++) { acc += pw[k] / tot; if (falado <= acc) { idx = k; break; } idx = k; }
+  document.getElementById('legenda').innerHTML = c.licao ? '' : (ps[idx] || '');
+};
+
+fetch(`../episodios/${EP}/cenas.json`).then((r) => r.json()).then((j) => {
+  CENAS = j.cenas; let acc = 0;
+  INICIO = CENAS.map((c) => { const v = acc; acc += duracaoCena(c); return v; });
+  TOTAL = acc;
+  window.EP_INFO = { total: TOTAL, cenas: CENAS.map((c, k) => ({ inicio: INICIO[k], duracao: duracaoCena(c), texto: (c.texto || '').replace(/\*/g, '') })) };
+  window.quadro(parseFloat(params.get('t') || '0'));
+  const imgs = () => [...document.images].map((i) => i.decode().catch(() => {}));
+  Promise.all(imgs()).then(() => document.fonts.ready).then(() => (window.PRONTO = true));
+});
+window.esperarImagens = () => Promise.all([...document.images].map((i) => i.complete ? 1 : i.decode().catch(() => {})));
+</script>
+</body>
+</html>
