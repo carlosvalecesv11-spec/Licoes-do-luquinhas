@@ -33,6 +33,11 @@ Cada cena: `fundo` (nome de `assets/cenarios`), `desfoque`, `texto` (narração;
 - `{"tipo":"balao","de":"lu","mao":"e","cor":"coral","tam":"medio","crescer":[1,1.4]}` — cores: coral, amarelo, menta, lilas, azul, rosa; tamanhos: murcho, pequeno, medio, grande, gigante. Coloque antes do personagem pra ficar atrás dele.
 - `{"tipo":"prop","src":"props/bolsa.svg","x":640,"y":1540,"w":280}` — x = centro, y = topo
 
+## Como animar (OBRIGATÓRIO)
+Leia `docs/guia-de-animacao.md` antes de montar qualquer vídeo. Nenhum personagem fica parado na frente do cenário:
+câmera sempre em movimento, personagens respirando/piscando/andando/reagindo e interagindo, transição em toda troca de plano.
+O roteiro de cada episódio (`episodios/<ep>/roteiro.md`) diz, plano a plano, a câmera, a ação, o efeito, a transição e o som.
+
 ## Referência de ritmo e efeitos
 `referencias/` tem os vídeos de referência do usuário. O padrão é: imagem nova a cada 1–2 s, close em objeto, lupa de detalhe,
 números flutuando (+1, +100), brilho/partículas, punch-in no rosto, primeiro plano desfocado, whip pan, tela dividida, time-lapse.
