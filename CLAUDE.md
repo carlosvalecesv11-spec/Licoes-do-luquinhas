@@ -32,6 +32,12 @@ Cada cena: `fundo` (nome de `assets/cenarios`), `desfoque`, `texto` (narração;
 - `{"tipo":"balao","de":"lu","mao":"e","cor":"coral","tam":"medio","crescer":[1,1.4]}` — cores: coral, amarelo, menta, lilas, azul, rosa; tamanhos: murcho, pequeno, medio, grande, gigante. Coloque antes do personagem pra ficar atrás dele.
 - `{"tipo":"prop","src":"props/bolsa.svg","x":640,"y":1540,"w":280}` — x = centro, y = topo
 
+## Referência de ritmo e efeitos
+`referencias/` tem os vídeos de referência do usuário. O padrão é: imagem nova a cada 1–2 s, close em objeto, lupa de detalhe,
+números flutuando (+1, +100), brilho/partículas, punch-in no rosto, primeiro plano desfocado, whip pan, tela dividida, time-lapse.
+`episodios/<ep>/roteiro.md` traz o roteiro plano a plano com o efeito de cada plano. O `cenas.json` do EP02 é da versão antiga e
+não segue esse ritmo: o usuário monta os vídeos; use os assets e o roteiro como base.
+
 ## Regras de estilo (não mudar sem o usuário pedir)
 - Traço do vídeo de referência: contorno fino azul-marinho #2C2F45, braços em gomos, olhos grandes, cores pastel, fundo desfocado.
 - Lucas sempre com a mesma roupa (camiseta amarela #F2C45A). Ninguém mais no elenco usa amarelo.
