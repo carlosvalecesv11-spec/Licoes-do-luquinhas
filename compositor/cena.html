@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Compositor de cenas — Lucas</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: "Baloo 2"; font-weight: 800; src: url("../assets/fontes/Baloo2-800.ttf"); }
+  html, body { margin: 0; background: #111; }
+  #tela { position: relative; width: 1080px; height: 1920px; overflow: hidden; margin: 0 auto; background: #000; }
+  #mundo { position: absolute; inset: 0; transform-origin: 50% 60%; }
+  .camada { position: absolute; }
+  #fx { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; mix-blend-mode: screen; }
+  #vinheta { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(26,21,48,.45) 100%); }
+  #legenda { position: absolute; left: 0; right: 0; top: 1540px; text-align: center; font: 800 96px/1 "Baloo 2";
+             color: #fff; -webkit-text-stroke: 14px #2E2A36; paint-order: stroke fill; letter-spacing: 1px;
+             filter: drop-shadow(0 6px 0 rgba(46,42,54,.55)); word-spacing: 10px; }
+  #legenda b { color: #F7C948; }
+</style>
+</head>
+<body>
+<!--
+  Monta uma cena no estilo do canal: fundo desfocado + personagens nítidos + luz/grão + legenda.
+  Uso: cena.html?p=rua   (presets abaixo)   ou   cena.html#{json}   com o mesmo formato dos presets.
+  Câmera: ?t=0..1 controla o zoom lento (100% → 108%). Para vídeo, chame window.quadro(t) e capture #tela.
+-->
+<div id="tela">
+  <div id="mundo"></div>
+  <img id="fx" src="../assets/efeitos/luz-grao-vinheta.svg">
+  <div id="vinheta"></div>
+  <div id="legenda"></div>
+</div>
+<script>
+const A = '../assets/';
+const T = A + 'personagens/lucas/', D = A + 'personagens/dona-cida/', F = A + 'personagens/figurantes/';
+// cada personagem: [arquivo, x do centro, y dos pés, altura em px, desfoque px]
+const PRESETS = {
+  rua: { fundo: 'rua', desfoque: 7, legenda: 'Nessa <b>rua,</b>',
+    pers: [[F + 'figurante-04.svg', 900, 1420, 700, 3], [D + 'dona-cida-acenando-feliz.svg', 250, 1560, 900, 0],
+           [T + 'lucas-acenando-feliz.svg', 610, 1720, 1150, 0], [A + 'personagens/pipoca/pipoca.svg', 930, 1760, 620, 0]] },
+  praca: { fundo: 'praca', desfoque: 6, legenda: 'A praça <b>inteira</b>',
+    pers: [[F + 'figurante-01.svg', 140, 1250, 560, 3], [F + 'figurante-03.svg', 330, 1230, 520, 3], [F + 'figurante-06.svg', 760, 1240, 540, 3],
+           [F + 'figurante-02.svg', 950, 1300, 640, 2], [F + 'figurante-07.svg', 160, 1560, 880, 0],
+           [T + 'lucas-apontando-surpreso.svg', 600, 1760, 1180, 0]] },
+  noite: { fundo: 'noite-bokeh', desfoque: 0, legenda: 'Ele <b>nunca</b> contou', zoom: 1.0,
+    pers: [[T + 'lucas-triste-triste.svg', 540, 1990, 2080, 0]] },
+  morro: { fundo: 'morro-entardecer', desfoque: 4, legenda: 'lá no <b>morro,</b>',
+    pers: [[D + 'dona-cida-parado-feliz.svg', 380, 1780, 1000, 0], [T + 'lucas-parado-feliz.svg', 720, 1800, 1080, 0]] },
+  quarto: { fundo: 'quarto', desfoque: 5, legenda: 'Toda <b>noite</b>',
+    pers: [[T + 'lucas-parado-preocupado.svg', 560, 1800, 1200, 0]] },
+};
+const params = new URLSearchParams(location.search);
+const cfg = location.hash.length > 1 ? JSON.parse(decodeURIComponent(location.hash.slice(1))) : PRESETS[params.get('p') || 'rua'];
+
+const mundo = document.getElementById('mundo');
+const fundo = new Image(); fundo.src = A + 'cenarios/' + cfg.fundo + '.svg'; fundo.className = 'camada';
+Object.assign(fundo.style, { left: '-40px', top: '-40px', width: '1160px', height: '2000px', filter: `blur(${cfg.desfoque}px) saturate(1.05)` });
+mundo.appendChild(fundo);
+for (const [src, x, y, h, blur] of cfg.pers) {
+  const im = new Image(); im.src = src; im.className = 'camada';
+  const w = h * 600 / 1100;  // proporção dos sprites
+  Object.assign(im.style, { height: h + 'px', left: (x - (src.includes('pipoca') ? h * 700 / 1100 : w) / 2) + 'px', top: (y - h * 1072 / 1100) + 'px',
+                            filter: blur ? `blur(${blur}px)` : 'none' });
+  mundo.appendChild(im);
+}
+document.getElementById('legenda').innerHTML = cfg.legenda || '';
+
+window.quadro = (t) => {            // t de 0 a 1 ao longo da cena
+  const z = (cfg.zoom || 1) * (1 + 0.08 * (1 - Math.pow(1 - t, 2)));
+  mundo.style.transform = `scale(${z})`;
+};
+window.quadro(parseFloat(params.get('t') || '0.5'));
+Promise.all([...document.images].map((i) => i.decode().catch(() => {}))).then(() => document.fonts.ready).then(() => (window.PRONTO = true));
+</script>
+</body>
+</html>

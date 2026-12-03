@@ -1,0 +1,36 @@
+{
+ "cenarios/telhados-noite.svg": {
+  "janela_lucas": [
+   330,
+   1410
+  ],
+  "janela_dona_cida": [
+   2910,
+   1410
+  ]
+ },
+ "cenarios/cidade-de-cima.svg": {
+  "casa_dona_cida": [
+   680,
+   1420
+  ]
+ },
+ "closes/close-pulso-bebe.svg": {
+  "pulso": [
+   760,
+   1110
+  ]
+ },
+ "closes/close-pulso-dona-cida-noite.svg": {
+  "pulso": [
+   520,
+   990
+  ]
+ },
+ "closes/close-pulso-dona-cida-manha.svg": {
+  "pulso": [
+   520,
+   990
+  ]
+ }
+}
