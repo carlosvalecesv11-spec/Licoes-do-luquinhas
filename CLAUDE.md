@@ -16,6 +16,7 @@ pip install playwright && playwright install chromium     # 1ª vez (precisa tam
 python3 ferramentas/render_episodio.py ep02-balao-no-pulso # gera render/ep02-balao-no-pulso/ep02-balao-no-pulso.mp4
 python3 ferramentas/lucas.py                               # redesenha o Lucas (todas as poses/expressões)
 python3 ferramentas/gerar_assets.py                        # redesenha cenários, figurantes, Dona Cida, logo
+python3 ferramentas/elenco.py                              # redesenha Dona Cida, figurantes e Pipoca no traço do Lucas
 python3 ferramentas/efeitos_balao.py                       # balões + ancoras.js (rode depois de mexer em personagens)
 npx serve .   →  /compositor/episodio.html?ep=ep02-balao-no-pulso&t=10   # ver um quadro no navegador
 ```
@@ -37,6 +38,13 @@ Cada cena: `fundo` (nome de `assets/cenarios`), `desfoque`, `texto` (narração;
 números flutuando (+1, +100), brilho/partículas, punch-in no rosto, primeiro plano desfocado, whip pan, tela dividida, time-lapse.
 `episodios/<ep>/roteiro.md` traz o roteiro plano a plano com o efeito de cada plano. O `cenas.json` do EP02 é da versão antiga e
 não segue esse ritmo: o usuário monta os vídeos; use os assets e o roteiro como base.
+
+## Elenco
+Todo mundo é desenhado com as MESMAS peças do Lucas (`ferramentas/elenco.py` importa `lucas.py`): contorno fino #2C2F45,
+manga cobrindo o braço de cima, antebraço em gomo, mão redonda, rosto oval, olhos castanhos médios, tênis com detalhe.
+Muda só idade/altura (crianca, adulto, adulta, idosa, idoso — todos na mesma escala, adulto é mais alto que o Lucas),
+pele, cabelo, roupa e acessórios. Pra criar alguém novo, adicione uma entrada em `ELENCO` e o arquivo em `SPRITES`.
+Folha com todo mundo: `previews/elenco.jpg`. Nunca desenhe personagem fora desse gerador.
 
 ## Assets do EP02 por plano (v2)
 `python3 ferramentas/ep02_assets.py` gera tudo (SVG em `assets/`, PNG pronto pro editor em `png/ep02/`).

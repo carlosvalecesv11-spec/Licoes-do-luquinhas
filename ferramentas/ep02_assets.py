@@ -11,7 +11,8 @@ def _mod(nome):
     spec = importlib.util.spec_from_file_location(nome, os.path.join(AQUI, nome + ".py"))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
-G = _mod("gerar_assets")      # Dona Cida, figurantes, prédios, árvores
+G = _mod("gerar_assets")      # prédios, árvores, nuvens
+E = _mod("elenco")            # Dona Cida e figurantes no traço do Lucas
 L = _mod("lucas")             # Lucas
 P, esc, clara = G.P, G.esc, G.clara
 OL, OW = "#2C2F45", 6
@@ -350,17 +351,19 @@ def fios_cidade():
     return svg(b, defs=defs)
 
 # ---- tela dividida (3 painéis de 1080×640, pessoas de olhos fechados pensando na Dona Cida)
-def busto(fn, x, topo, k):
-    """desenha um sprite de personagem (600×1100) escalado, com o alto da cabeça em (x, topo)"""
-    return f'<g transform="translate({x - 300*k:.0f} {topo - 320*k:.0f}) scale({k})">{fn}</g>'
+def busto(nome, x, topo, k, pose="parado", expr="fechado"):
+    """personagem do elenco escalado, com o alto da cabeça em (x, topo)"""
+    body, _ = E.sprite(nome, pose, expr)
+    alto = {"crianca": 255, "adulto": 40, "adulta": 85, "idosa": 130, "idoso": 85}[E.ELENCO[nome]["corpo"]]
+    return f'<g transform="translate({x - 300*k:.0f} {topo - alto*k:.0f}) scale({k})">{body}</g>'
 
 def painel_escola():
     b = f'<rect width="{W}" height="640" fill="#F2E6C8"/>'
     b += (f'<rect x="140" y="50" width="800" height="300" rx="10" fill="#3F6B57" stroke="#8A5A3B" stroke-width="22"/>'
           f'<rect x="140" y="50" width="800" height="300" rx="10" fill="none" stroke="{OL}" stroke-width="5"/>'
           f'<text x="540" y="230" text-anchor="middle" {FONTE} font-size="110" fill="#F7F1E6" opacity=".9">Dona Cida ♥</text>')
-    for i, seed in enumerate((102, 106, 104)):
-        b += busto(G.figurante(seed, "parado", "fechado"), 230 + i * 310, 300, 0.62)
+    for i, nome in enumerate(("figurante-09", "figurante-06", "figurante-07")):
+        b += busto(nome, 230 + i * 310, 250, 0.72)
     for i in range(3):
         b += (f'<rect x="{120+i*310}" y="500" width="220" height="40" rx="8" fill="#C9905E" stroke="{OL}" stroke-width="5"/>'
               f'<rect x="{140+i*310}" y="540" width="180" height="100" fill="#B07A50" stroke="{OL}" stroke-width="5"/>')
@@ -370,7 +373,7 @@ def painel_cozinha():
     b = f'<rect width="{W}" height="640" fill="#F6D9B8"/>'
     b += "".join(f'<rect x="{x}" y="0" width="60" height="640" fill="#F1CFA8"/>' for x in range(0, W, 120))
     b += janela(400, 60, 280, 230, "noite", None)
-    b += busto(G.figurante(205, "parado", "fechado"), 270, 170, 0.66) + busto(G.figurante(212, "parado", "fechado"), 810, 170, 0.66)
+    b += busto("figurante-02", 270, 120, 0.6) + busto("figurante-01", 810, 120, 0.6)
     b += (f'<rect x="60" y="470" width="960" height="40" rx="10" fill="#FFFFFF" stroke="{OL}" stroke-width="5"/>'
           f'<rect x="60" y="510" width="960" height="130" fill="{P["azulc"]}" stroke="{OL}" stroke-width="5"/>'
           f'<ellipse cx="540" cy="470" rx="90" ry="20" fill="#FFFFFF" stroke="{OL}" stroke-width="4"/>')
@@ -379,10 +382,10 @@ def painel_cozinha():
 def painel_janelas():
     b = f'<rect width="{W}" height="640" fill="#F4B8A8"/>'
     b += f'<rect x="0" y="0" width="{W}" height="640" fill="none" stroke="{OL}" stroke-width="6"/>'
-    for i, seed in enumerate((303, 309, 301)):
+    for i, nome in enumerate(("figurante-05", "figurante-04", "figurante-08")):
         x = 90 + i * 330
         b += f'<rect x="{x}" y="90" width="240" height="420" fill="#3E4A6B" stroke="{OL}" stroke-width="6"/><rect x="{x+10}" y="100" width="220" height="400" fill="#FFE3A0"/>'
-        b += f'<svg x="{x}" y="90" width="240" height="420" viewBox="{x} 90 240 420">{busto(G.figurante(seed, "parado", "fechado"), x + 120, 150, 0.62)}</svg>'
+        b += f'<svg x="{x}" y="90" width="240" height="420" viewBox="{x} 90 240 420">{busto(nome, x + 120, 140, 0.56)}</svg>'
         b += (f'<rect x="{x-46}" y="90" width="44" height="420" fill="{P["verde"]}" stroke="{OL}" stroke-width="5"/>'
               f'<rect x="{x+242}" y="90" width="44" height="420" fill="{P["verde"]}" stroke="{OL}" stroke-width="5"/>'
               f'<rect x="{x-20}" y="500" width="280" height="30" rx="6" fill="{P["creme"]}" stroke="{OL}" stroke-width="5"/>'
@@ -400,8 +403,7 @@ def close_pulso_bebe():
     pele = P["pele2"]
     b = ""
     # bebê deitado (visto de frente), enrolado na mantinha
-    b += (f'<ellipse cx="540" cy="1640" rx="330" ry="260" fill="{P["azulc"]}" stroke="{OL}" stroke-width="{OW}"/>'
-          f'<path d="M260 1560 Q540 1440 820 1560" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" opacity=".7"/>')
+    b += f'<rect x="120" y="1380" width="840" height="700" rx="120" fill="#FFFFFF" stroke="{OL}" stroke-width="5"/>'   # lençol
     # cabeça
     b += (f'<circle cx="420" cy="1290" r="190" fill="{pele}" stroke="{OL}" stroke-width="{OW}"/>'
           f'<path d="M400 1104 q30 -40 60 -10 q-10 -40 30 -40" fill="none" stroke="#6B4329" stroke-width="14" stroke-linecap="round"/>'
@@ -409,8 +411,11 @@ def close_pulso_bebe():
           f'<ellipse cx="320" cy="1350" rx="34" ry="18" fill="#F08A8A" opacity=".45"/><ellipse cx="520" cy="1350" rx="34" ry="18" fill="#F08A8A" opacity=".45"/>'
           f'<path d="M395 1370 Q420 1395 445 1370" fill="none" stroke="{OL}" stroke-width="7" stroke-linecap="round"/>'
           f'<ellipse cx="236" cy="1300" rx="30" ry="40" fill="{pele}" stroke="{OL}" stroke-width="{OW}"/>')
+    b += (f'<path d="M100 1560 Q300 1500 540 1530 Q780 1500 980 1560 L980 1960 L100 1960 Z" fill="{P["azulc"]}" stroke="{OL}" stroke-width="5" stroke-linejoin="round"/>'
+          f'<path d="M100 1560 Q300 1500 540 1530 Q780 1500 980 1560 L980 1610 Q780 1550 540 1580 Q300 1550 100 1610 Z" fill="#FFFFFF" stroke="{OL}" stroke-width="5"/>'
+          + "".join(f'<circle cx="{x}" cy="{y}" r="10" fill="#FFFFFF" opacity=".85"/>' for x in range(170, 960, 110) for y in (1680, 1800, 1900)))
     # bracinho gordinho subindo pra direita
-    b += tubo(640, 1520, 730, 1290, 52, pele) + tubo(730, 1290, 760, 1060, 46, pele)
+    b += tubo(660, 1560, 730, 1290, 52, pele) + tubo(730, 1290, 760, 1060, 46, pele)
     b += f'<circle cx="762" cy="1010" r="62" fill="{pele}" stroke="{OL}" stroke-width="{OW}"/>'
     for a in (-2.2, -1.75, -1.3, -0.85):
         b += tubo(762, 1010, 762 + math.cos(a) * 72, 1010 + math.sin(a) * 72, 17, pele)
@@ -454,17 +459,6 @@ def close_pulso_dona_cida(fundo="noite"):
     ANCORAS[f"closes/close-pulso-dona-cida-{fundo}.svg"] = {"pulso": [520, 990]}
     return svg(b, defs=defs)
 
-def poses_novas():
-    out = {}
-    out["personagens/dona-cida/dona-cida-parado-emocionado.svg"] = svg(G.dona_cida("parado", "emocionado"), 600, 1100)
-    out["personagens/dona-cida/dona-cida-parado-fechado.svg"] = svg(G.dona_cida("parado", "fechado"), 600, 1100)
-    out["personagens/dona-cida/dona-cida-acenando-emocionado.svg"] = svg(G.dona_cida("acenando", "emocionado"), 600, 1100)
-    for i, seed in enumerate(range(100, 108)):
-        pose = ["parado", "acenando", "parado", "parado", "triste", "parado", "comemorando", "parado"][i]
-        out[f"personagens/figurantes/figurante-{i+1:02d}-fechado.svg"] = svg(G.figurante(seed, "parado", "fechado"), 600, 1100)
-    out["personagens/lucas/lucas-deitado-sonhando.svg"] = lucas_deitado()
-    return out
-
 def crianca_quase_voando():
     """criança subindo com 3 balões gigantes e a mãe segurando pelo pé (sprite 1080×1920, transparente)"""
     bal = lambda cor, x, y, r: (f'<path d="M{x} {y+r*1.18:.0f} C{x+30} {y+r*1.18+120:.0f} {x-30} {y+r*1.18+260:.0f} 540 {720}" fill="none" stroke="#FFFFFF" stroke-width="5"/>'
@@ -472,14 +466,17 @@ def crianca_quase_voando():
                                 f'<ellipse cx="{x-r*0.38:.0f}" cy="{y-r*0.4:.0f}" rx="{r*0.17:.0f}" ry="{r*0.26:.0f}" fill="#FFFFFF" opacity=".6" transform="rotate(-22 {x-r*0.38:.0f} {y-r*0.4:.0f})"/>')
     b = bal("#F2907E", 330, 250, 190) + bal("#8EE3C8", 750, 230, 200) + bal("#F29BB8", 550, 130, 160)
     # criança de braços pra cima (pose comemorando), mãos em (144,415)/(456,415) no sprite
-    k = 0.8
-    kx, ky = 540 - 300 * k, 720 - 415 * k
-    b += f'<g transform="translate({kx:.0f} {ky:.0f}) scale({k})">{G.figurante(106, "comemorando", "feliz")}</g>'
-    pe_y = ky + 1060 * k
-    # mãe embaixo, braços pra cima segurando o pé
-    km = 0.98
-    mx, my = 540 - 300 * km, pe_y - 415 * km - 10
-    b += f'<g transform="translate({mx:.0f} {my:.0f}) scale({km})">{G.figurante(215, "comemorando", "surpreso")}</g>'
+    kid, mk = E.sprite("figurante-07", "comemorando", "feliz")
+    mae, mm = E.sprite("figurante-02", "comemorando", "surpreso")
+    k = 1.0
+    hy = (mk["e"][1] + mk["d"][1]) / 2
+    kx, ky = 540 - 300 * k, 720 - hy * k
+    b += f'<g transform="translate({kx:.0f} {ky:.0f}) scale({k})">{kid}</g>'
+    pe_y = ky + 1050 * k
+    km = 1.0
+    mhy = (mm["e"][1] + mm["d"][1]) / 2
+    mx, my = 540 - 300 * km, pe_y - mhy * km - 20
+    b += f'<g transform="translate({mx:.0f} {my:.0f}) scale({km})">{mae}</g>'
     # linhas de movimento
     b += "".join(f'<path d="M{x} {y} l0 60" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".8"/>' for x, y in ((330, 900), (750, 930), (360, 1080), (720, 1060)))
     return svg(b)
@@ -595,8 +592,7 @@ def gerar():
     S("closes/close-pulso-bebe.svg", close_pulso_bebe())
     S("closes/close-pulso-dona-cida-noite.svg", close_pulso_dona_cida("noite"))
     S("closes/close-pulso-dona-cida-manha.svg", close_pulso_dona_cida("manha"))
-    for p, c in poses_novas().items():
-        S(p, c)
+    S("personagens/lucas/lucas-deitado-sonhando.svg", lucas_deitado())
     S("personagens/cenas/crianca-quase-voando.svg", crianca_quase_voando())
     S("efeitos/lampada-ideia.svg", lampada())
     S("efeitos/faiscas.svg", faiscas())

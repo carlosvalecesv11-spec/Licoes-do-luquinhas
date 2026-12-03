@@ -99,10 +99,7 @@ if __name__ == "__main__":
         pose = f.replace("lucas-", "").rsplit("-", 1)[0]
         if pose in ("parado", "acenando", "apontando", "comemorando", "triste"):
             anc["lucas/" + f] = maos_lucas(pose)
-    for f in os.listdir(os.path.join(ASSETS, "personagens", "dona-cida")):
-        anc["dona-cida/" + f] = maos_boneco(f.replace("dona-cida-", "").rsplit("-", 1)[0])
-    poses_fig = ["parado", "acenando", "parado", "parado", "triste", "parado", "comemorando", "parado"]
-    for i, p in enumerate(poses_fig):
-        anc[f"figurantes/figurante-{i+1:02d}.svg"] = maos_boneco(p)
+    # Dona Cida e figurantes: o elenco.py grava a posição exata das mãos
+    anc.update(json.load(open(os.path.join(ASSETS, "ancoras-elenco.json"))))
     open(os.path.join(AQUI, "..", "compositor", "ancoras.js"), "w").write("// gerado por ferramentas/efeitos_balao.py\nconst ANCORAS = " + json.dumps(anc, indent=1) + ";\n")
     print("ok", len(anc), "sprites com âncoras")

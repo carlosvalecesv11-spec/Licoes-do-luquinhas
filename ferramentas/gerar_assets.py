@@ -495,3 +495,4 @@ if __name__ == "__main__":
     salvar("paleta.svg", paleta())
     import subprocess, sys  # o Lucas tem gerador próprio (ferramentas/lucas.py)
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lucas.py")], check=True)
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "elenco.py")], check=True)
