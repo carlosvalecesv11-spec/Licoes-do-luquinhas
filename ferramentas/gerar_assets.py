@@ -86,8 +86,12 @@ def olhos(expr, cx=0, cy=0, iris="#3F6FC4"):
         if expr == "feliz":
             out.append(f'<path d="M{x-32} {cy+6} Q{x} {cy-30} {x+32} {cy+6}" fill="none" stroke="{OL}" stroke-width="{OW+2}" stroke-linecap="round"/>')
             continue
+        if expr == "fechado":   # olhos fechados, calmo (pensando em alguém)
+            out.append(f'<path d="M{x-32} {cy-2} Q{x} {cy+22} {x+32} {cy-2}" fill="none" stroke="{OL}" stroke-width="{OW+2}" stroke-linecap="round"/>'
+                       f'<path d="M{x+lado*30} {cy+2} l{lado*9} 7" stroke="{OL}" stroke-width="5" stroke-linecap="round"/>')
+            continue
         out.append(f'<ellipse cx="{x}" cy="{cy}" rx="40" ry="{ry}" fill="#FFFFFF" stroke="{OL}" stroke-width="{OW}"/>')
-        py = cy + (6 if expr in ("triste", "preocupado") else 2)
+        py = cy + (6 if expr in ("triste", "preocupado") else (-4 if expr == "emocionado" else 2))
         out.append(f'<circle cx="{x+lado*2}" cy="{py}" r="27" fill="{iris}" stroke="{esc(iris,0.6)}" stroke-width="4"/>')
         out.append(f'<circle cx="{x+lado*2}" cy="{py}" r="15" fill="{esc(iris,0.35)}"/>')
         out.append(f'<circle cx="{x+lado*2+9}" cy="{py-10}" r="8" fill="#FFFFFF"/>')
@@ -99,11 +103,19 @@ def olhos(expr, cx=0, cy=0, iris="#3F6FC4"):
                 out.append(f'<path d="M{x-40} {cy-ry+lid+6} Q{x} {cy-ry-4} {x+40} {cy-ry+lid+6} L{x+40} {cy-ry-6} L{x-40} {cy-ry-6} Z" fill="{OL}" opacity="0.9"/>')
             out.append(f'<path d="M{x-38} {cy-ry+10} Q{x} {cy-ry-8} {x+38} {cy-ry+10}" fill="none" stroke="{OL}" stroke-width="{OW+2}" stroke-linecap="round"/>')
     # sobrancelhas
-    sb = {"neutro": (0, 0), "feliz": (-8, 0), "triste": (6, 18), "surpreso": (-16, 0), "preocupado": (4, 14)}[expr]
+    sb = {"neutro": (0, 0), "feliz": (-8, 0), "fechado": (-4, 0), "emocionado": (2, 12), "triste": (6, 18), "surpreso": (-16, 0), "preocupado": (4, 14)}[expr]
     for lado in (-1, 1):
         x = cx + lado * 50
         out.append(f'<path d="M{x-24} {cy-66+sb[0]+(sb[1] if lado==1 else -sb[1])*0} Q{x} {cy-78+sb[0]} {x+24} {cy-66+sb[0]}" '
                    f'transform="rotate({lado*-sb[1]*0.8} {x} {cy-70})" fill="none" stroke="{OL}" stroke-width="9" stroke-linecap="round"/>')
+    if expr == "emocionado":   # olhos marejados + lágrima brilhando
+        for lado in (-1, 1):
+            x = cx + lado * 50
+            out.append(f'<path d="M{x-34} {cy+26} Q{x} {cy+38} {x+34} {cy+26}" fill="none" stroke="#BFE3FF" stroke-width="7" stroke-linecap="round" opacity=".9"/>')
+        x = cx - 62
+        out.append(f'<path d="M{x} {cy+40} q-14 30 0 40 q14 -10 0 -40 Z" fill="#CFEAFF" stroke="{OL}" stroke-width="4" stroke-linejoin="round"/>'
+                   f'<circle cx="{x-3}" cy="{cy+66}" r="4" fill="#FFFFFF"/>'
+                   f'<path d="M{x-24} {cy+56} l-12 -4 M{x-22} {cy+70} l-14 4 M{x+18} {cy+60} l12 -4" stroke="#FFE38A" stroke-width="4" stroke-linecap="round"/>')
     return "".join(out)
 
 def boca(expr, cy=72):
@@ -113,6 +125,8 @@ def boca(expr, cy=72):
                  f'<path d="M-14 {cy+12} Q0 {cy+22} 14 {cy+12}" fill="none" stroke="#F08A9A" stroke-width="6" stroke-linecap="round"/>',
         "triste": f'<path d="M-18 {cy+8} Q0 {cy-6} 18 {cy+8}" fill="none" stroke="{OL}" stroke-width="6" stroke-linecap="round"/>',
         "surpreso": f'<ellipse cx="0" cy="{cy+4}" rx="13" ry="17" fill="#B8434E" stroke="{OL}" stroke-width="6"/>',
+        "fechado": f'<path d="M-18 {cy} Q0 {cy+14} 18 {cy}" fill="none" stroke="{OL}" stroke-width="6" stroke-linecap="round"/>',
+        "emocionado": f'<path d="M-26 {cy-6} Q0 {cy+26} 26 {cy-6} Q0 {cy+2} -26 {cy-6} Z" fill="#B8434E" stroke="{OL}" stroke-width="6" stroke-linejoin="round"/>',
         "preocupado": f'<path d="M-18 {cy+4} q9 -8 18 0 q9 8 18 0" fill="none" stroke="{OL}" stroke-width="6" stroke-linecap="round"/>',
     }[expr]
 

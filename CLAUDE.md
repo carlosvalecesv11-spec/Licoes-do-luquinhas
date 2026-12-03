@@ -38,6 +38,36 @@ números flutuando (+1, +100), brilho/partículas, punch-in no rosto, primeiro p
 `episodios/<ep>/roteiro.md` traz o roteiro plano a plano com o efeito de cada plano. O `cenas.json` do EP02 é da versão antiga e
 não segue esse ritmo: o usuário monta os vídeos; use os assets e o roteiro como base.
 
+## Assets do EP02 por plano (v2)
+`python3 ferramentas/ep02_assets.py` gera tudo (SVG em `assets/`, PNG pronto pro editor em `png/ep02/`).
+`python3 ferramentas/previa_ep02.py` monta um quadro de cada plano em `png/ep02/planos/` e a folha `previews/ep02-planos.png`.
+Pontos do pulso nos closes (pra prender o balão): `assets/ancoras-ep02.json`.
+
+| Plano | Cenário | Personagem / close | Efeitos |
+|---|---|---|---|
+| 1 | praca | figurantes com balão | ceu-de-baloes |
+| 2 | maternidade (desfocada) | closes/close-pulso-bebe | balão, pop, faiscas |
+| 3 | praca | figurante-03-fechado | fio-de-luz |
+| 4 | rua | figurante-04 + balão | numeros/mais-1 |
+| 5 | rua | figurantes 01/03/08 + balão gigante | mais-250, mais-900 |
+| 6 | praca | cenas/crianca-quase-voando | — |
+| 7 | esquina (dessaturada) | — | vinheta |
+| 8 | — | closes/close-pulso-dona-cida-noite + balão murcho | lupa, numeros/0 |
+| 9 | cozinha-dona-cida | — | — |
+| 10 | rua | dona-cida-parado-preocupado + props/bolsa | figurante desfocado na frente |
+| 11 | rua | lucas-parado-surpreso (punch-in) | — |
+| 12 | rua | lucas-parado-feliz | lampada-ideia, faiscas |
+| 13 | quarto-noite | lucas-deitado-sonhando | relogio + ponteiros girando |
+| 14 | telhados-noite (panorâmica 3240 px, câmera da esquerda pra direita) | — | fio-de-luz-telhados |
+| 15 | — | closes/close-pulso-dona-cida-manha + balão pequeno | mais-1, faiscas |
+| 16 | split-escola / split-cozinha / split-janelas (empilhados) | já com as pessoas de olhos fechados | — |
+| 17 | cidade-de-cima | — | fios-de-luz-cidade |
+| 18 | fundo escuro | balão gigante | holofote, números 1 → 12 → 87 → 340 |
+| 19 | praca | dona-cida-acenando-feliz + balão gigante | confete |
+| 20 | praca (desfocada) | dona-cida-parado-emocionado (close) | faiscas |
+| 21 | noite-bokeh | — | lição escrita |
+| 22 | rua | lucas-parado-feliz (close) | — |
+
 ## Regras de estilo (não mudar sem o usuário pedir)
 - Traço do vídeo de referência: contorno fino azul-marinho #2C2F45, braços em gomos, olhos grandes, cores pastel, fundo desfocado.
 - Lucas sempre com a mesma roupa (camiseta amarela #F2C45A). Ninguém mais no elenco usa amarelo.
