@@ -34,12 +34,12 @@ Cada cena: `fundo` (nome de `assets/cenarios`), `desfoque`, `texto` (narração;
 - `{"tipo":"prop","src":"props/bolsa.svg","x":640,"y":1540,"w":280}` — x = centro, y = topo
 
 ## Como animar (OBRIGATÓRIO)
-Leia `docs/guia-de-animacao.md` antes de montar qualquer vídeo. Nenhum personagem fica parado na frente do cenário:
+Leia `docs/guia-de-animacao.md` e `docs/analise-referencia-2.md` antes de montar qualquer vídeo (ritmo calmo: planos de 3 a 8 s, vídeo de 2 a 2,5 min). Nenhum personagem fica parado na frente do cenário:
 câmera sempre em movimento, personagens respirando/piscando/andando/reagindo e interagindo, transição em toda troca de plano.
 O roteiro de cada episódio (`episodios/<ep>/roteiro.md`) diz, plano a plano, a câmera, a ação, o efeito, a transição e o som.
 
 ## Referência de ritmo e efeitos
-`referencias/` tem os vídeos de referência do usuário. O padrão é: imagem nova a cada 1–2 s, close em objeto, lupa de detalhe,
+`referencias/` tem os vídeos de referência do usuário. O padrão é: close em objeto, lupa de detalhe,
 números flutuando (+1, +100), brilho/partículas, punch-in no rosto, primeiro plano desfocado, whip pan, tela dividida, time-lapse.
 `episodios/<ep>/roteiro.md` traz o roteiro plano a plano com o efeito de cada plano. O `cenas.json` do EP02 é da versão antiga e
 não segue esse ritmo: o usuário monta os vídeos; use os assets e o roteiro como base.
@@ -85,5 +85,5 @@ Pontos do pulso nos closes (pra prender o balão): `assets/ancoras-ep02.json`.
 - Traço do vídeo de referência: contorno fino azul-marinho #2C2F45, braços em gomos, olhos grandes, cores pastel, fundo desfocado.
 - Lucas sempre com a mesma roupa (camiseta amarela #F2C45A). Ninguém mais no elenco usa amarelo.
 - Toda história começa com "Nesse lugar," e a estrela é a cidade, não o Lucas.
-- Legenda: 1 a 3 palavras por vez, Baloo 2 ExtraBold, palavra-chave em amarelo. Vídeos de 60 a 75 s.
+- Legenda: 1 a 3 palavras por vez, Baloo 2 ExtraBold, palavra-chave em amarelo. Vídeos de 2 a 2,5 min.
 - **Repositório público:** nunca adicionar fotos reais do Lucas ou da família.

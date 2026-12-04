@@ -5,11 +5,21 @@ fazem coisas, um interage com o outro e cada troca de plano tem uma transição.
 
 ## Regras de retenção
 1. **Gancho nos 2 primeiros segundos:** o vídeo abre já em movimento, no momento mais visual da regra (nunca num cenário parado).
-2. **Algo muda na tela a cada 1–2 s:** corte, zoom, número subindo, personagem reagindo. Nenhum plano passa de 3 s sem movimento novo.
+2. **Ritmo calmo (medido no vídeo de referência 2, ver `docs/analise-referencia-2.md`):** plano de 3 a 4 s em média, 5 a 8 s
+   nos momentos tristes; fala a ~2,6 palavras por segundo com pausas. O corte só vem quando a história muda de assunto —
+   dentro do plano sempre tem movimento (personagem agindo, zoom lento, efeito crescendo). Vídeo de 2 a 2,5 min.
 3. **Pergunta aberta:** até 15 s o vídeo cria uma dúvida ("mas tinha a Dona Cida…") que só fecha no final.
 4. **Quebra de padrão a cada ~10 s:** muda a cor, o lugar ou o ritmo (silêncio, câmera lenta, tela escura).
 5. **Silêncio antes da virada:** 0,5–1 s sem música e com a cor dessaturada antes do momento principal.
 6. **Final que pede comentário:** a última fala é uma pergunta e o Lucas olha pra câmera.
+
+## Recursos de história (do vídeo de referência 2)
+- **Exemplos engraçados antes do drama:** depois da regra, 2 a 4 situações rápidas do dia a dia mostrando a regra.
+- **Plantar e colher:** algo pequeno do começo volta no final com outro sentido.
+- **A regra piora/melhora com o tempo:** placas de tempo ("1 SEMANA", "DOMINGO") e o mesmo cenário mudando aos poucos.
+- **Investigação:** a criança junta pistas com a `lupa`, uma pista por plano, com placa "PISTA 1".
+- **Imaginação/lembrança:** imaginação em nuvem translúcida; lembrança em sépia.
+- **Plano aberto com personagem pequeno** = solidão; **close enorme no rosto** = emoção.
 
 ## Câmera (aplicar em todos os planos)
 - **Push-in:** zoom lento de 1,00 → 1,08 ao longo do plano (padrão de todo plano "parado").
