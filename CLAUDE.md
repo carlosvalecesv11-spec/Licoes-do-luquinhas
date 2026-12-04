@@ -6,23 +6,32 @@ e termina com uma lição. O Lucas é o mascote: menino de camiseta amarela com 
 ## Estrutura
 - `assets/` — tudo em SVG: `personagens/` (lucas, dona-cida, pipoca, figurantes), `cenarios/`, `efeitos/` (balões, luz/grão), `props/`, `perfil/`, `banner-tiktok/`, `fontes/`.
 - `ferramentas/` — geradores em Python (`lucas.py`, `gerar_assets.py`, `efeitos_balao.py`, `perfil.py`, `banner_tiktok.py`, `fundo_perfil_tiktok.py`) e `render_episodio.py`.
-- `compositor/episodio.html` — monta o vídeo a partir de `episodios/<ep>/cenas.json`. `compositor/ancoras.js` diz onde fica a mão de cada personagem (pra prender balão no pulso).
+- `compositor/planos.html` — motor de animação (canvas): toca `episodios/<ep>/planos.js`, que tem cada plano do roteiro em código
+  (câmera, personagens respirando/piscando/andando, efeitos, whip pan, zoom através, flash, escurecer) e a legenda palavra por palavra.
+- `compositor/episodio.html` — montagem simples antiga a partir de `episodios/<ep>/cenas.json`. `compositor/ancoras.js` diz onde fica a mão de cada personagem (pra prender balão no pulso).
 - `episodios/<ep>/` — `cenas.json` (o vídeo), `roteiro.md` (texto da narração), e opcionalmente `narracao.mp3` e `trilha.mp3`.
 - `render/` — saída dos vídeos (fica fora do git).
 
 ## Comandos
 ```
-pip install playwright && playwright install chromium     # 1ª vez (precisa também de ffmpeg)
-python3 ferramentas/render_episodio.py ep02-balao-no-pulso # gera render/ep02-balao-no-pulso/ep02-balao-no-pulso.mp4
+pip install playwright numpy && playwright install chromium   # 1ª vez (precisa também de ffmpeg)
+cp assets/fontes/*.ttf ~/.fonts/ && fc-cache -f               # 1ª vez: fonte Baloo 2 no sistema (texto dentro dos SVGs)
+python3 ferramentas/render_episodio.py ep02-balao-no-pulso # gera render/ep02-balao-no-pulso/ep02-balao-no-pulso.mp4 (usa planos.js se existir)
+python3 ferramentas/render_episodio.py ep02-balao-no-pulso --quadros 4.5 22.6   # só fotos desses segundos, pra conferir
+python3 ferramentas/ep02_extras.py                         # desenhos extras do EP02 (sorvete, "!", balão de fala, gato, piscadas, sala de aula…)
+python3 ferramentas/sons_ep02.py saida.wav                 # trilha + efeitos sonoros sintetizados do EP02 (o render chama sozinho)
 python3 ferramentas/lucas.py                               # redesenha o Lucas (todas as poses/expressões)
 python3 ferramentas/gerar_assets.py                        # redesenha cenários, figurantes, Dona Cida, logo
 python3 ferramentas/elenco.py                              # redesenha Dona Cida, figurantes e Pipoca no traço do Lucas
 python3 ferramentas/efeitos_balao.py                       # balões + ancoras.js (rode depois de mexer em personagens)
-npx serve .   →  /compositor/episodio.html?ep=ep02-balao-no-pulso&t=10   # ver um quadro no navegador
+npx serve .   →  /compositor/planos.html?ep=ep02-balao-no-pulso&t=10    # ver um quadro no navegador (&play=1 toca)
 ```
 
 ## Narração
-- Quando o usuário mandar um áudio de narração, salve como `episodios/<ep>/narracao.mp3` e renderize de novo.
+- Quando o usuário mandar um áudio de narração, salve como `episodios/<ep>/narracao.mp3` e renderize de novo
+  (os efeitos e a trilha de `ferramentas/sons_ep02.py` entram por baixo, mais baixos).
+- No EP02 animado, o tempo de cada plano fica em `PLANOS` (ini/fim) e o de cada fala em `LEGENDAS` no `planos.js`; com a narração,
+  ajuste esses tempos (e os do `sons_ep02.py`) pros tempos reais da fala.
 - Se a narração não bater com as cenas, ajuste `"duracao"` de cada cena no `cenas.json` (em segundos) usando os tempos reais da fala
   (dá pra medir com `ffmpeg -i narracao.mp3 -af silencedetect=n=-35dB:d=0.4 -f null -`). Sem `"duracao"`, a cena dura palavras ÷ 2,6 + 0,7 s.
 
