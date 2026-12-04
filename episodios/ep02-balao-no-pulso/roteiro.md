@@ -1,189 +1,140 @@
-# EP02 — O balão no pulso (v3, imersivo)
+# EP02 — O balão no pulso (v4, ritmo do vídeo de referência 2)
 
 **Regra:** todo mundo tem um balão no pulso que enche quando alguém pensa na pessoa.
 **Lição:** pensar em alguém não custa nada, mas pra quem tá sozinho muda tudo.
-**Duração:** ~72 s · 27 planos · formato 1080×1920. Seguir `docs/guia-de-animacao.md` em TODOS os planos
-(respirar, piscar, push-in, parallax, legenda com pulinho). Imagens de referência de cada plano: `png/ep02/planos/`.
+**Duração:** ~2 min 39 s · 35 planos · 345 palavras (fala calma, ~2,6 palavras por segundo).
 
-**Gancho:** o vídeo abre com um balão nascendo com POP na cara da câmera. **Pergunta aberta:** "por que o balão
-dela não enche?" (plano 9), que só fecha no plano 24. **Quebras de padrão:** a cor some no plano 8, a noite chega
-no 15 e o silêncio vem no 21.
+Ritmo (ver `docs/analise-referencia-2.md`): **plano médio de 3 a 4 s, momentos tristes de 5 a 8 s**. O movimento vem de dentro do
+plano (personagem agindo, zoom lento, efeito crescendo), não de cortes. Seguir também `docs/guia-de-animacao.md`
+(respirar, piscar, legenda com pulinho, transições).
 
-Cada plano tem: **tempo** · 🎥 câmera · 🎭 o que os personagens fazem · ✨ efeitos · ➡️ transição pro próximo · 🔊 som · 🗣️ fala.
+**Plantar e colher:** a mesa pra três (atos 2 e 7), "o meu é tímido" (ato 2) × balão gigante (ato 5),
+o fio de luz do Lucas (ato 4) × o fio voltando pro Lucas (ato 7), o telefone que não toca (atos 3 e 6).
 
----
+**Desenhos novos (gerar no traço do Lucas com `ferramentas/elenco.py` e `ferramentas/ep02_assets.py`):** seu Mário (padeiro),
+os dois filhos adultos da Dona Cida, padaria (fachada e balcão), caixa de correio, telefone, apartamento da cidade grande, sorvete,
+placas de tempo ("DOMINGO", "1 SEMANA", "2 SEMANAS", "PISTA 1/2/3"), mapa do Brasil, balõezinhos de fala.
 
-### ATO 1 — A regra (0–17 s)
+Cada plano: tempo · lugar/assets — 🎥 câmera · 🎭 ação · ✨ efeito · ➡️ transição · 🔊 som — 🗣️ fala.
 
-**1 · 0,0–1,8 s · Maternidade**
-🎥 Câmera colada no pulso do bebê (`closes/close-pulso-bebe`, fundo `maternidade` desfocado) e afastando rápido.
-🎭 O bebê mexe o bracinho, abre um sorriso dormindo.
-✨ Um balão coral nasce do pulso: escala 0 → 1,1 → 1,0 com POP (`efeitos/pop`), flash branco e `faiscas`.
-➡️ **Zoom através do balão**: a câmera entra no balão coral até a tela ficar coral.
-🔊 pop! + sininho. 🗣️ "Nesse lugar, todo mundo nasce com um balão preso no pulso."
+### ATO 1 — A regra (gancho e exemplos engraçados)
+**1 · 0.0–4.7 s (4.7 s) · Close do pulso do bebê (`closes/close-pulso-bebe`), maternidade desfocada**  
+🎥 Começa colada no pulso e afasta devagar · 🎭 O bebê mexe o bracinho dormindo · ✨ Balão coral nasce com POP, flash branco e faíscas · ➡️ Corte quando o balão termina de encher · 🔊 pop + sininho  
+🗣️ Nesse lugar, todo mundo nasce com um balão preso no pulso.
+**2 · 4.7–9.7 s (5.0 s) · Praça vista do alto, céu de balões (`praca` + `ceu-de-baloes`)**  
+🎥 Desce devagar entre os balões até a praça · 🎭 Gente passando com balões de todos os tamanhos (figurantes 01, 04, 08 andando) · ✨ Parallax: balões da frente passam desfocados · ➡️ Corte · 🔊 trilha leve começa  
+🗣️ E toda vez que alguém pensa em você, ele enche um pouquinho.
+**3 · 9.7–16.8 s (7.0 s) · Tela dividida em 2: em cima a mãe (figurante-02) no trabalho olhando a foto do filho; embaixo a sala de aula com o figurante-06**  
+🎥 Painéis parados, só o movimento dos personagens · 🎭 A mãe sorri pra foto → embaixo o balão do menino dá um puxão e ele levanta a mão sem querer; a turma ri · ✨ Fio de luz desce do painel de cima pro de baixo · ➡️ Corte · 🔊 risadinhas da turma  
+🗣️ A mãe lembrou do filho no trabalho? O balão dele dá um puxão no meio da aula.
+**4 · 16.8–22.5 s (5.7 s) · Festa de aniversário na praça (`cenas/crianca-quase-voando`)**  
+🎥 Câmera sobe junto com a criança · 🎭 A figurante-07 começa a subir com os balões; a mãe pula e agarra o pé dela; todo mundo ri · ✨ Linhas de movimento, confete · ➡️ Corte seco quando os pés voltam pro chão · 🔊 parabéns ao fundo + 'ôôôpa!'  
+🗣️ E no dia do aniversário… tem criança que precisa ser segurada pelo pé.
 
-**2 · 1,8–4,0 s · Praça vista do alto**
-🎥 A tela coral vira um balão entre dezenas (`ceu-de-baloes`) e a câmera desce entre eles até a praça.
-🎭 Gente andando cruzando o quadro (figurantes 01, 04, 08 deslizando com quique), cada um com seu balão balançando.
-✨ Parallax: balões da frente passam rápido e desfocados.
-➡️ Whip pan pra direita. 🔊 whoosh. 🗣️ "E ele enche…"
+### ATO 2 — A Dona Cida
+**5 · 22.5–25.2 s (2.7 s) · Esquina vazia (`esquina`), dessaturada**  
+🎥 Câmera parada; a música some · 🎭 A Dona Cida entra devagar pela direita, olhando pro chão; uma folha seca passa · ✨ Só ela tem cor · ➡️ Corte · 🔊 a trilha para; vento  
+🗣️ Mas tinha a Dona Cida.
+**6 · 25.2–29.4 s (4.2 s) · Close do pulso no escuro (`closes/close-pulso-dona-cida-noite`)**  
+🎥 Push-in lento até a lupa · 🎭 O balão murcho pendurado balança fraquinho · ✨ `lupa` entra girando; número `0` cinza · ➡️ Corte · 🔊 pfff de balão vazio  
+🗣️ O balão dela era o mais murcho da cidade.
+**7 · 29.4–33.7 s (4.3 s) · Praça, Dona Cida com duas crianças (figurantes 06 e 09)**  
+🎥 Plano médio, câmera parada · 🎭 As crianças apontam pro balão murcho; ela se abaixa, sorri e responde com uma piscadinha · ✨ — · ➡️ Corte · 🔊 risadinha das crianças  
+🗣️ Se uma criança perguntava, ela dizia: "O meu é tímido."
+**8 · 33.7–36.9 s (3.2 s) · Rua, Dona Cida guardando o balão (`dona-cida-parado-preocupado` + `props/bolsa`)**  
+🎥 Primeiro plano desfocado (figurante-05 passando na frente) · 🎭 Ela olha pros lados, enfia o balão na bolsa e fecha rápido · ✨ — · ➡️ Escurecer · 🔊 zíper  
+🗣️ E escondia o balão dentro da bolsa.
+**9 · 36.9–43.8 s (6.9 s) · Cozinha da Dona Cida no domingo (`cozinha-dona-cida`) — mesa com **3 pratos****  
+🎥 Câmera passeia devagar: porta-retratos dos filhos → mesa · 🎭 Ela arruma três pratos com cuidado e senta pra esperar · ✨ Placa "DOMINGO"; ponteiro do relógio andando · ➡️ Corte · 🔊 tic-tac  
+🗣️ Todo domingo, ela arrumava a mesa pra três. Ela e os dois filhos, que moravam longe.
+**10 · 43.8–47.8 s (4.0 s) · Mesmo plano, fim de tarde (luz laranja, sombra comprida)**  
+🎥 Mesma câmera parada (time-lapse de luz) · 🎭 Ela levanta e guarda dois pratos de volta no armário · ✨ Luz da janela mudando de amarela pra laranja · ➡️ Escurecer lento · 🔊 silêncio  
+🗣️ E todo domingo, tirava dois pratos de volta.
 
-**3 · 4,0–5,6 s · Banco da praça**
-🎥 Push-in na figurante-03 (senhora) sentada de olhos fechados (`figurante-03-fechado`).
-🎭 Ela sorri devagar, pensando.
-✨ Um fio de luz (`fio-de-luz`) sai do peito dela e dispara pra fora do quadro pela direita.
-➡️ **A câmera segue o fio** (pan rápido) até o próximo plano. 🔊 "fiuuu" brilhante. 🗣️ "…toda vez que alguém pensa em você."
+### ATO 3 — O Lucas repara
+**11 · 47.8–50.9 s (3.1 s) · Rua, Lucas do outro lado tomando sorvete**  
+🎥 Punch-in no rosto dele · 🎭 Ele para de lamber e fica olhando a Dona Cida passar · ✨ "!" em cima da cabeça · ➡️ Corte · 🔊 tóim  
+🗣️ O Lucas foi o primeiro a reparar.
+**12 · 50.9–54.9 s (4.0 s) · Rua, Lucas seguindo a Dona Cida de longe**  
+🎥 Câmera lateral acompanhando os dois andando · 🎭 Ela anda; ele vai atrás se escondendo atrás de um poste e de uma árvore · ✨ Pegadinhas de desenho no chão · ➡️ Corte · 🔊 passinhos na ponta do pé (engraçado)  
+🗣️ Ele começou a seguir a Dona Cida pela cidade.
+**13 · 54.9–58.9 s (4.0 s) · Close: caixa de correio (NOVO) aberta, vazia**  
+🎥 Lupa do Lucas entra no quadro · 🎭 A mão dela abre a caixa; só tem uma teia de aranha · ✨ `lupa`; placa "PISTA 1" · ➡️ Corte · 🔊 rangido da portinha  
+🗣️ Toda manhã ela abria a caixa de correio. Vazia.
+**14 · 58.9–61.7 s (2.8 s) · Padaria do seu Mário, balcão**  
+🎥 Plano médio · 🎭 Ela levanta um dedo: um pão só. O Lucas espia pela vitrine. · ✨ `lupa` no saquinho com um pão; placa "PISTA 2" · ➡️ Corte · 🔊 sininho da porta  
+🗣️ Na padaria, pedia um pão só.
+**15 · 61.7–67.1 s (5.4 s) · Noite, casa da Dona Cida vista da rua, janela acesa; telefone (NOVO) na mesinha**  
+🎥 Push-in lento até a janela · 🎭 Ela sentada olhando o telefone; o Lucas embaixo, de pijama, olhando pra cima · ✨ Telefone com a tela apagada; placa "PISTA 3" · ➡️ Corte · 🔊 grilos  
+🗣️ E de noite, ficava na janela olhando pro telefone que não tocava.
+**16 · 67.1–72.1 s (5.0 s) · Quarto do Lucas (`quarto-noite`), ele sentado na cama**  
+🎥 Close lento no rosto dele · 🎭 Ele junta as três pistas: elas aparecem flutuando em volta dele (caixa, pão, telefone) e se juntam · ✨ Pistas em nuvem translúcida · ➡️ Corte · 🔊 notas tristes de piano  
+🗣️ Aí ele entendeu: ninguém pensava nela. Não por maldade. Só esqueceram.
 
-**4 · 5,6–7,2 s · Rua**
-🎥 O fio entra pela esquerda e acerta o pulso da figurante-04.
-🎭 Ela leva um susto (pulo de susto), olha pro balão e abre um sorriso; o braço sobe um pouco com o puxão.
-✨ O balão dela faz "boing" (0,8 → 1,2 → 1,1) e um `+1` dourado sobe.
-➡️ Corte seco no "boing". 🔊 boing + sininho.
+### ATO 4 — A ideia
+**17 · 72.1–77.7 s (5.6 s) · Quarto, Lucas deitado (`lucas-deitado-sonhando`), relógio na parede**  
+🎥 Do relógio desce até ele · 🎭 Antes de deitar, a `lampada-ideia` acende em cima dele; depois ele aperta os olhos com força, pensando · ✨ Relógio dá uma volta inteira; brilho no peito dele · ➡️ O fio de luz sai pela janela e a câmera vai junto · 🔊 tic-tac  
+🗣️ Fechou os olhos e pensou na Dona Cida. De propósito. Um minuto inteiro.
+**18 · 77.7–80.2 s (2.5 s) · Telhados à noite (`telhados-noite` + `fio-de-luz-telhados`)**  
+🎥 Pan lento da casa do Lucas até a da Dona Cida · 🎭 — · ✨ O fio se desenha por cima dos telhados e entra na janela dela · ➡️ Escurecer · 🔊 fiuuu suave  
+🗣️ (sem fala — só imagem e som)
+**19 · 80.2–83.7 s (3.5 s) · Manhã, close do pulso (`closes/close-pulso-dona-cida-manha`)**  
+🎥 Câmera parada · 🎭 O balão sobe um dedinho · ✨ `+1` pequeno · ➡️ Corte · 🔊 passarinhos + boing pequeno  
+🗣️ De manhã, o balão dela subiu um dedinho.
+**20 · 83.7–87.5 s (3.8 s) · Cozinha, Dona Cida olhando o balão**  
+🎥 Punch-in no rosto · 🎭 Ela olha pro balão, olha pros lados, olha pra câmera — não entende · ✨ — · ➡️ Corte · 🔊 "hã?"  
+🗣️ Ela olhou pros lados… e não entendeu nada.
+**21 · 87.5–93.0 s (5.5 s) · Tela dividida em 3 (`split-escola`, `split-cozinha`, `split-janelas`)**  
+🎥 Os painéis entram deslizando um de cada vez · 🎭 Painel 1: o Lucas cochicha pra figurante-09, que cochicha pro 06. Painéis 2 e 3: cada um conta pro do lado · ✨ — · ➡️ Corte · 🔊 3 sininhos  
+🗣️ O Lucas contou pros amigos. Os amigos, pros pais. Os pais, pros vizinhos.
+**22 · 93.0–98.1 s (5.2 s) · Cidade vista de cima à noite (`cidade-de-cima` + `fios-de-luz-cidade`)**  
+🎥 Câmera bem alta girando devagar · 🎭 — · ✨ Os fios aparecem um por um, depois todos juntos, chegando na casa lilás; a casa pulsa · ➡️ Corte · 🔊 coro de sininhos crescendo  
+🗣️ E toda noite, antes de dormir, a cidade inteira pensava nela.
 
-**5 · 7,2–9,4 s · Rua cheia**
-🎥 Câmera recua rápido mostrando a rua inteira.
-🎭 Figurantes 01, 03 e 08 andando juntos, conversando (um vira pro outro), balões gigantes batendo um no outro.
-✨ `+250` e `+900` subindo sobre os balões, confete leve.
-➡️ Whip pan pra cima. 🔊 risadas de fundo. 🗣️ "Gente muito querida anda com balão gigante."
+### ATO 5 — O balão cresce
+**23 · 98.1–103.0 s (4.8 s) · Rua, Dona Cida tentando enfiar o balão na bolsa**  
+🎥 Plano médio · 🎭 O balão não cabe; ela empurra, ele escapa e sobe de novo · ✨ Placa "1 SEMANA" · ➡️ Corte · 🔊 boing + risada da rua  
+🗣️ Em uma semana, o balão já não cabia mais na bolsa.
+**24 · 103.0–107.8 s (4.8 s) · Praça, Dona Cida agarrada no poste com o balão gigante**  
+🎥 Câmera de baixo pra cima, tremendo · 🎭 O balão puxa e os pés dela saem do chão; ela segura firme no poste · ✨ Placa "2 SEMANAS"; contador `87 → 340` · ➡️ Corte · 🔊 vento + plateia "ooh"  
+🗣️ Em duas, ela precisou segurar no poste pra não sair voando.
+**25 · 107.8–113.5 s (5.7 s) · Praça inteira olhando (figurantes em volta, Lucas no meio)**  
+🎥 Recuo lento mostrando a multidão · 🎭 Todo mundo olha pra cima; o Lucas leva o dedo à boca pedindo segredo pros amigos · ✨ Confete · ➡️ Corte · 🔊 murmúrio  
+🗣️ A praça inteira parou pra olhar. E ninguém contou pra ela por quê.
 
-**6 · 9,4–11,6 s · Praça (criança voando)**
-🎥 A câmera sobe acompanhando `cenas/crianca-quase-voando`.
-🎭 A figurante-07 sobe com os balões, balançando as pernas e rindo; a mãe (figurante-02) pula e agarra o pé dela, o
-corpo da mãe estica (squash) e as duas descem de volta.
-✨ Linhas de movimento, tremida quando a mãe agarra.
-➡️ Corte seco quando os pés tocam o chão. 🔊 "ôôôpa!" + risada. 🗣️ "Tem criança que quase sai voando."
+### ATO 6 — A virada
+**26 · 113.5–119.1 s (5.6 s) · Cozinha à noite, telefone na mesa**  
+🎥 Close no telefone, câmera parada · 🎭 A Dona Cida, com o balão enorme batendo no teto, olha pro telefone apagado · ✨ Tudo dessaturado de novo · ➡️ Corte · 🔊 silêncio total por 1 s  
+🗣️ Mas tinha uma coisa que o balão não fazia: o telefone tocar.
+**27 · 119.1–125.3 s (6.3 s) · Praça, alguém (figurante-08) tirando foto com o celular**  
+🎥 Zoom dentro da tela do celular · 🎭 Na tela: a foto da Dona Cida segurando no poste; aparecem coraçõezinhos e números subindo (`+1 mil`, `+50 mil`) · ✨ Foto viajando por um mapa do Brasil com fios de luz · ➡️ Corte · 🔊 notificações  
+🗣️ Até que alguém tirou uma foto dela no poste. E a foto rodou o país.
+**28 · 125.3–128.9 s (3.6 s) · Longe: apartamento na cidade grande (NOVO), os dois filhos adultos (NOVOS) olhando o celular**  
+🎥 Push-in lento nos dois · 🎭 Eles veem a foto, se olham, ficam sérios · ✨ Lembrança em **sépia**: os dois pequenos almoçando com a mãe · ➡️ Corte · 🔊 piano  
+🗣️ Lá longe, os dois filhos viram a foto…
+**29 · 128.9–133.4 s (4.4 s) · Close no filho (NOVO), olhos marejados**  
+🎥 Punch-in lento · 🎭 Ele pega o telefone e liga · ✨ — · ➡️ Corte seco no primeiro toque · 🔊 trrrim  
+🗣️ e pensaram: "Quando foi a última vez que eu liguei?"
+**30 · 133.4–135.9 s (2.5 s) · Cozinha da Dona Cida, telefone tocando**  
+🎥 Câmera parada · 🎭 Ela leva um susto, olha pro telefone, atende com a mão tremendo · ✨ O telefone pula a cada toque · ➡️ Escurecer · 🔊 trrrim alto  
+🗣️ (sem fala — só imagem e som)
 
-### ATO 2 — A Dona Cida (11–30 s)
-
-**7 · 11,6–13,0 s · Rua → esquina**
-🎥 Whip pan de volta pra rua; a câmera passa da multidão e para numa esquina vazia (`esquina`).
-✨ No meio do whip a cor some: o plano termina dessaturado, com vinheta forte.
-➡️ Corte. 🔊 a música para de repente. 🗣️ "Mas tinha a Dona Cida."
-
-**8 · 13,0–15,0 s · Esquina**
-🎥 Câmera parada (única no vídeo) e um push-in bem lento.
-🎭 A Dona Cida (`dona-cida-parado-preocupado`) entra andando devagar pela direita, olhando pro chão. Folha seca passa.
-✨ Tudo em tons de cinza; só ela tem cor.
-➡️ Zoom através: a câmera desce até o pulso dela. 🔊 vento.
-
-**9 · 15,0–17,2 s · Close do pulso (escuro)**
-🎥 `closes/close-pulso-dona-cida-noite` com o holofote; a `lupa` entra girando e para no pulso.
-🎭 O balão lilás murcho pendurado balança fraquinho.
-✨ Número `0` cinza piscando duas vezes. Punch-in na lupa.
-➡️ Escurecer rápido. 🔊 um "pfff" de balão vazio. 🗣️ "O balão mais murcho da cidade."
-
-**10 · 17,2–19,6 s · Cozinha da Dona Cida**
-🎥 Câmera passeando da esquerda pra direita: relógio → porta-retratos dos filhos → mesa com uma cadeira só.
-🎭 A Dona Cida entra pela porta, serve um café e senta sozinha; olha pros porta-retratos.
-✨ Leve brilho nos porta-retratos, ponteiro do relógio andando.
-➡️ Match cut: a xícara redonda vira a bolsa redonda do próximo plano. 🔊 tic-tac. 🗣️ "Morava sozinha. Os filhos, longe."
-
-**11 · 19,6–22,0 s · Rua**
-🎥 Câmera atrás de um figurante desfocado em primeiro plano (figurante-05), espiando a Dona Cida.
-🎭 Ela olha pros lados, enfia o balão murcho na bolsa e fecha rápido; dá um sorrisinho sem graça pra quem passa.
-✨ Primeiro plano desfocado passando, foco nela.
-➡️ Whip pan pra esquerda. 🔊 zíper da bolsa. 🗣️ "Ela escondia o balão na bolsa, pra ninguém ver."
-
-**12 · 22,0–23,4 s · Lucas do outro lado da rua**
-🎥 O whip para no Lucas tomando sorvete. **Punch-in** forte no rosto dele.
-🎭 Ele para no meio da lambida, troca pra `surpreso` e o sorvete cai.
-✨ Tremida, "!" sobre a cabeça.
-➡️ Corte seco. 🔊 "tóim" + plop do sorvete. 🗣️ "Mas o Lucas viu."
-
-**13 · 23,4–25,0 s · Lucas pensando**
-🎥 Push-in lento.
-🎭 O Lucas põe a mão no queixo (`lucas-pensando-preocupado`), olha pro céu e, de repente, sorri (`feliz`).
-✨ A `lampada-ideia` acende com `faiscas` em cima da cabeça.
-➡️ Flash branco. 🔊 plim! 🗣️ "E teve uma ideia."
-
-### ATO 3 — A ideia (25–52 s)
-
-**14 · 25,0–28,0 s · Quarto à noite**
-🎥 Começa no relógio da parede (ponteiros girando rápido) e desce até o Lucas na cama (`lucas-deitado-sonhando`).
-🎭 Ele aperta os olhos com força, fazendo esforço pra pensar; a coberta sobe e desce com a respiração.
-✨ O relógio dá uma volta inteira em 1 s (um minuto inteiro). Brilho fraco no peito do Lucas.
-➡️ O fio de luz sai do peito dele e vai pra janela; zoom através da janela. 🔊 tic-tac acelerado.
-🗣️ "Toda noite, antes de dormir, ele pensava nela. Um minuto inteiro."
-
-**15 · 28,0–31,0 s · Telhados à noite**
-🎥 Pan pela panorâmica `telhados-noite` da casa do Lucas (esquerda) até a casa da Dona Cida (direita).
-🎭 Um gato no telhado vira a cabeça seguindo o fio (opcional).
-✨ `fio-de-luz-telhados` desenhando-se na frente da câmera, janelas acendendo quando o fio passa.
-➡️ O fio entra pela janela da Dona Cida; escurecer rápido. 🔊 "fiuuu" contínuo. 🗣️ "De propósito."
-
-**16 · 31,0–33,4 s · Manhã, close do pulso**
-🎥 `closes/close-pulso-dona-cida-manha`, luz entrando.
-🎭 O braço dela se espreguiça; o balão sobe um pouquinho e dá um puxão no pulso.
-✨ `+1` dourado, faíscas pequenas.
-➡️ Corte. 🔊 passarinhos + boing pequeno. 🗣️ "O balão dela começou a encher."
-
-**17 · 33,4–35,0 s · Rosto da Dona Cida**
-🎥 Punch-in no rosto (`dona-cida-parado-preocupado` → `surpreso`).
-🎭 Ela olha pro balão e depois pra câmera, sem entender.
-➡️ Whip pan. 🔊 "hã?". (sem fala)
-
-**18 · 35,0–37,2 s · Lucas na escola**
-🎥 Câmera desliza pela sala (`split-escola` em tela cheia).
-🎭 O Lucas cochicha no ouvido da figurante-09; ela arregala os olhos e cochicha pro figurante-06, que cochicha pra 07.
-✨ Balões de fala com corações pulando de um pro outro.
-➡️ A tela se divide. 🔊 cochichos. 🗣️ "Ele contou pros amigos."
-
-**19 · 37,2–40,0 s · Tela dividida em 3**
-🎥 Os 3 painéis (`split-escola`, `split-cozinha`, `split-janelas`) entram um depois do outro, deslizando de lados alternados.
-🎭 Em cada painel as pessoas fecham os olhos ao mesmo tempo e sorriem.
-✨ De cada painel sai um fio de luz.
-➡️ Os fios saem pelo topo e a câmera sobe junto. 🔊 3 sininhos em escada.
-🗣️ "Os amigos, pros pais. Os pais, pros vizinhos."
-
-**20 · 40,0–43,0 s · Cidade vista de cima**
-🎥 Câmera bem alta girando devagar sobre `cidade-de-cima`.
-✨ Os fios (`fios-de-luz-cidade`) vão surgindo de toda parte, um de cada vez e depois todos juntos, chegando na casa lilás.
-A casa pulsa de luz no ritmo.
-➡️ Zoom através da casa lilás. 🔊 coro de sininhos crescendo. 🗣️ "E a cidade inteira começou a pensar nela."
-
-**21 · 43,0–44,2 s · Silêncio**
-🎥 Tela azul-escura, só o holofote.
-✨ Corta toda a música. Nada se mexe por 0,8 s.
-➡️ Corte. 🔊 silêncio. 🗣️ "Um mês depois…"
-
-**22 · 44,2–47,0 s · O balão enchendo**
-🎥 Câmera de baixo pra cima no balão lilás (`holofote` + balão gigante), tremendo cada vez mais.
-✨ Contador subindo rápido `1 → 12 → 87 → 340` com tremida a cada número; o balão cresce até encher a tela.
-➡️ **Zoom através do balão**: a tela fica lilás e explode em confete revelando a praça. 🔊 sininhos acelerando + estouro de confete.
-
-### ATO 4 — A virada (47–72 s)
-
-**23 · 47,0–51,0 s · Praça**
-🎥 Câmera recuando devagar, em câmera lenta.
-🎭 A Dona Cida atravessa a praça (`dona-cida-acenando-feliz`) com o maior balão da cidade; os figurantes abrem caminho,
-apontam pra cima e aplaudem; uma criança (figurante-06) pula do lado dela.
-✨ `confete` caindo, o balão dela puxa ela um pouquinho pra cima a cada passo.
-➡️ Corte. 🔊 "aaah" da plateia + trilha volta. 🗣️ "a Dona Cida atravessou a praça com o maior balão de todos."
-
-**24 · 51,0–54,0 s · Close da Dona Cida**
-🎥 Close (`dona-cida-parado-emocionado`), push-in lento.
-🎭 Ela olha pro balão, os olhos enchem d'água e uma lágrima brilhante desce.
-✨ `faiscas` suaves atrás.
-➡️ Rack focus: o fundo entra em foco e mostra o Lucas no meio da multidão. 🔊 trilha emocionante.
-🗣️ "E ninguém nunca contou pra ela por quê."
-
-**25 · 54,0–56,0 s · Lucas na multidão**
-🎥 Punch-in no Lucas.
-🎭 Ele olha pra câmera e dá uma piscadinha (troca pra `-fechado` só de um lado ou só pisca rápido) e sorri.
-➡️ Escurecer pra noite. 🔊 "ting" da piscadinha.
-
-**26 · 56,0–64,0 s · Lição**
-🎥 `noite-bokeh` com as luzes passando devagar.
-✨ A lição aparece frase por frase, com "muda tudo" em amarelo e um brilho.
-🗣️ "Pensar em alguém não custa nada. Mas pra quem tá sozinho, muda tudo."
-
-**27 · 64,0–72,0 s · Pergunta**
-🎥 Lucas (`lucas-parado-feliz`) bem perto da câmera, segurando um balão pequeno coral.
-🎭 Ele estende o balão pra câmera, como se entregasse pra quem está assistindo.
-✨ O balão faz "boing" quando a frase termina.
-🗣️ "Em quem você pensou hoje? Comenta o nome."
+### ATO 7 — O final
+**31 · 135.9–139.9 s (4.1 s) · Cozinha no domingo (callback): mesa com 3 pratos e os 3 lugares ocupados**  
+🎥 Câmera passeia como no ato 2 · 🎭 A Dona Cida rindo com os dois filhos; o balão dela enorme no teto · ✨ Placa "DOMINGO"; faíscas · ➡️ Corte · 🔊 risadas + trilha volta  
+🗣️ No domingo seguinte, a mesa tava arrumada pra três.
+**32 · 139.9–143.0 s (3.1 s) · Mesmo plano, fim de tarde**  
+🎥 Parado · 🎭 Ninguém levanta pra guardar prato nenhum · ✨ Luz laranja · ➡️ Corte · 🔊 trilha  
+🗣️ E ninguém precisou tirar prato nenhum.
+**33 · 143.0–149.2 s (6.2 s) · Quarto do Lucas à noite, ele deitado**  
+🎥 Push-in lento · 🎭 Às 21h o balão dele dá um puxãozinho; ele abre um olho e sorri · ✨ Relógio marcando 21:00; `+1`; fio de luz entrando pela janela vindo da casa da Dona Cida · ➡️ Escurecer · 🔊 boing pequeno  
+🗣️ Agora, toda noite, o balão do Lucas dá um puxãozinho. Sempre no mesmo horário.
+**34 · 149.2–155.2 s (6.0 s) · Noite com luzes desfocadas (`noite-bokeh`), lição escrita**  
+🎥 Muito lento · 🎭 — · ✨ Frases aparecendo uma por vez · ➡️ Corte · 🔊 trilha  
+🗣️ Pensar em alguém não custa nada. Mas pra quem tá sozinho, muda tudo.
+**35 · 155.2–159.2 s (4.0 s) · Lucas bem perto da câmera com um balão pequeno coral**  
+🎥 Parado · 🎭 Ele estende o balão pra câmera · ✨ Boing no fim da frase · ➡️ Fim · 🔊 boing  
+🗣️ Em quem você pensou hoje? Comenta o nome.
 
 ---
 **Legenda do post:** Nessa cidade, dá pra ver quem tá sendo lembrado 🎈 #liçõesdolucas #nesselugar #animação
-**Faltam desenhar (o Code pode gerar com `ferramentas/elenco.py` e `ferramentas/ep02_assets.py`):** sorvete do Lucas,
-gato no telhado (opcional), balões de fala com coração, "!" de susto, folha seca. Se faltar algo, desenhar no mesmo traço.
