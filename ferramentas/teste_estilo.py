@@ -139,7 +139,7 @@ async def folha(p, porta):
 async def parte(p, porta, a, b, arq):
     nav, pg = await abrir(p, porta)
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
-                           "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", arq], stdin=subprocess.PIPE)
+                           "-c:v", "libx264", "-preset", "medium", "-crf", "25", "-tune", "grain", "-maxrate", "7M", "-bufsize", "14M", "-pix_fmt", "yuv420p", arq], stdin=subprocess.PIPE)
     for i in range(a, b):
         ff.stdin.write(base64.b64decode(await pg.evaluate(JPG, i / FPS)))
     ff.stdin.close(); ff.wait(); await nav.close()
