@@ -18,6 +18,9 @@ pip install playwright numpy && playwright install chromium   # 1ª vez (precisa
 cp assets/fontes/*.ttf ~/.fonts/ && fc-cache -f               # 1ª vez: fonte Baloo 2 no sistema (texto dentro dos SVGs)
 python3 ferramentas/render_episodio.py ep02-balao-no-pulso # gera render/ep02-balao-no-pulso/ep02-balao-no-pulso.mp4 (usa planos.js se existir)
 python3 ferramentas/render_episodio.py ep02-balao-no-pulso --quadros 4.5 22.6   # só fotos desses segundos, pra conferir
+python3 ferramentas/render_episodio.py ep03-ninguem-olha-o-ceu --planos .5      # uma foto do meio de cada plano
+python3 ferramentas/ep03_assets.py                         # personagens (menino, pai, mãe), cenários escuros e props do EP03
+python3 ferramentas/tempos_falas.py ep03-ninguem-olha-o-ceu   # tempos de cada fala (estimados, ou medidos na narracao.mp3)
 python3 ferramentas/ep02_extras.py                         # desenhos extras do EP02 (sorvete, "!", balão de fala, gato, piscadas, sala de aula…)
 python3 ferramentas/sons_ep02.py saida.wav                 # trilha + efeitos sonoros sintetizados do EP02 (o render chama sozinho)
 python3 ferramentas/lucas.py                               # redesenha o Lucas (todas as poses/expressões)
@@ -32,6 +35,9 @@ npx serve .   →  /compositor/planos.html?ep=ep02-balao-no-pulso&t=10    # ver 
   (os efeitos e a trilha de `ferramentas/sons_ep02.py` entram por baixo, mais baixos).
 - No EP02 animado, o tempo de cada plano fica em `PLANOS` (ini/fim) e o de cada fala em `LEGENDAS` no `planos.js`; com a narração,
   ajuste esses tempos (e os do `sons_ep02.py`) pros tempos reais da fala.
+- No EP03 (e nos próximos no mesmo esquema) o texto exato fica em `episodios/<ep>/falas.json` e o tempo de cada fala em `tempos.json`.
+  `planos.js` e `ferramentas/sons_<ep>.py` só leem `tempos.json`. Com a narração salva, rode
+  `python3 ferramentas/tempos_falas.py <ep>` (mede a voz e distribui as falas), confira o `tempos.json` e renderize de novo.
 - Se a narração não bater com as cenas, ajuste `"duracao"` de cada cena no `cenas.json` (em segundos) usando os tempos reais da fala
   (dá pra medir com `ffmpeg -i narracao.mp3 -af silencedetect=n=-35dB:d=0.4 -f null -`). Sem `"duracao"`, a cena dura palavras ÷ 2,6 + 0,7 s.
 
@@ -59,6 +65,13 @@ manga cobrindo o braço de cima, antebraço em gomo, mão redonda, rosto oval, o
 Muda só idade/altura (crianca, adulto, adulta, idosa, idoso — todos na mesma escala, adulto é mais alto que o Lucas),
 pele, cabelo, roupa e acessórios. Pra criar alguém novo, adicione uma entrada em `ELENCO` e o arquivo em `SPRITES`.
 Folha com todo mundo: `previews/elenco.jpg`. Nunca desenhe personagem fora desse gerador.
+EP03: `ep03-menino`, `ep03-pai` e `ep03-mae` estão no `ELENCO`; as poses/expressões extras (olhar pra cima/lado, chorando,
+de costas, só a cabeça pros closes) saem de `ferramentas/ep03_assets.py` em `assets/personagens/ep03/`.
+
+## Estilo de suspense (EP03)
+Fantasia sombria: cenários frios (azul-escuro, roxo, cinza), personagens escurecidos por filtro no compositor, luz quente só
+nas janelas, na porta de casa e na lembrança da mãe; neblina, poeira, cones de luz e grão de filme desenhados no canvas.
+Legenda karaokê (`CONFIG.legenda = 'karaoke'` no planos.js): bloco branco com contorno preto, palavra falada em amarelo.
 
 ## Assets do EP02 por plano (v2)
 `python3 ferramentas/ep02_assets.py` gera tudo (SVG em `assets/`, PNG pronto pro editor em `png/ep02/`).

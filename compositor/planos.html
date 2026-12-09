@@ -339,7 +339,8 @@ function montarLegendas(frases) {   // frases: [ini, fim, texto] → blocos de 1
     let cur = [];
     ws.forEach((p, i) => {
       cur.push(p);
-      if (cur.length === 3 || /[.,!?…:]$/.test(p.w) || i === ws.length - 1) { blocos.push({ ws: cur }); cur = []; }
+      const prox = ws[i + 1], longo = CFG.legenda === 'karaoke' && prox && (cur.map((q) => q.w).join(' ') + ' ' + prox.w).length > 20;
+      if (cur.length === 3 || longo || /[.,!?…:]$/.test(p.w) || i === ws.length - 1) { blocos.push({ ws: cur }); cur = []; }
     });
     blocos[blocos.length - 1].fimFrase = fim;
   }
@@ -348,6 +349,7 @@ function montarLegendas(frases) {   // frases: [ini, fim, texto] → blocos de 1
 }
 function legenda(T, y = 1560) {
   const b = LEGENDAS.find((b) => T >= b.ini && T < b.fim); if (!b) return;
+  if (CFG.legenda === 'karaoke') return legendaKaraoke(T, b, CFG.yLegenda ?? y);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   let fs = 100; ctx.font = `800 ${fs}px "Baloo 2"`;
   const txt = b.ws.map((p) => p.w).join(' ');
@@ -370,6 +372,38 @@ function legenda(T, y = 1560) {
   ctx.restore();
 }
 
+// karaokê: o bloco inteiro aparece branco com contorno preto e a palavra que está sendo dita fica amarela
+function legendaKaraoke(T, b, y) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  let fs = CFG.tamLegenda ?? 88; ctx.font = `800 ${fs}px "Baloo 2"`;
+  const txt = b.ws.map((p) => p.w).join(' ');
+  let larg = ctx.measureText(txt).width; if (larg > 940) { fs = Math.floor(fs * 940 / larg); ctx.font = `800 ${fs}px "Baloo 2"`; larg = ctx.measureText(txt).width; }
+  const esp = ctx.measureText(' ').width; let x = W / 2 - larg / 2;
+  const entra = boing(T, b.ini, .18, .9, 1.04, 1);
+  let atual = 0; b.ws.forEach((p, i) => { if (T >= p.t) atual = i; });
+  ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.textAlign = 'center';
+  b.ws.forEach((p, i) => {
+    const wl = ctx.measureText(p.w).width, e = entra * (i === atual ? boing(T, p.t, .16, .94, 1.1, 1.04) : 1);
+    ctx.save(); ctx.translate(x + wl / 2, y); ctx.scale(e, e);
+    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    ctx.strokeStyle = '#000'; ctx.lineWidth = fs * .2; ctx.strokeText(p.w, 0, 0);
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = i === atual ? '#FFD23F' : '#FFFFFF'; ctx.fillText(p.w, 0, 0);
+    ctx.restore(); x += wl + esp;
+  });
+  ctx.restore();
+}
+// grão de filme animado (pros episódios escuros, no lugar da luz/grão clara)
+let RUIDO = null;
+function graoFilme(T, alpha = .08) {
+  if (!RUIDO) { RUIDO = document.createElement('canvas'); RUIDO.width = 512; RUIDO.height = 512; const g = RUIDO.getContext('2d'), im = g.createImageData(512, 512);
+    for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }
+  const q = Math.floor(T * 24); out.save(); out.globalCompositeOperation = 'overlay'; out.globalAlpha = alpha;
+  const ox = -hash(q, 1) * 512, oy = -hash(q, 2) * 512;
+  for (let x = ox; x < W; x += 512) for (let y = oy; y < H; y += 512) out.drawImage(RUIDO, x, y);
+  out.restore();
+}
+
 // ------------------------------------------------------------------ transições (aplicadas na hora de juntar o plano na tela)
 function borraoDirecional(src, dx, dy, n = 9) {   // desenha src com rastro de movimento ao longo de (dx, dy)
   for (let i = 0; i < n; i++) { const f = i / (n - 1) - .5; out.globalAlpha = 1 / (i + 1); out.drawImage(src, f * dx, f * dy); }
@@ -389,7 +423,10 @@ function colar(cv, post, dx, dy, bx, by) {
 function compor(plano, t, whip) {
   const d = plano.fim - plano.ini;
   out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.fillStyle = '#151834'; out.fillRect(0, 0, W, H); out.restore();
-  if (whip) {   // os dois planos passam juntos com borrão de movimento forte
+  if (whip && whip.dir === 'fundir') {   // fusão: o plano seguinte aparece por cima aos poucos
+    colar(whip.cvA, whip.postA, 0, 0, 0, 0);
+    out.save(); out.globalAlpha = ease.inOut(whip.u); colar(whip.cvB, whip.postB, 0, 0, 0, 0); out.restore();
+  } else if (whip) {   // os dois planos passam juntos com borrão de movimento forte
     const [dx, dy] = DIRS[whip.dir.split('-')[1]], e = ease.inOut(whip.u), b = Math.sin(whip.u * Math.PI) * 340 + 40;
     colar(whip.cvA, whip.postA, -dx * W * e, -dy * H * e, dx * b, dy * b);
     colar(whip.cvB, whip.postB, dx * W * (1 - e), dy * H * (1 - e), dx * b, dy * b);
@@ -402,10 +439,13 @@ function compor(plano, t, whip) {
   if (s === 'flash') F('#FFFFFF', seg(t, d - .07, d));
   if (en === 'flash') F('#FFFFFF', 1 - seg(t, .05, .14));
   if (s === 'fim') F('#151834', seg(t, d - .6, d));
+  if (s === 'corte') F('#000000', seg(t, d - .04, d));
+  if (s === 'preto') F('#05060C', seg(t, d - .35, d));
+  if (en === 'preto') F('#05060C', 1 - seg(t, 0, .4));
 }
 
 // ------------------------------------------------------------------ quadro
-let PLANOS = [], TEMPO = 0, TOTAL = 0, GRAO = null;
+let PLANOS = [], TEMPO = 0, TOTAL = 0, GRAO = null, CFG = {};
 function desenharPlano(p, t, cv) {
   TEMPO = p.ini + t;
   ctx = cv.getContext('2d');
@@ -423,6 +463,11 @@ window.quadro = (T) => {
     whip = { A: ant && false, pa: p, ta: t, pb: prox, tb: 0, u: .5 * (t - (d - WHIP)) / WHIP, dir: p.saida };
   else if ((p.entrada || '').startsWith('whip') && ant && t < WHIP)
     whip = { pa: ant, ta: ant.fim - ant.ini - 1e-4, pb: p, tb: t, u: .5 + .5 * t / WHIP, dir: p.entrada };
+  const FUND = p.fusao || .35;
+  if (!whip && p.saida === 'fundir' && prox && t > d - FUND)
+    whip = { pa: p, ta: t, pb: prox, tb: t - d, u: .5 * (t - (d - FUND)) / FUND, dir: 'fundir' };
+  else if (!whip && p.entrada === 'fundir' && ant && t < FUND)
+    whip = { pa: ant, ta: ant.fim - ant.ini + t, pb: p, tb: t, u: .5 + .5 * t / FUND, dir: 'fundir' };
   if (whip) {
     whip.postA = desenharPlano(whip.pa, whip.ta, camada); whip.cvA = camada;
     whip.postB = desenharPlano(whip.pb, whip.tb, camada2); whip.cvB = camada2;
@@ -431,6 +476,7 @@ window.quadro = (T) => {
   compor(p, t, whip);
   // grão/luz por cima de tudo, legenda por último
   ctx = out;
+  if (CFG.graoFilme) graoFilme(T, CFG.graoFilme);
   if (GRAO) { out.save(); out.globalCompositeOperation = 'screen'; out.globalAlpha = .45; out.drawImage(GRAO, 0, 0); out.restore(); }
   if (!p.semLegenda) legenda(T, p.yLegenda);
   if (QUADRO % 30 === 0) limparCache();
@@ -440,13 +486,14 @@ window.capturar = (q = .92) => tela.toDataURL('image/jpeg', q);
 (async () => {
   document.body.classList.toggle('render', params.has('render'));
   const ep = await import(`../episodios/${EP}/planos.js`);
-  const jsons = await Promise.all(['ancoras-elenco.json', 'ancoras-ep02-extras.json'].map((f) => fetch(A + f).then((r) => r.ok ? r.json() : {}).catch(() => ({}))));
+  CFG = ep.CONFIG || {};
+  const jsons = await Promise.all(['ancoras-elenco.json', 'ancoras-ep02-extras.json', ...(ep.ANCORAS || [])].map((f) => fetch(A + f).then((r) => r.ok ? r.json() : {}).catch(() => ({}))));
   const js = await fetch('ancoras.js').then((r) => r.text()).catch(() => '');
   try { Object.assign(ANC, JSON.parse(js.split('=')[1].trim().replace(/;\s*$/, ''))); } catch (e) {}
   for (const j of jsons) Object.assign(ANC, j);
   await carregar(['efeitos/luz-grao-vinheta.svg', ...ep.ASSETS]);
   await document.fonts.load('800 100px "Baloo 2"');
-  GRAO = IMGS['efeitos/luz-grao-vinheta.svg'];
+  GRAO = CFG.grao === false ? null : IMGS['efeitos/luz-grao-vinheta.svg'];
   PLANOS = ep.PLANOS; TOTAL = PLANOS[PLANOS.length - 1].fim;
   montarLegendas(ep.LEGENDAS);
   window.EP_INFO = { total: TOTAL, planos: PLANOS.map((p) => ({ n: p.n, ini: p.ini, fim: p.fim })),

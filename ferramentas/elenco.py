@@ -54,6 +54,13 @@ ELENCO = {
                          roupa="camiseta", camisa="#C97B8E", baixo="calca", calca="#C9B08A", tenis="#F7F4EE", tenis_cor="#C97B8E"),
     "figurante-09": dict(corpo="crianca", pele="#F2CDB0", cabelo="#8B5A2B", estilo="rabo", iris="#5A3B2A", cilios=True,
                          roupa="camiseta", camisa="#B49BE0", baixo="saia", calca="#F29BB8", tenis="#F7F4EE", tenis_cor="#B49BE0"),
+    # EP03 (a cidade onde ninguém podia olhar pro céu): o menino que narra, o pai e a mãe
+    "ep03-menino": dict(corpo="crianca", pele="#E2B08E", cabelo="#3A2A22", estilo="franja", iris="#5A3B2A",
+                        roupa="moletom", camisa="#5B6FA6", baixo="calca", calca="#3F4A5E", tenis="#F7F4EE", tenis_cor="#5B6FA6"),
+    "ep03-pai": dict(corpo="adulto", pele="#D9A988", cabelo="#3B2E2A", estilo="curto", iris="#4A2E1C", barba=True,
+                     roupa="cardiga", camisa="#5E7A78", baixo="calca", calca="#4A4A5E", tenis="#6A4E3E", tenis_cor="#8A6A54"),
+    "ep03-mae": dict(corpo="adulta", pele="#EBC0A0", cabelo="#4A2E22", estilo="longo", iris="#5A3B2A", cilios=True,
+                     roupa="camiseta", camisa="#D98C8C", baixo="saia", calca="#8A6A9E", tenis="#F7F4EE", tenis_cor="#D98C8C"),
 }
 
 # ---------------------------------------------------------------- cabelos (coordenadas da cabeça do Lucas: centro HX,HY)
@@ -81,6 +88,10 @@ def cabelo(p, camada):
         if e == "cacheado":
             return "".join(f'<circle cx="{x+math.cos(a)*138:.0f}" cy="{y-30+math.sin(a)*130:.0f}" r="46" fill="{c}" {contorno}/>'
                            for a in [math.pi * (0.95 + i * 0.1) for i in range(12)])
+        if e == "longo":    # cabelo comprido até os ombros, emoldurando o rosto (o meio fica escondido atrás do queixo)
+            return (f'<path d="M{x-120} {y-120} Q{x-186} {y-20} {x-176} {y+130} Q{x-172} {y+196} {x-140} {y+214} Q{x-100} {y+222} {x-70} {y+150} '
+                    f'L{x+70} {y+150} Q{x+100} {y+222} {x+140} {y+214} Q{x+172} {y+196} {x+176} {y+130} Q{x+186} {y-20} {x+120} {y-120} Z" fill="{c}" {contorno}/>'
+                    f'<path d="M{x-152} {y+10} Q{x-160} {y+120} {x-136} {y+196} M{x+152} {y+10} Q{x+160} {y+120} {x+136} {y+196}" fill="none" stroke="{escura(c,0.75)}" stroke-width="6" stroke-linecap="round"/>')
         return ""
     if e == "lucas":
         return ""
@@ -106,6 +117,15 @@ def cabelo(p, camada):
             s += "".join(f'<circle cx="{x+44+math.cos(a)*14:.0f}" cy="{y-196+math.sin(a)*14:.0f}" r="11" fill="{p["enfeite"]}" stroke="{OL}" stroke-width="3"/>' for a in [k*1.2566 for k in range(5)])
             s += f'<circle cx="{x+44}" cy="{y-196}" r="8" fill="#F7C948" stroke="{OL}" stroke-width="3"/>'
         return s
+    if e == "longo":    # risca de lado, mecha caindo na testa
+        return (capacete(-58, 40) + f'<path d="M{x+40} {y-166} Q{x-10} {y-100} {x-118} {y-40} Q{x-60} {y-110} {x+40} {y-166} Z" fill="{c}" {contorno}/>'
+                + f'<path d="M{x+40} {y-166} Q{x+70} {y-130} {x+96} {y-86}" fill="none" stroke="{escura(c,0.7)}" stroke-width="5" stroke-linecap="round"/>' + brilho)
+    if e == "franja":   # franja em mechas pontudas, meio bagunçada
+        s = capacete(-44, 4)
+        franja = (f'M{x-120} {y-50} L{x-96} {y-12} L{x-74} {y-52} L{x-44} {y-6} L{x-20} {y-50} L{x+10} {y-4} L{x+36} {y-48} L{x+66} {y-10} L{x+84} {y-52} L{x+110} {y-20} L{x+118} {y-60}')
+        s += f'<path d="{franja} Q{x} {y-100} {x-120} {y-50} Z" fill="{c}"/>'
+        s += f'<path d="{franja}" fill="none" stroke="{OL}" stroke-width="{OW}" stroke-linejoin="round" stroke-linecap="round"/>'
+        return s + f'<path d="M{x-40} {y-150} q30 -20 70 -4 M{x+70} {y-150} q16 -6 30 6" fill="none" stroke="{cl}" stroke-width="8" stroke-linecap="round"/>'
     if e == "rabo":
         return capacete(-64) + f'<path d="M{x+20} {y-170} Q{x-30} {y-110} {x-100} {y-74}" fill="none" stroke="{escura(c,0.75)}" stroke-width="5" stroke-linecap="round"/>' + brilho
     if e == "puffs":
@@ -184,7 +204,7 @@ def braco(p, B, lado, a1, a2, aberta, top):
     r1, r2 = math.radians(a1 * lado), math.radians((a1 + a2) * lado)
     ex, ey = ox + math.sin(r1) * B["b1"], oy + math.cos(r1) * B["b1"]
     hx, hy = ex + math.sin(r2) * B["b2"], ey + math.cos(r2) * B["b2"]
-    longa = p["roupa"] in ("cardiga",)
+    longa = p["roupa"] in ("cardiga", "moletom")
     ante = p["camisa"] if longa else p["pele"]
     s = gomo(ex, ey, hx, hy, B["ra"] + (4 if longa else 0), ante)
     if longa:   # punho da manga
@@ -216,6 +236,12 @@ def tronco(p, B, top):
         s += (gola + f'<path d="M{CX-36} {top+10} L{CX} {top+70} L{CX+36} {top+10}" fill="none" stroke="{cs}" stroke-width="6" stroke-linejoin="round"/>'
               f'<path d="M{CX} {top+70} L{CX} {top+th-6}" stroke="{cs}" stroke-width="5"/>'
               + "".join(f'<circle cx="{CX+10}" cy="{top+96+i*48}" r="9" fill="#FFFFFF" stroke="{OL}" stroke-width="3"/>' for i in range(int((th-120)/48))))
+    elif p["roupa"] == "moletom":   # capuz atrás do pescoço, cordinhas e bolso canguru
+        s += (f'<path d="M{CX-70} {top+6} Q{CX} {top+52} {CX+70} {top+6} Q{CX+64} {top-14} {CX} {top-12} Q{CX-64} {top-14} {CX-70} {top+6} Z" fill="{cs}" stroke="{OL}" stroke-width="{OW}" stroke-linejoin="round"/>'
+              + gola + "".join(f'<path d="M{CX+l*16} {top+30} L{CX+l*20} {top+96}" stroke="#E8E4DA" stroke-width="6" stroke-linecap="round"/>'
+                               f'<circle cx="{CX+l*20}" cy="{top+100}" r="6" fill="#E8E4DA" stroke="{OL}" stroke-width="3"/>' for l in (-1, 1))
+              + f'<path d="M{CX-tw*0.3:.0f} {top+th*0.62:.0f} L{CX+tw*0.3:.0f} {top+th*0.62:.0f} L{CX+tw*0.36:.0f} {top+th-28} L{CX-tw*0.36:.0f} {top+th-28} Z" fill="{cs}" stroke="{OL}" stroke-width="4" stroke-linejoin="round"/>'
+              + f'<path d="M{CX-tw/2+6} {top+th-30} L{CX+tw/2-6} {top+th-30}" stroke="{cs}" stroke-width="10" stroke-linecap="round"/>')
     else:
         s += gola + f'<path d="M{CX-34} {top+6} Q{CX} {top+40} {CX+34} {top+6}" fill="none" stroke="{cl}" stroke-width="5"/>'
     return s

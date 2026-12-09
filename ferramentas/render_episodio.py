@@ -47,7 +47,7 @@ def opcoes_chrome(chrome):
     return {}
 
 # ------------------------------------------------------------------ episódio animado (planos.js)
-async def render_planos(ep, fps, chrome, saida, quadros_teste=None, trabalhadores=3):
+async def render_planos(ep, fps, chrome, saida, quadros_teste=None, trabalhadores=3, fracao=None):
     from playwright.async_api import async_playwright
     srv = servidor(); porta = srv.server_address[1]
     url = f"http://127.0.0.1:{porta}/compositor/planos.html?ep={ep}&render=1&t=0"
@@ -64,6 +64,8 @@ async def render_planos(ep, fps, chrome, saida, quadros_teste=None, trabalhadore
         pg = await abrir()
         info = await pg.evaluate("window.EP_INFO")
         total = info["total"]
+        if fracao is not None:   # uma foto de cada plano, nessa fração da duração dele
+            quadros_teste = [round(q["ini"] + fracao * (q["fim"] - q["ini"]), 2) for q in info["planos"]]
         if quadros_teste:
             for t in quadros_teste:
                 await pg.evaluate(f"window.quadro({t})")
@@ -144,7 +146,7 @@ def montar_video(ep, fps, saida, quadros, total):
         mix = "".join(f"[a{i}]" for i in range(len(audios)))
         cmd += ["-filter_complex", partes + f"{mix}amix=inputs={len(audios)}:duration=longest:normalize=0[a]", "-map", "0:v", "-map", "[a]",
                 "-c:a", "aac", "-b:a", "192k"]
-    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-t", f"{total:.3f}", "-movflags", "+faststart", mp4]
+    cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-t", f"{total:.3f}", "-movflags", "+faststart", mp4]
     subprocess.run(cmd, check=True)
     shutil.rmtree(quadros, ignore_errors=True)
     print("pronto:", mp4, "(com narração)" if narr else "(sem narração — coloque narracao.mp3 na pasta do episódio e rode de novo)")
@@ -155,10 +157,11 @@ if __name__ == "__main__":
     ap.add_argument("--chrome", default=os.environ.get("CHROME_PATH"), help="caminho de um Chrome já instalado (opcional)")
     ap.add_argument("--quadros", type=float, nargs="*", help="só salva fotos desses segundos em render/<ep>/")
     ap.add_argument("--paginas", type=int, default=3, help="quantas páginas do navegador renderizam em paralelo")
+    ap.add_argument("--planos", type=float, metavar="FRACAO", help="só salva uma foto de cada plano (0 = início, .5 = meio, 1 = fim)")
     a = ap.parse_args()
     saida = os.path.join(RAIZ, "render", a.ep); os.makedirs(saida, exist_ok=True)
     if os.path.exists(os.path.join(RAIZ, "episodios", a.ep, "planos.js")):
-        info, quadros = asyncio.run(render_planos(a.ep, a.fps, a.chrome, saida, a.quadros, a.paginas))
+        info, quadros = asyncio.run(render_planos(a.ep, a.fps, a.chrome, saida, a.quadros, a.paginas, a.planos))
     else:
         info, quadros = asyncio.run(render_cenas(a.ep, a.fps, a.chrome, saida))
     if quadros:

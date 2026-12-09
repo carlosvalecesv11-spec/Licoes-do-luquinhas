@@ -1,0 +1,332 @@
+{
+ "ep03/menino-parado-neutro.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-parado-neutro-fechado.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-parado-preocupado.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-parado-preocupado-fechado.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-parado-surpreso.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-parado-surpreso-fechado.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-parado-surpreso-lado.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-parado-surpreso-lado-fechado.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-parado-triste.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-parado-triste-fechado.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-parado-cima.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-parado-cima-fechado.svg": {
+  "e": [
+   197.1,
+   798.2
+  ],
+  "d": [
+   402.9,
+   798.2
+  ]
+ },
+ "ep03/menino-correndo.svg": {
+  "e": [
+   344.7,
+   674.2
+  ],
+  "d": [
+   399.0,
+   758.3
+  ]
+ },
+ "ep03/menino-correndo-fechado.svg": {
+  "e": [
+   344.7,
+   674.2
+  ],
+  "d": [
+   399.0,
+   758.3
+  ]
+ },
+ "ep03/menino-costas.svg": {
+  "e": [
+   402.9,
+   798.2
+  ],
+  "d": [
+   197.1,
+   798.2
+  ]
+ },
+ "ep03/pai-costas.svg": {
+  "e": [
+   426.6,
+   657.7
+  ],
+  "d": [
+   173.4,
+   657.7
+  ]
+ },
+ "ep03/mae-costas.svg": {
+  "e": [
+   414.4,
+   680.8
+  ],
+  "d": [
+   185.6,
+   680.8
+  ]
+ },
+ "ep03/pai-parado-preocupado.svg": {
+  "e": [
+   173.4,
+   657.7
+  ],
+  "d": [
+   426.6,
+   657.7
+  ]
+ },
+ "ep03/pai-parado-preocupado-fechado.svg": {
+  "e": [
+   173.4,
+   657.7
+  ],
+  "d": [
+   426.6,
+   657.7
+  ]
+ },
+ "ep03/pai-parado-neutro.svg": {
+  "e": [
+   173.4,
+   657.7
+  ],
+  "d": [
+   426.6,
+   657.7
+  ]
+ },
+ "ep03/pai-parado-neutro-fechado.svg": {
+  "e": [
+   173.4,
+   657.7
+  ],
+  "d": [
+   426.6,
+   657.7
+  ]
+ },
+ "ep03/pai-parado-cima.svg": {
+  "e": [
+   173.4,
+   657.7
+  ],
+  "d": [
+   426.6,
+   657.7
+  ]
+ },
+ "ep03/pai-parado-cima-fechado.svg": {
+  "e": [
+   173.4,
+   657.7
+  ],
+  "d": [
+   426.6,
+   657.7
+  ]
+ },
+ "ep03/pai-parado-fechado.svg": {
+  "e": [
+   173.4,
+   657.7
+  ],
+  "d": [
+   426.6,
+   657.7
+  ]
+ },
+ "ep03/pai-parado-fechado-fechado.svg": {
+  "e": [
+   173.4,
+   657.7
+  ],
+  "d": [
+   426.6,
+   657.7
+  ]
+ },
+ "ep03/mae-parado-feliz.svg": {
+  "e": [
+   185.6,
+   680.8
+  ],
+  "d": [
+   414.4,
+   680.8
+  ]
+ },
+ "ep03/mae-parado-feliz-fechado.svg": {
+  "e": [
+   185.6,
+   680.8
+  ],
+  "d": [
+   414.4,
+   680.8
+  ]
+ },
+ "ep03/mae-acenando-alegre.svg": {
+  "e": [
+   172.5,
+   679.8
+  ],
+  "d": [
+   463.9,
+   186.0
+  ]
+ },
+ "ep03/mae-acenando-alegre-fechado.svg": {
+  "e": [
+   172.5,
+   679.8
+  ],
+  "d": [
+   463.9,
+   186.0
+  ]
+ },
+ "ep03/mae-parado-chorando.svg": {
+  "e": [
+   185.6,
+   680.8
+  ],
+  "d": [
+   414.4,
+   680.8
+  ]
+ },
+ "ep03/mae-parado-chorando-fechado.svg": {
+  "e": [
+   185.6,
+   680.8
+  ],
+  "d": [
+   414.4,
+   680.8
+  ]
+ },
+ "ep03/mae-apontando-chorando.svg": {
+  "e": [
+   172.5,
+   679.8
+  ],
+  "d": [
+   542.9,
+   635.6
+  ]
+ },
+ "ep03/mae-apontando-chorando-fechado.svg": {
+  "e": [
+   172.5,
+   679.8
+  ],
+  "d": [
+   542.9,
+   635.6
+  ]
+ }
+}
