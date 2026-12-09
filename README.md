@@ -3,6 +3,12 @@
 Histórias curtas narradas, em animação 2D chapada: bonecos de cabeça grande e olhos enormes,
 braços em gomos, contorno escuro, cores pastel quentes, fundo desfocado e legenda palavra por palavra.
 
+## Estilo atual
+
+Boneco articulado, um cenário por frase, corte a cada 1–2 s, efeitos sonoros e legenda palavra por palavra.
+Código: `compositor/rig.js` + `compositor/estilo.js`. História: [`docs/guia-de-historia.md`](docs/guia-de-historia.md).
+O que está abaixo sobre cenas paradas é a versão antiga.
+
 ## Estrutura
 
 ```
@@ -42,7 +48,7 @@ Vídeo: chame `window.quadro(t)` com t de 0 a 1 em cada quadro (30 fps), capture
 
 ## Elenco
 
-**Lucas** — boné laranja virado pra trás, camisa azul com raio amarelo, tênis vermelho.
+**Lucas** — camiseta amarela com bolso, bermuda jeans clara, tênis branco com coral.
 **Dona Cida** — cabelo grisalho em coque, óculos redondos, casaco lilás e saia rosa.
 **Pipoca** — cachorro caramelo de coleira vermelha.
 

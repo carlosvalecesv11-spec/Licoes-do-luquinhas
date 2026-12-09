@@ -3,6 +3,18 @@
 Canal de animação 2D (TikTok, Reels, Shorts). Cada episódio apresenta **uma cidade com uma regra estranha** ("Nesse lugar, …")
 e termina com uma lição. O Lucas é o mascote: menino de camiseta amarela com bolso, bermuda jeans clara e tênis branco com coral.
 
+## Estilo atual (v5) — usar este
+- **Antes de escrever roteiro:** leia `docs/guia-de-historia.md`.
+- **Animação:** boneco articulado em `compositor/rig.js` (cotovelo, joelho, frente e costas); as cabeças saem de
+  `python3 ferramentas/cabecas_rig.py` (que usa o gerador do elenco) em `assets/rig/`.
+- **Exemplo aprovado:** `compositor/estilo.js` + `ferramentas/teste_estilo.py` (planos de 1–2 s, cenário por plano,
+  transições, efeitos sonoros, legenda palavra por palavra em Poppins, acabamento fosco com granulado).
+  `VOZ=<pasta da voz piper> python3 ferramentas/teste_estilo.py audio` e depois `... video` → `render/teste-estilo/`.
+- Alternar cena de dia e de noite; deixar planos abertos entre os closes.
+- A voz Piper é só de teste (`pip install piper-tts`; modelo `vits-piper-pt_BR-faber-medium` nas releases do
+  `k2-fsa/sherpa-onnx`). A narração final o usuário grava por fora.
+- `compositor/episodio.html`, `cenas.json` e os sprites parados são o estilo antigo.
+
 ## Estrutura
 - `assets/` — tudo em SVG: `personagens/` (lucas, dona-cida, pipoca, figurantes), `cenarios/`, `efeitos/` (balões, luz/grão), `props/`, `perfil/`, `banner-tiktok/`, `fontes/`.
 - `ferramentas/` — geradores em Python (`lucas.py`, `gerar_assets.py`, `efeitos_balao.py`, `perfil.py`, `banner_tiktok.py`, `fundo_perfil_tiktok.py`) e `render_episodio.py`.
@@ -49,7 +61,7 @@ Todo mundo é desenhado com as MESMAS peças do Lucas (`ferramentas/elenco.py` i
 manga cobrindo o braço de cima, antebraço em gomo, mão redonda, rosto oval, olhos castanhos médios, tênis com detalhe.
 Muda só idade/altura (crianca, adulto, adulta, idosa, idoso — todos na mesma escala, adulto é mais alto que o Lucas),
 pele, cabelo, roupa e acessórios. Pra criar alguém novo, adicione uma entrada em `ELENCO` e o arquivo em `SPRITES`.
-Folha com todo mundo: `previews/elenco.jpg`. Nunca desenhe personagem fora desse gerador.
+Folha com todo mundo: `previews/elenco.jpg`. Cabeças sempre saem desse gerador; no estilo atual o corpo é desenhado por `compositor/rig.js`.
 
 ## Assets do EP02 por plano (v2)
 `python3 ferramentas/ep02_assets.py` gera tudo (SVG em `assets/`, PNG pronto pro editor em `png/ep02/`).
@@ -85,5 +97,5 @@ Pontos do pulso nos closes (pra prender o balão): `assets/ancoras-ep02.json`.
 - Traço do vídeo de referência: contorno fino azul-marinho #2C2F45, braços em gomos, olhos grandes, cores pastel, fundo desfocado.
 - Lucas sempre com a mesma roupa (camiseta amarela #F2C45A). Ninguém mais no elenco usa amarelo.
 - Toda história começa com "Nesse lugar," e a estrela é a cidade, não o Lucas.
-- Legenda: 1 a 3 palavras por vez, Baloo 2 ExtraBold, palavra-chave em amarelo. Vídeos de 60 a 75 s.
+- Legenda: até 3 palavras por vez, Poppins Bold, o amarelo anda junto com a fala. Vídeos de 2:00 a 2:30.
 - **Repositório público:** nunca adicionar fotos reais do Lucas ou da família.

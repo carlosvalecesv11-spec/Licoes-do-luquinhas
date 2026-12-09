@@ -3,6 +3,11 @@
 Este é o padrão de TODO vídeo do canal. Ninguém fica parado na frente do cenário: a câmera anda, os personagens
 fazem coisas, um interage com o outro e cada troca de plano tem uma transição. Referência de ritmo: `referencias/`.
 
+## Estilo atual (v5)
+O padrão aprovado é o de `compositor/estilo.js`. Onde este guia falar de sprite inteiro deslizando ou legenda em
+Baloo 2, vale o novo: boneco articulado (`compositor/rig.js`), cada frase com cenário e ação próprios, corte a cada
+1–2 s, dia e noite alternados, acabamento fosco com granulado e legenda palavra por palavra.
+
 ## Regras de retenção
 1. **Gancho nos 2 primeiros segundos:** o vídeo abre já em movimento, no momento mais visual da regra (nunca num cenário parado).
 2. **Algo muda na tela a cada 1–2 s:** corte, zoom, número subindo, personagem reagindo. Nenhum plano passa de 3 s sem movimento novo.
