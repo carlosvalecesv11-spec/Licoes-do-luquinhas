@@ -36,6 +36,18 @@ ELENCO = {
     "dona-cida": dict(corpo="idosa", pele="#F0C7A4", cabelo="#C9C4D6", estilo="coque", enfeite="#F29BB8", iris="#6A8FC8",
                       oculos=True, rugas=True, cilios=True, roupa="cardiga", camisa="#B49BE0", baixo="saia", calca="#F29BB8",
                       tenis="#9B7BC8", tenis_cor="#F7F4EE", meia=None),
+    "mae": dict(corpo="adulta", pele="#D9A27C", cabelo="#2A1E19", estilo="rabo", enfeite="#F2907E", iris="#4A2E1C", cilios=True,
+                roupa="camiseta", camisa="#F2907E", baixo="calca", calca="#4E6FA8", tenis="#F7F4EE", tenis_cor="#F2907E"),
+    "pai": dict(corpo="adulto", pele="#C98B62", cabelo="#2A1E19", estilo="curto", iris="#4A2E1C", barba=True,
+                roupa="camiseta", camisa="#5B8FD9", baixo="calca", calca="#5C5A6E", tenis="#7A4E36", tenis_cor="#A06A48"),
+    "pai-crianca": dict(corpo="crianca", pele="#C98B62", cabelo="#2A1E19", estilo="curto", iris="#4A2E1C",
+                        roupa="camiseta", camisa="#5B8FD9", baixo="bermuda", calca="#5C5A6E", tenis="#7A4E36", tenis_cor="#A06A48"),
+    "avo": dict(corpo="idosa", pele="#C98B62", cabelo="#D9D5DF", estilo="curto-f", iris="#4A2E1C", oculos=True, rugas=True, cilios=True,
+                roupa="cardiga", camisa="#6FAE8E", baixo="saia", calca="#8E7BB0", tenis="#7A4E36", tenis_cor="#F7F4EE"),
+    "avo-jovem": dict(corpo="adulta", pele="#C98B62", cabelo="#3A241C", estilo="curto-f", iris="#4A2E1C", cilios=True,
+                      roupa="camiseta", camisa="#6FAE8E", baixo="saia", calca="#8E7BB0", tenis="#7A4E36", tenis_cor="#F7F4EE"),
+    "bia": dict(corpo="crianca", pele="#8E5A3B", cabelo="#1F1A1A", estilo="puffs", iris="#3A2416", cilios=True,
+                roupa="camiseta", camisa="#8EE3C8", baixo="bermuda", calca="#8DB6EC", tenis="#F7F4EE", tenis_cor="#F29BB8"),
     "figurante-01": dict(corpo="adulto", pele="#C98B62", cabelo="#2A1E19", estilo="curto", iris="#4A2E1C",
                          roupa="polo", camisa="#7CC48A", baixo="calca", calca="#4E6FA8", tenis="#7A4E36", tenis_cor="#A06A48"),
     "figurante-02": dict(corpo="adulta", pele="#8E5A3B", cabelo="#1F1A1A", estilo="cacheado", iris="#3A2416", cilios=True,
@@ -329,9 +341,13 @@ for i, (pose, expr) in POSES_FIG.items():
     SPRITES[f"figurantes/figurante-{i:02d}-fechado.svg"] = (f"figurante-{i:02d}", "parado", "fechado")
 SPRITES["figurantes/figurante-02-comemorando.svg"] = ("figurante-02", "comemorando", "surpreso")
 
+# EP03 — o relógio: a família do Lucas e a Bia
+for nome in ("pai", "mae", "avo", "bia"):
+    SPRITES[f"familia/{nome}.svg"] = (nome, "parado", "neutro")
+
 def gerar():
     anc = {}
-    for d in ("dona-cida", "figurantes"):
+    for d in ("dona-cida", "figurantes", "familia"):
         pasta = os.path.join(ASSETS, "personagens", d); os.makedirs(pasta, exist_ok=True)
         for f in os.listdir(pasta):
             os.remove(os.path.join(pasta, f))

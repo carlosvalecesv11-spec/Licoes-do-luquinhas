@@ -10,6 +10,14 @@ const CORPOS = {
   mulher: { pele: '#8E5A3B', camisa: '#F29BB8', calca: '#3F4A5E', tenis: '#F7F4EE', acento: '#F29BB8', perna: 255, tronco: 245, tw: 204, braco: [140, 122], rb: [32, 22], rp: 32, hk: .95 },
 };
 CORPOS.zejovem = CORPOS.ze;
+Object.assign(CORPOS, {
+  pai:  { pele: '#C98B62', camisa: '#5B8FD9', calca: '#5C5A6E', tenis: '#7A4E36', acento: '#A06A48', perna: 275, tronco: 265, tw: 230, braco: [150, 134], rb: [38, 26], rp: 38, hk: .96 },
+  mae:  { pele: '#D9A27C', camisa: '#F2907E', calca: '#4E6FA8', tenis: '#F7F4EE', acento: '#F2907E', perna: 258, tronco: 245, tw: 204, braco: [140, 122], rb: [32, 22], rp: 32, hk: .95 },
+  avo:  { pele: '#C98B62', camisa: '#6FAE8E', calca: '#8E7BB0', tenis: '#7A4E36', acento: '#F7F4EE', perna: 212, tronco: 232, tw: 212, braco: [130, 116], rb: [33, 23], rp: 30, hk: .96, saia: true, manga: true },
+  bia:  { pele: '#8E5A3B', camisa: '#8EE3C8', calca: '#8DB6EC', tenis: '#F7F4EE', acento: '#F29BB8', perna: 176, tronco: 186, tw: 188, braco: [100, 94], rb: [32, 23], rp: 30, hk: 1.0, bermuda: true },
+  'pai-crianca': { pele: '#C98B62', camisa: '#5B8FD9', calca: '#5C5A6E', tenis: '#7A4E36', acento: '#A06A48', perna: 150, tronco: 170, tw: 180, braco: [94, 90], rb: [32, 23], rp: 30, hk: 1.0, bermuda: true },
+});
+CORPOS['avo-jovem'] = Object.assign({}, CORPOS.avo, { camisa: '#6FAE8E', perna: 255, tronco: 245, manga: false });
 
 const mistura = (cor, alvo, f) => {
   const n = (c, i) => parseInt(c.slice(1 + i * 2, 3 + i * 2), 16);
@@ -77,7 +85,9 @@ function desenhaBoneco(quem, p) {
   // cabeça (antes dos braços quando a mão vai ao rosto)
   const hk = c.hk * (p.hk || 1), centro = em(c.tronco + resp + 112 * hk);
   const cabeca = () => {
-    const nome = p.costas ? (quem === 'zejovem' ? 'ze' : quem) + '-costas' : quem + '-' + (p.cabeca || 'neutro');
+    let nome = p.costas ? (quem === 'zejovem' ? 'ze' : quem) + '-costas' : quem + '-' + (p.cabeca || 'neutro');
+    if (nome === 'lucas-fechado') nome = 'lucas-sonhando';
+    if (!IMG['rig/' + nome]) { (window.FALTA = window.FALTA || {})[nome] = 1; nome = quem + '-neutro'; }
     g.save(); g.translate(centro[0] + (p.cabecaX || 0), centro[1] + (p.cabecaY || 0)); g.rotate(inc * .35 + (p.cabecaGira || 0));
     g.drawImage(IMG['rig/' + nome], -240 * hk, -260 * hk, 480 * hk, 460 * hk); g.restore();
   };
@@ -88,6 +98,11 @@ function desenhaBoneco(quem, p) {
     const [m, f] = ik(om, [om[0] + alvo[0], om[1] + alvo[1]], c.braco[0], c.braco[1], cot * .999);
     gomo(m[0], m[1], f[0], f[1], c.rb[1], c.manga ? c.camisa : c.pele);
     gomo(om[0], om[1], om[0] + (m[0] - om[0]) * (c.manga ? 1 : .92), om[1] + (m[1] - om[1]) * (c.manga ? 1 : .92), c.rb[0], c.camisa);
+    if (p.relogio === i) {   // relógio de pulso preso no antebraço
+      g.save(); g.translate(m[0] + (f[0] - m[0]) * .66, m[1] + (f[1] - m[1]) * .66); g.rotate(Math.atan2(f[1] - m[1], f[0] - m[0]));
+      g.strokeStyle = OL; g.lineWidth = 6; g.fillStyle = '#3B3F66'; g.beginPath(); g.roundRect(-11, -c.rb[1] - 7, 22, 2 * c.rb[1] + 14, 8); g.fill(); g.stroke();
+      g.fillStyle = p.luzRelogio || '#FFB84A'; g.beginPath(); g.roundRect(-19, -20, 38, 40, 9); g.fill(); g.stroke(); g.restore();
+    }
     if (p.objeto && i === (p.mao ?? 1)) p.objeto(f);
     g.fillStyle = c.pele; g.strokeStyle = OL; g.lineWidth = 8; g.beginPath(); g.arc(f[0], f[1], c.rb[1] + 6, 0, 7); g.fill(); g.stroke();
   });

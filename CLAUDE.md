@@ -10,6 +10,8 @@ e termina com uma lição. O Lucas é o mascote: menino de camiseta amarela com 
 - **Exemplo aprovado:** `compositor/estilo.js` + `ferramentas/teste_estilo.py` (planos de 1–2 s, cenário por plano,
   transições, efeitos sonoros, legenda palavra por palavra em Poppins, acabamento fosco com granulado).
   `VOZ=<pasta da voz piper> python3 ferramentas/teste_estilo.py audio` e depois `... video` → `render/teste-estilo/`.
+- **Episódio completo no estilo atual:** EP03 O relógio — `compositor/base.js` (comum), `relogio-cenas.js` (cenários e poses),
+  `relogio.js` (planos) e `ferramentas/relogio.py` (`audio`, `folha`, `video <parte> 4`, `juntar 4`). Usar como base dos próximos.
 - Alternar cena de dia e de noite; deixar planos abertos entre os closes.
 - A voz Piper é só de teste (`pip install piper-tts`; modelo `vits-piper-pt_BR-faber-medium` nas releases do
   `k2-fsa/sherpa-onnx`). A narração final o usuário grava por fora.
