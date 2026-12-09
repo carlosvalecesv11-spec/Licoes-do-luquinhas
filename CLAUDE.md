@@ -19,7 +19,7 @@ cp assets/fontes/*.ttf ~/.fonts/ && fc-cache -f               # 1ª vez: fonte B
 python3 ferramentas/render_episodio.py ep02-balao-no-pulso # gera render/ep02-balao-no-pulso/ep02-balao-no-pulso.mp4 (usa planos.js se existir)
 python3 ferramentas/render_episodio.py ep02-balao-no-pulso --quadros 4.5 22.6   # só fotos desses segundos, pra conferir
 python3 ferramentas/render_episodio.py ep03-ninguem-olha-o-ceu --planos .5      # uma foto do meio de cada plano
-python3 ferramentas/ep03_assets.py                         # personagens (menino, pai, mãe), cenários escuros e props do EP03
+python3 ferramentas/ep03_assets.py                         # personagens (Lucas, pai, mãe), cenários escuros e props do EP03
 python3 ferramentas/tempos_falas.py ep03-ninguem-olha-o-ceu   # tempos de cada fala (estimados, ou medidos na narracao.mp3)
 python3 ferramentas/ep02_extras.py                         # desenhos extras do EP02 (sorvete, "!", balão de fala, gato, piscadas, sala de aula…)
 python3 ferramentas/sons_ep02.py saida.wav                 # trilha + efeitos sonoros sintetizados do EP02 (o render chama sozinho)
@@ -65,12 +65,14 @@ manga cobrindo o braço de cima, antebraço em gomo, mão redonda, rosto oval, o
 Muda só idade/altura (crianca, adulto, adulta, idosa, idoso — todos na mesma escala, adulto é mais alto que o Lucas),
 pele, cabelo, roupa e acessórios. Pra criar alguém novo, adicione uma entrada em `ELENCO` e o arquivo em `SPRITES`.
 Folha com todo mundo: `previews/elenco.jpg`. Nunca desenhe personagem fora desse gerador.
-EP03: `ep03-menino`, `ep03-pai` e `ep03-mae` estão no `ELENCO`; as poses/expressões extras (olhar pra cima/lado, chorando,
-de costas, só a cabeça pros closes) saem de `ferramentas/ep03_assets.py` em `assets/personagens/ep03/`.
+EP03: o protagonista é o próprio Lucas (sempre com a roupa dele, sem filtro escurecendo); `ep03-pai` e `ep03-mae` estão no `ELENCO`. As poses/expressões extras (olhar pra cima/lado, chorando,
+de costas, correndo, dormindo) saem de `ferramentas/ep03_assets.py` em `assets/personagens/ep03/`.
 
 ## Estilo de suspense (EP03)
-Fantasia sombria: cenários frios (azul-escuro, roxo, cinza), personagens escurecidos por filtro no compositor, luz quente só
+Fantasia sombria: cenários frios (azul-escuro, roxo, cinza), luz quente só
 nas janelas, na porta de casa e na lembrança da mãe; neblina, poeira, cones de luz e grão de filme desenhados no canvas.
+O escuro fica no CENÁRIO: personagens com as cores de verdade (nada de filtro escurecendo/dessaturando). Closes sempre com
+o corpo inteiro (`close()` no planos.js, posicionado pela âncora `rosto`), nunca cabeça solta. Lucas em foco no episódio todo.
 Legenda karaokê (`CONFIG.legenda = 'karaoke'` no planos.js): bloco branco com contorno preto, palavra falada em amarelo.
 
 ## Assets do EP02 por plano (v2)

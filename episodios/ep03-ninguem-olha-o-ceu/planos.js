@@ -20,9 +20,12 @@ function tPal(id, k) {            // segundo em que a palavra k (0 = primeira) d
 const TOTAL_EP = TEMPOS.total;
 
 // ------------------------------------------------------------------ luz e cor
-const NOITE = 'brightness(0.58) saturate(0.7) contrast(1.05)';
-const PENUMBRA = 'brightness(0.74) saturate(0.82)';
-const CONTRA = 'brightness(0.32) saturate(0.6)';            // contra a luz: quase silhueta
+// personagens mantêm as cores de verdade (Lucas sempre de camiseta amarela, bermuda jeans e tênis branco com coral):
+// o escuro fica no cenário, nunca "apagando" quem está em cena
+const NOITE = 'brightness(0.93) saturate(0.97)';
+const PENUMBRA = 'brightness(0.97)';
+const CONTRA = 'brightness(0.72) saturate(0.85)';           // contra a luz (só gente pequena/de longe)
+const LU = '';                                              // Lucas: sem filtro nenhum
 const QUENTE = 'sepia(0.35) saturate(1.15) brightness(1.04)';
 const FOTO = 'grayscale(1) sepia(0.55) brightness(0.9) contrast(1.1)';
 const P_ = (s) => 'ep03/' + s + '.svg';
@@ -120,11 +123,15 @@ function ondaSom(T, t0, x, y, o = {}) {   // anel que se espalha (badalada, bati
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(${o.cor || '230,220,190'},${(1 - p) * (o.alpha ?? .35)})`;
   ctx.lineWidth = (o.larg ?? 10) * (1 - p * .6); ctx.beginPath(); ctx.ellipse(x, y, (o.r ?? 600) * ease.out(p), (o.r ?? 600) * ease.out(p) * (o.achata ?? .6), 0, 0, 7); ctx.stroke(); ctx.restore();
 }
-function rosto(src, x, y, h, o = {}) {    // cabeça sozinha (closes): 400×460, centro do rosto ≈ (200, 270)
-  const T = o.T ?? TEMPO; let s = P_(src);
-  if (o.piscar !== false && piscando(T, o.sem ?? 2)) { const f = s.replace('.svg', '-fechado.svg'); if (IMGS['personagens/' + f]) s = f; }
-  const w = h * 400 / 460;
-  desenha('personagens/' + s, x, y + Math.sin(T * 1.3 + (o.sem ?? 0)) * h * .004, { w, h, ax: .5, ay: 270 / 460, rot: o.rot, flip: o.flip, filtro: o.filtro, blur: o.blur, alpha: o.alpha, sx: o.sx, sy: o.sy });
+// close: o personagem INTEIRO (corpo, pescoço, ombros), grande, com o rosto em (x, y) e a cabeça com altura hc.
+// O corpo sai pela parte de baixo da tela. Gira em volta do rosto.
+function close(src, x, y, hc, o = {}) {
+  const T = o.T ?? TEMPO, sem = o.sem ?? 2; if (!src.includes('/')) src = P_(src);
+  const a = (ANC[src] || {}).rosto || [300, 300, 310];
+  let s = src; if (o.piscar !== false && piscando(T, sem)) { const f = fechadoDe(src); if (f) s = f; }
+  const h = hc * 1100 / a[2], r = respiro(T, sem);
+  desenha('personagens/' + s, x, y + Math.sin(T * 1.3 + sem) * hc * .006, { w: 600 * h / 1100, h, ax: a[0] / 600, ay: a[1] / 1100, rot: o.rot, flip: o.flip,
+    filtro: o.filtro, blur: o.blur, alpha: o.alpha, sx: (o.sx ?? 1) / Math.sqrt(r), sy: (o.sy ?? 1) * (1 + (r - 1) * .5) });
 }
 function corvos(T, x, y, o = {}) {        // pássaros escuros cruzando o céu
   ctx.save(); ctx.strokeStyle = o.cor || 'rgba(14,12,26,.85)'; ctx.lineWidth = o.larg ?? 5; ctx.lineCap = 'round';
@@ -242,10 +249,7 @@ function janelaGrande(T, x, y, w, dentro, o = {}) {
   return { gx, gy, gw, gh, k };
 }
 // alguém dentro da janela: sprite inteiro posicionado pela cabeça (hx, hy) com cabeça de altura hc
-function pessoaNaJanela(src, hx, hy, hc, o = {}) {
-  const h = hc * 1100 / 300;              // a cabeça tem ~300 das 1100 unidades do sprite
-  pers(src, hx, hy + (PE - (o.cab ?? 250)) * h / 1100, h, o);
-}
+function pessoaNaJanela(src, hx, hy, hc, o = {}) { close(src, hx, hy, hc * 1.05, o); }
 
 // ------------------------------------------------------------------ rachaduras de luz
 function gerarRachas(semente, x0, y0, n = 9, comp = 2600) {
@@ -288,7 +292,11 @@ plano(0, (t, d, T) => {
   for (let i = 0; i < 9; i++) ctx.fillRect(160 + hash(i, 91) * 760, 300 + hash(i, 92) * 900, 14, 18); ctx.restore();
   cidadeCamadas(T, cam, 2500, { dx: -60 * p });
   camera(cam, 1.2); neblina(T, 2420, { alpha: .7, vel: 30, esc: 1.3 });
-  sombraBorda(.7);
+  camera(cam); const a = andar(t, .2, 1.7, 120, 600, { quique: 10, incl: 2, ease: ease.out });
+  const olha = t > 1.8 && t < 2.45, src = olha ? 'lucas-parado-cima' : t >= 2.45 ? 'lucas-parado-preocupado' : 'lucas-parado-lado';
+  luz(a.x, 2050, 500, .35, '255,190,130');
+  pers(P_(src), a.x, 2560 + a.dy, 1150, { filtro: LU, sem: 1, rot: a.rot, flip: t < 1.8 });
+  semCamera(); sombraBorda(.7);
 });
 // 2 — relógio da torre chegando às seis
 plano(I('f01') + 2.5, (t, d, T) => {
@@ -322,7 +330,9 @@ plano(I('f02') - .1, (t, d, T) => {
     ctx.fillRect(gx + gw / 2 - 9, gy, 18, gh); ctx.fillRect(gx, gy + gh / 2 - 9, gw, 18);
     if (fecha > .97) luz(gx + gw / 2, gy + gh / 2, 120, .25);
   });
-  semCamera(); tinta('#1A1C40', .3); sombraBorda(.8);
+  semCamera(); tinta('#1A1C40', .3);
+  camera(cam); pers(P_('lucas-costas'), 760 + Math.sin(T * .9) * 8, 2480, 1500, { filtro: LU, sem: 2, piscar: false, rot: Math.sin(T * 1.1) * 1.2 });
+  semCamera(); sombraBorda(.8);
 }, { entrada: 'fundir' });
 // 4 — os postes virados para baixo
 plano(I('f03') - .1, (t, d, T) => {
@@ -335,7 +345,10 @@ plano(I('f03') - .1, (t, d, T) => {
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   for (let i = 0; i < 9; i++) { const a = T * (2 + hash(i, 81) * 2) + i, r = 40 + hash(i, 82) * 120; estrela(590 + Math.cos(a) * r, 760 + Math.sin(a * 1.3) * r * .5, 5, 'rgba(255,236,190,.8)'); }
   ctx.restore();
-  neblina(T, 1880, { alpha: .6, vel: 20 }); semCamera(); sombraBorda(.85);
+  neblina(T, 1880, { alpha: .6, vel: 20 });
+  pers(P_(t < (d * .55) ? 'lucas-parado-cima' : 'lucas-parado-medo-lado'), 610, 1930, 980, { filtro: LU, sem: 3 });
+  luz(600, 1500, 380, .3, '255,214,140');
+  semCamera(); sombraBorda(.85);
 });
 // 5 — o sino tocando seis vezes
 plano(I('f04') - .1, (t, d, T) => {
@@ -363,16 +376,19 @@ plano(tPal('f04', 7), (t, d, T) => {
     ctx.fillStyle = '#2A2238'; ctx.fillRect(porta - 45 + 90 * aberta * .9, 1440, 90 * (1 - aberta * .9), 160); ctx.strokeStyle = '#2C2F45'; ctx.lineWidth = 5; ctx.strokeRect(porta - 45, 1440, 90, 160);
     if (t < t1 + .05) pers(src, a.x, 1640 + a.dy, 760, { flip: porta < x0, rot: a.rot + 6, filtro: CONTRA, alpha: 1 - seg(t, t1 - .1, t1 + .05), sem: i });
   });
-  neblina(T, 1580, { alpha: .5, vel: 22 }); semCamera(); tinta('#1A1C40', .25); sombraBorda(.8);
+  neblina(T, 1580, { alpha: .5, vel: 22 }); semCamera(); tinta('#1A1C40', .25);
+  camera(cam); const vira = t > d * .5;
+  pers(P_(vira ? 'lucas-parado-medo-lado' : 'lucas-parado-lado'), 640, 2010, 1080, { filtro: LU, sem: 4, flip: !vira });
+  semCamera(); sombraBorda(.8);
 });
 // 7 — o aviso do pai: a sala com o abajur
 plano(I('f05') - .15, (t, d, T) => {
   const p = seg(t, 0, d), cam = { z: lerp(1.06, 1.18, ease.out(p)), x: 580, y: 1080 };
   camera(cam, .7); desenha('cenarios/ep03/sala.svg', 540, 960, { w: 1180, ax: .5, ay: .5, filtro: 'brightness(0.62) saturate(0.85)' });
   luz(205 * 1180 / 1080 - 50, 965, 340, .55 + .03 * Math.sin(T * 7));
-  camera(cam); pers(P_('pai-parado-preocupado'), 420, 1830, 1350, { filtro: PENUMBRA, sem: 3 });
-  pers(P_('menino-parado-neutro'), 800, 1840, 1250, { filtro: PENUMBRA, sem: 5, flip: true });
   luz(300, 1100, 500, .18);
+  camera(cam); pers(P_('pai-parado-preocupado'), 400, 1860, 1450, { filtro: PENUMBRA, sem: 3 });
+  pers(P_(t > d * .6 ? 'lucas-parado-preocupado' : 'lucas-parado-lado'), 790, 1880, 1450, { filtro: LU, sem: 5, flip: true });
   semCamera(); sombraBorda(.7);
 });
 // 8 — close no pai: os olhos escapam pro teto e voltam
@@ -381,15 +397,16 @@ plano(tPal('f05', 5) - .1, (t, d, T) => {
   const cam = { z: lerp(1.0, 1.08, seg(t, 0, d)), x: 540, y: 960, rot: lerp(-1, 1, seg(t, 0, d)) };
   camera(cam, .4); desenha('cenarios/ep03/sala.svg', 400, 900, { w: 1700, ax: .5, ay: .5, filtro: 'brightness(0.5)', blur: 14 });
   luz(200, 900, 600, .4);
-  camera(cam); rosto(cima ? 'pai-cabeca-preocupado-cima' : 'pai-cabeca-preocupado', 560, 1020, 1350, { filtro: PENUMBRA, sem: 4, rot: cima ? -3 : 0 });
-  semCamera(); tinta('#1A1C40', .15); sombraBorda(.8);
+  semCamera(); tinta('#1A1C40', .15);
+  camera(cam); close(cima ? 'pai-parado-preocupado-cima' : 'pai-parado-preocupado', 560, 880, 520, { filtro: PENUMBRA, sem: 4, rot: cima ? -3 : 0 });
+  semCamera(); sombraBorda(.8);
 });
-// 9 — "Eu nunca questionei": o menino abaixa a cabeça
+// 9 — "Eu nunca questionei": o Lucas abaixa a cabeça
 plano(I('f06') - .1, (t, d, T) => {
   const acena = Math.max(0, Math.sin(seg(t, .15, 1.2) * Math.PI * 2)) * 30;
   const cam = { z: lerp(1.1, 1.0, ease.out(seg(t, 0, d))), x: 540, y: 960 };
   camera(cam, .4); desenha('cenarios/ep03/sala.svg', 700, 900, { w: 1700, ax: .5, ay: .5, filtro: 'brightness(0.45)', blur: 14 });
-  camera(cam); rosto('menino-cabeca-preocupado', 540, 1000 + acena, 1300, { filtro: PENUMBRA, sem: 6, rot: acena * .1 });
+  camera(cam); close('lucas-parado-preocupado', 540, 900 + acena, 560, { filtro: LU, sem: 6, rot: acena * .1 });
   semCamera(); sombraBorda(.85);
 }, { saida: 'preto' });
 // 10 — quarto escuro; três batidas no vidro
@@ -409,11 +426,13 @@ plano(I('f07') - .25, (t, d, T) => {
   cortina(T, 560, 330, 230, 700, .2, { lado: -1, dobras: 4, vento: .8, cor: ['#3F3A66', '#4E4570'] });
   cortina(T + 1, 790, 330, 230, 700, .2, { lado: 1, dobras: 4, vento: .8, cor: ['#3F3A66', '#4E4570'] });
   const CK = 1.45, cx0 = -60, cy0 = 1060;
-  desenha('props/ep03/cama.svg', cx0, cy0, { w: 1080 * CK, ax: 0, ay: 0, filtro: 'brightness(0.55) saturate(0.8)' });
+  semCamera(); tinta('#141634', .3); camera(cam);
+  desenha('props/ep03/cama.svg', cx0, cy0, { w: 1080 * CK, ax: 0, ay: 0, filtro: 'brightness(0.8) saturate(0.9)' });
   const lev = ease.out(seg(T, BATIDAS[2] + .2, BATIDAS[2] + .8));
-  rosto(acorda ? 'menino-cabeca-surpreso-lado' : 'menino-cabeca-dormindo', cx0 + 230 * CK, cy0 + 200 * CK - lev * 70, 470, { rot: -80 + lev * 28, filtro: NOITE, piscar: acorda, sem: 7 });
-  desenha('props/ep03/cobertor.svg', cx0, cy0, { w: 1080 * CK, ax: 0, ay: 0, filtro: 'brightness(0.55) saturate(0.8)' });
-  semCamera(); tinta('#141634', .35); sombraBorda(.85);
+  close(acorda ? 'lucas-parado-surpreso-lado' : 'lucas-parado-dormindo', cx0 + 230 * CK, cy0 + 200 * CK - lev * 70, 300, { rot: -80 + lev * 28, filtro: LU, piscar: acorda, sem: 7 });
+  desenha('props/ep03/cobertor.svg', cx0, cy0, { w: 1080 * CK, ax: 0, ay: 0, filtro: 'brightness(0.8) saturate(0.9)' });
+  luz(780, 600, 500, .18, '200,215,255');
+  semCamera(); sombraBorda(.85);
 }, { entrada: 'preto' });
 // 11 — o prédio: a janela dele fica no terceiro andar
 plano(I('f08') - .15, (t, d, T) => {
@@ -443,8 +462,8 @@ plano(I('f09') - .1, (t, d, T) => {
   janelaPerto(T, cam);
   cortina(T, 110, 240, 860, 1340, abre, { lado: -1, dobras: 8, vento: .5, cor: ['#3F3A66', '#4E4570'] });
   const mx = 110 + 860 * (1 - abre * .82) - 40;
-  desenha('props/ep03/mao-menino.svg', mx + 140, 1250 + Math.sin(T * 3) * 6, { w: 420, ax: .7, ay: .55, rot: -10, flip: true, filtro: NOITE, alpha: seg(t, 0, .25) });
-  semCamera(); tinta('#141634', .25); sombraBorda(.85);
+  desenha('props/ep03/mao-menino.svg', mx + 140, 1250 + Math.sin(T * 3) * 6, { w: 420, ax: .7, ay: .55, rot: -10, flip: true, filtro: LU, alpha: seg(t, 0, .25) });
+  semCamera(); sombraBorda(.85);
 });
 // 13 — o papel grudado no vidro (aproximação lenta)
 const BILHETE = { x: 540, y: 1000, w: 460, rot: -4 };
@@ -487,7 +506,7 @@ plano(Fm('f12') + .45, (t, d, T) => {
   const cam = { z: boing(t, 0, .3, 1.0, 1.32, 1.25), x: 540, y: 940, ...tremer(T, I('f12') + 0, 0, 0), ...tremer(T, Fm('f12') + .45, .22, 7) };
   janelaPerto(T, { z: 1.6, x: 540, y: 900 });
   semCamera(); tinta('#0A0B1C', .45);
-  camera(cam); rosto('menino-cabeca-surpreso', 540, 1000, 1200, { filtro: NOITE, sem: 9 });
+  camera(cam); close('lucas-parado-surpreso', 540, 880, 560, { filtro: LU, sem: 9 });
   luz(540, 760, 500, .12, '200,215,255'); semCamera(); sombraBorda(.9);
 });
 // 16 — a lembrança da mãe: luz quente, grão de filme; se desfaz em poeira
@@ -496,7 +515,8 @@ plano(I('f13') - .1, (t, d, T) => {
   const cam = { z: lerp(1.12, 1.2, p), x: 540 + jx, y: 1000 + jy };
   camera(cam, .5); desenha('cenarios/cozinha-dona-cida-sem-mesa.svg', 540, 960, { w: 1300, ax: .5, ay: .5, filtro: QUENTE, blur: 10 });
   luz(820, 500, 700, .7, '255,190,120');
-  camera(cam); pers(P_('mae-acenando-alegre'), 540, 1880, 1500, { filtro: QUENTE, sem: 11, alpha: 1 - some * .9 });
+  camera(cam); pers(P_('mae-acenando-alegre'), 400, 1900, 1550, { filtro: QUENTE, sem: 11, alpha: 1 - some * .9 });
+  pers(P_('lucas-parado-feliz'), 790, 1930, 1550, { filtro: QUENTE, sem: 12, flip: true, alpha: 1 - some * .9, dy: -Math.abs(Math.sin(T * 4)) * 12 });
   semCamera();
   ctx.save(); ctx.globalCompositeOperation = 'lighter';       // vazamento de luz
   brilho(1000 + Math.sin(T * .8) * 80, 300, 700, .45, '255,140,80'); brilho(60, 1600 + Math.sin(T) * 60, 600, .3, '255,170,120'); ctx.restore();
@@ -511,8 +531,9 @@ plano(I('f14') - .2, (t, d, T) => {
   janelaPerto(T, cam, { balanco: balanco(T, TOQUES_2, 26), torre: (tr) => { sx = tr.sx; sy = tr.sy; for (const t0 of TOQUES_2) ondaSom(T, t0, tr.sx, tr.sy - 40, { r: 900, alpha: .28, dur: 1.8 }); } });
   cortina(T, 110, 240, 220, 1340, 0, { lado: -1, dobras: 3, vento: .4, cor: ['#3F3A66', '#4E4570'] });
   cortina(T, 750, 240, 220, 1340, 0, { lado: 1, dobras: 3, vento: .4, cor: ['#3F3A66', '#4E4570'] });
-  pers(P_('menino-costas'), 230, 2350, 1500, { filtro: CONTRA, sem: 12, piscar: false });
-  semCamera(); tinta('#141634', .25); sombraBorda(.85);
+  semCamera(); tinta('#141634', .2);
+  camera(cam); pers(P_('lucas-costas'), 300, 2350, 1500, { filtro: LU, sem: 12, piscar: false, rot: Math.sin(T * .9) * 1 });
+  semCamera(); sombraBorda(.85);
 }, { entrada: 'preto' });
 // 18 — "ouvi uma voz vindo da rua": ele vira o rosto
 plano(tPal('f15', 5) - .1, (t, d, T) => {
@@ -520,14 +541,14 @@ plano(tPal('f15', 5) - .1, (t, d, T) => {
   janelaPerto(T, { z: 1.8, x: 700, y: 1100 });
   semCamera(); ctx.filter = 'blur(10px)'; ctx.drawImage(ctx.canvas, 0, 0); ctx.filter = 'none'; tinta('#0A0B1C', .4);
   camera(cam); voz(T, 1200, 1500, 600, 900, { alpha: seg(t, .2, 1), amp: 60 });
-  rosto(vira ? 'menino-cabeca-surpreso-lado' : 'menino-cabeca-neutro', 500, 1000, 1150, { filtro: NOITE, sem: 13, rot: vira ? 4 : 0, sx: vira ? 1 : 1 });
+  close(vira ? 'lucas-parado-surpreso-lado' : 'lucas-parado-neutro', 500, 880, 540, { filtro: LU, sem: 13, rot: vira ? 4 : 0 });
   semCamera(); sombraBorda(.85);
 });
 // 19 — "Era ela."
 plano(I('f16') - .1, (t, d, T) => {
   const cam = { z: lerp(1.9, 2.15, seg(t, 0, d)), x: 520, y: 980 };
   grad('#06070F', '#121430');
-  camera(cam); rosto('menino-cabeca-surpreso', 540, 1040, 1200, { filtro: NOITE, sem: 14 });
+  camera(cam); close('lucas-parado-surpreso', 540, 960, 290, { filtro: LU, sem: 14 });
   const tremeLuz = .5 + .5 * Math.sin(T * 6) * Math.sin(T * 2.3);
   luz(800, 900, 600, .25 + .15 * tremeLuz, '255,200,150');
   semCamera(); sombraBorda(.9);
@@ -547,9 +568,10 @@ plano(I('f18') - .1, (t, d, T) => {
   camera(cam); desenha('cenarios/ep03/escada.svg', 540, 0, { w: 1080, ax: .5, ay: 0, filtro: 'brightness(0.62)' });
   luz(900, y - 600, 400, .15, '200,215,255');
   const bob = -Math.abs(Math.sin(t * 9)) * 26;
-  pers(P_('menino-correndo'), 440 + p * 230 + Math.sin(t * 9) * 8, y + 380 + bob, 980, { filtro: PENUMBRA, sem: 15, rot: Math.sin(t * 9) * 4 + 6, piscar: false });
+  semCamera(); tinta('#141634', .2); camera(cam);
+  pers(P_('lucas-correndo'), 440 + p * 230 + Math.sin(t * 9) * 8, y + 380 + bob, 1050, { filtro: LU, sem: 15, rot: Math.sin(t * 9) * 4 + 6, piscar: false });
   semCamera(); linhasMovimento(0, 0, W, H, T, { cor: 'rgba(200,210,255,.18)', vel: 4, n: 8, comp: 160, larg: 6 });
-  tinta('#141634', .2); sombraBorda(.85);
+  sombraBorda(.85);
 }, { entrada: 'whip-baixo' });
 // 22 — as casas fechadas (travelling pela fileira de casas)
 plano(I('f19') - .1, (t, d, T) => {
@@ -559,8 +581,11 @@ plano(I('f19') - .1, (t, d, T) => {
   camera(cam); desenha('cenarios/ep03/cidade-meio.svg', 600, 1700, { w: 4200, ax: .5, ay: 1, filtro: 'brightness(0.62)' });
   ctx.fillStyle = '#181A30'; ctx.fillRect(-2000, 1696, 5000, 800);
   for (const x of [-200, 700, 1600]) { desenha('props/ep03/poste-baixo.svg', x, 520, { w: 420 * .85, ax: 0, ay: 0, filtro: 'brightness(0.5)' }); cone(x + 300 * .85, 520 + 282 * .85, 1000, .8, { base: 300 }); }
-  camera(cam, 1.4); neblina(T, 1700, { alpha: .85, vel: 30, esc: 1.3 });
-  semCamera(); tinta('#141634', .2); sombraBorda(.85);
+  semCamera(); tinta('#141634', .2);
+  camera(cam); const bob = -Math.abs(Math.sin(t * 8)) * 22;
+  pers(P_('lucas-correndo'), lerp(80, 1120, p), 1790 + bob, 900, { filtro: LU, sem: 22, rot: Math.sin(t * 8) * 3 + 5, piscar: false });
+  camera(cam, 1.4); neblina(T, 1700, { alpha: .7, vel: 30, esc: 1.3 });
+  semCamera(); sombraBorda(.85);
 }, { entrada: 'fundir' });
 // 23 — a rua vazia; ele sozinho no meio
 plano(I('f20') - .1, (t, d, T) => {
@@ -572,9 +597,11 @@ plano(I('f20') - .1, (t, d, T) => {
     cone(x + l * 300 * k, y + 282 * k, (1500 - y) * 1.1, .75, { base: 300 * k + 60, topo: 30 * k });
   }
   neblina(T, 1200, { alpha: .7, vel: 18 });
-  pers(P_(t % 2.2 < 1.1 ? 'menino-parado-surpreso-lado' : 'menino-parado-preocupado'), 540, 1560, 430, { filtro: NOITE, sem: 16, flip: t % 2.2 >= 1.1 });
-  neblina(T + 30, 1600, { alpha: .8, vel: 34, esc: 1.2 });
-  semCamera(); tinta('#141634', .2); sombraBorda(.9);
+  semCamera(); tinta('#141634', .2); camera(cam);
+  luz(540, 1380, 300, .35, '255,214,140');
+  pers(P_(t % 2.2 < 1.1 ? 'lucas-parado-medo-lado' : 'lucas-parado-surpreso-lado'), 540, 1580, 640, { filtro: LU, sem: 16, flip: t % 2.2 >= 1.1 });
+  neblina(T + 30, 1640, { alpha: .6, vel: 34, esc: 1.2 });
+  semCamera(); sombraBorda(.9);
 });
 // 24 — "Mas a voz continuava": ele anda devagar, a voz rodeando
 plano(I('f21') - .1, (t, d, T) => {
@@ -582,7 +609,7 @@ plano(I('f21') - .1, (t, d, T) => {
   camera(cam, .5); grad('#04050C', '#0C0E24'); desenha('cenarios/ep03/rua.svg', 540, 960, { w: 1500, ax: .5, ay: .5, filtro: 'brightness(0.5)', blur: 8 });
   neblina(T, 1300, { alpha: .7 });
   camera(cam); const bob = -Math.abs(Math.sin(t * 3.4)) * 10;
-  pers(P_('menino-parado-surpreso-lado'), 540 + Math.sin(t * 1.7) * 10, 2500 + bob - t * 30, 2300, { filtro: NOITE, sem: 17, rot: Math.sin(t * 3.4) * 1.5 });
+  pers(P_('lucas-parado-surpreso-lado'), 540 + Math.sin(t * 1.7) * 10, 2500 + bob - t * 30, 2300, { filtro: LU, sem: 17, rot: Math.sin(t * 3.4) * 1.5 });
   voz(T, -100, 200, 1180, 900, { alpha: .8, amp: 90 }); voz(T + 2, 1200, 300, 100, 600, { alpha: .5, amp: 60 });
   semCamera(); sombraBorda(.9);
 });
@@ -590,7 +617,7 @@ plano(I('f21') - .1, (t, d, T) => {
 plano(I('f22') - .1, (t, d, T) => {
   const p = seg(t, 0, d), cam = { z: lerp(1.0, 1.1, p), x: 540, y: 1000 };
   grad('#04050C', '#0C0E24');
-  camera(cam); rosto('menino-cabeca-medo-cima', 540, 1080, 1250, { filtro: NOITE, sem: 18 });
+  camera(cam); close('lucas-parado-medo-cima', 540, 960, 580, { filtro: LU, sem: 18 });
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createLinearGradient(0, 200, 0, 1300);
   g.addColorStop(0, `rgba(190,210,255,${.35 * p})`); g.addColorStop(1, 'rgba(190,210,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 1400); ctx.restore();
   poeira(T, 0, 0, 1080, 1200, { n: 30, alpha: .3 * p, sobe: -30 });
@@ -598,9 +625,9 @@ plano(I('f22') - .1, (t, d, T) => {
 });
 // 26 — "Levantei a cabeça." (silêncio): a câmera sobe junto com o olhar
 plano(I('f23') - .1, (t, d, T) => {
-  const p = ease.inOut(seg(t, .2, d)), cam = { z: 1.0, x: 540, y: lerp(960, 380, p) };
+  const p = ease.inOut(seg(t, .2, d)), cam = { z: 1.0, x: 540, y: lerp(960, 640, p) };
   grad('#020308', '#0A0C1E');
-  camera(cam); rosto(p > .25 ? 'menino-cabeca-cima' : 'menino-cabeca-medo-cima', 540, 1250 - p * 60, 1200, { filtro: NOITE, sem: 19, rot: -p * 10 });
+  camera(cam); close(p > .25 ? 'lucas-parado-cima' : 'lucas-parado-medo-cima', 540, 980 - p * 60, 520, { filtro: LU, sem: 19, rot: -p * 6 });
   semCamera(); sombraBorda(.9);
 });
 // 27 — o céu não tinha estrelas (escuro e vazio sobre os telhados)
@@ -610,6 +637,8 @@ plano(I('f24') - .1, (t, d, T) => {
   grad('#010206', '#05060E', '#0C0E22');
   camera(cam, .2); ctx.save(); for (let i = 0; i < 26; i++) { ctx.fillStyle = `rgba(220,225,255,${.35 * (1 - seg(t, .3 + hash(i, 3) * 1.2, .8 + hash(i, 3) * 1.4))})`; ctx.beginPath(); ctx.arc(hash(i, 1) * 1080, hash(i, 2) * 1300, 2.5, 0, 7); ctx.fill(); } ctx.restore();
   telhados(T, cam);
+  camera(cam); luz(540, 1500, 600, .18, '190,210,255');
+  pers(P_('lucas-costas'), 560, 2420, 1550, { filtro: LU, sem: 27, piscar: false, rot: Math.sin(T * .8) * .8 });
   semCamera(); sombraBorda(.9);
 });
 // 28 — "Tinha janelas.": a primeira acende, depois algumas
@@ -627,6 +656,8 @@ plano(I('f26') - .1, (t, d, T) => {
   grad('#010206', '#05060E', '#0C0E22');
   camera(cam); janelasCeu(T, { acesa: (w) => { const dd = Math.hypot(w.x - CENTRO_CEU[0], w.y - CENTRO_CEU[1]); return seg(T, I('f26') - .4 + dd / 1500 + w.h1 * .25, I('f26') - .2 + dd / 1500 + w.h1 * .25); } });
   camera({ z: lerp(1.3, 1, p), x: 540, y: 900 }, 1); telhados(T, { z: lerp(1.3, 1, p), x: 540, y: 900 }, 2050);
+  camera({ z: lerp(1.3, 1, p), x: 540, y: 900 }); luz(540, 1700, 400, .3 * p, '255,214,150');
+  pers(P_('lucas-costas'), 540, 2160, 1000, { filtro: LU, sem: 29, piscar: false });
   semCamera(); sombraBorda(.8);
 });
 // 30 — atrás de cada janela, alguém
@@ -679,7 +710,7 @@ plano(I('f30') - .1, (t, d, T) => {
   camera({ z: 6, x: JANELA_MAE[0] + 40, y: JANELA_MAE[1] + 30 }, 1); janelasCeu(T, { pessoas: 1 });
   semCamera(); ctx.filter = 'blur(8px)'; ctx.drawImage(ctx.canvas, 0, 0); ctx.filter = 'none';
   camera(cam); janelaGrande(T, 540, 960, 1050, (gx, gy, gw, gh) => {
-    rosto('mae-cabeca-chorando', 540 + Math.sin(T * 9) * 2, 960, 900, { sem: 31, filtro: 'brightness(0.95)' });
+    close('mae-parado-chorando', 540 + Math.sin(T * 9) * 2, 900, 520, { sem: 31 });
     for (let i = 0; i < 4; i++) { const q = ((T * .7 + i * .25) % 1); ctx.fillStyle = `rgba(207,234,255,${.8 * (1 - q)})`; ctx.beginPath(); ctx.ellipse(540 + (i % 2 ? 1 : -1) * 120, 1080 + q * 380, 9, 14, 0, 0, 7); ctx.fill(); }
   }, { luz: 1.1 });
   semCamera(); sombraBorda(.75);
@@ -703,7 +734,7 @@ plano(I('f32') - .1, (t, d, T) => {
   camera(cam); desenha('cenarios/ep03/rua.svg', 540, 900, { w: 1300, ax: .5, ay: .5, filtro: 'brightness(0.5)' });
   luz(540, 300, 900, .3, '255,200,140');   // a luz das janelas lá de cima
   neblina(T, 1250, { alpha: .6 });
-  pers(P_(vira ? 'menino-costas' : 'menino-parado-cima'), 540, 1500, 700, { filtro: NOITE, sem: 33, piscar: !vira, sx: vira ? boing(T, tPal('f32', 2) - .1, .25, .8, 1.05, 1) : 1 });
+  pers(P_(vira ? 'lucas-costas' : 'lucas-parado-cima'), 540, 1560, 820, { filtro: LU, sem: 33, piscar: !vira, sx: vira ? boing(T, tPal('f32', 2) - .1, .25, .8, 1.05, 1) : 1 });
   neblina(T + 50, 1550, { alpha: .6, vel: 30 });
   semCamera(); sombraBorda(.9);
 }, { entrada: 'whip-baixo', saida: 'whip-direita' });
@@ -720,7 +751,7 @@ const portaCasa = (T, cam, o = {}) => {
 plano(tPal('f32', 3) - .05, (t, d, T) => {
   const cam = { z: lerp(1.9, 2.1, seg(t, 0, d)), x: 540, y: 2600 };
   portaCasa(T, cam);
-  camera(cam); pers(P_('menino-costas'), 260, 3200, 900, { filtro: CONTRA, blur: 6, sem: 35, piscar: false });
+  camera(cam); pers(P_('lucas-costas'), 260, 3200, 900, { filtro: LU, blur: 5, sem: 35, piscar: false });
   semCamera(); sombraBorda(.85);
 }, { entrada: 'whip-direita' });
 // 37 — "Mas não estava olhando para mim."
@@ -728,9 +759,9 @@ plano(I('f33') - .1, (t, d, T) => {
   const cam = { z: lerp(1.0, 1.08, seg(t, 0, d)), x: 540, y: 960 };
   grad('#1A1428', '#3A2638');
   camera(cam, .4); const g = ctx.createRadialGradient(540, 1100, 0, 540, 1100, 900); g.addColorStop(0, 'rgba(255,200,140,.85)'); g.addColorStop(1, 'rgba(255,200,140,0)'); ctx.fillStyle = g; ctx.fillRect(-500, 0, 2100, 2400);
-  camera(cam); rosto('pai-cabeca-serio-cima', 560, 1000, 1250, { filtro: 'brightness(0.62) saturate(0.85)', sem: 36 });
+  camera(cam); close('pai-parado-cima', 520, 880, 520, { filtro: PENUMBRA, sem: 36 });
   luz(560, 700, 500, .15, '255,200,140');
-  rosto('menino-cabeca-costas', 980, 1500, 1100, { filtro: CONTRA, blur: 12, piscar: false });
+  close('lucas-costas', 930, 1420, 560, { filtro: LU, blur: 12, piscar: false });
   semCamera(); sombraBorda(.85);
 });
 // 38 — "Estava olhando para a minha mãe.": de trás do pai, a câmera sobe até a janela dela
@@ -743,13 +774,14 @@ plano(I('f34') - .1, (t, d, T) => {
   camera({ z: lerp(1, 1.3, p), x: 540, y: lerp(1400, 700, p) }, 1);
   desenha('cenarios/ep03/cidade-meio.svg', 540, 2150, { w: 3000, ax: .5, ay: 1, filtro: 'brightness(0.3)' }); ctx.fillStyle = '#0A0B16'; ctx.fillRect(-2000, 2148, 5000, 2000);
   luz(540, 2000, 300, .7); pers(P_('pai-costas'), 540, 2160, 560, { filtro: CONTRA, piscar: false });
+  pers(P_('lucas-costas'), 860, 2420, 760, { filtro: LU, piscar: false });
   semCamera(); sombraBorda(.85);
 });
 // 39 — "E então percebi uma coisa." (pausa; a música some)
 plano(I('f35') - .1, (t, d, T) => {
   const p = seg(t, 0, d), cam = { z: lerp(1.0, 1.25, ease.inOut(p)), x: 540, y: 980 };
   grad('#04050C', '#0A0B1A');
-  camera(cam); rosto(p > .72 ? 'menino-cabeca-surpreso' : 'menino-cabeca-neutro', 540, 1020, 1200, { filtro: 'brightness(0.55) saturate(0.35)', sem: 37, piscar: p < .7 });
+  camera(cam); close(p > .72 ? 'lucas-parado-surpreso' : 'lucas-parado-neutro', 540, 900, 560, { filtro: LU, sem: 37, piscar: p < .7 });
   luz(540, 500, 700, .1 + .05 * Math.sin(T * 3), '200,215,255');
   semCamera(); sombraBorda(.95);
 });
@@ -829,7 +861,7 @@ plano(I('f39') - .1, (t, d, T) => {
   const enc = ease.out(seg(T, tPal('f39', 3), tPal('f39', 5))), cam = { z: lerp(1.0, 1.12, seg(t, 0, d)), x: 540, y: 900 };
   grad('#010206', '#05060E');
   camera(cam); janelaGrande(T, 540, 900, 1150, (gx, gy, gw, gh) => {
-    rosto('mae-cabeca-chorando', 560, 820, 780, { sem: 60, filtro: 'brightness(0.85)', blur: 2 });
+    close('mae-parado-chorando', 560, 800, 440, { sem: 60, blur: 2 });
     desenha('props/ep03/mao-vidro.svg', 480, 1360 - enc * 330, { w: 520 * (1 + enc * .12), ax: .5, ay: .55, filtro: 'brightness(0.95)' });
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; brilho(470, 1000, 320 * enc, .45 * enc, '230,240,255'); ctx.restore();   // vidro embaçando em volta da palma
   }, { luz: 1.3 });
@@ -840,7 +872,7 @@ plano(I('f39') - .1, (t, d, T) => {
 plano(I('f40') - .1, (t, d, T) => {
   const fecha = T > tPal('f40', 2) + .1, cam = { z: lerp(1.0, 1.14, seg(t, 0, d)), x: 540, y: 960 };
   grad('#1A1428', '#2A2034');
-  camera(cam); rosto(fecha ? 'pai-cabeca-fechado' : 'pai-cabeca-serio-cima', 540, 1000, 1250, { filtro: 'brightness(0.6) saturate(0.8)', sem: 61, piscar: false });
+  camera(cam); close(fecha ? 'pai-parado-fechado' : 'pai-parado-cima', 540, 900, 540, { filtro: PENUMBRA, sem: 61, piscar: false });
   const pisca = hash(Math.floor(T * 14), 9) < .35 ? 1 : .3;
   luz(540, 300, 900, .25 * pisca * seg(t, .3, d), '210,230,255');
   semCamera(); sombraBorda(.9);
@@ -854,8 +886,11 @@ plano(I('f41') - .1, (t, d, T) => {
   rachas(RACHAS, p * 1.25);
   luz(JANELA_MAE[0], JANELA_MAE[1], 900 * p + 200, .4 + .5 * p, '220,235,255');
   camera({ z: 1, x: 540, y: 900 }, 1); telhados(T, { z: 1, x: 540, y: 900, sx: cam.sx, sy: cam.sy }, 2050);
-  pers(P_('pai-costas'), 380, 2060, 300, { filtro: CONTRA, piscar: false }); pers(P_('menino-costas'), 650, 2060, 240, { filtro: CONTRA, piscar: false });
-  semCamera(); tinta('#DCEBFF', p * p * .25, 'lighter'); sombraBorda(.8);
+  pers(P_('pai-costas'), 700, 2060, 320, { filtro: CONTRA, piscar: false });
+  semCamera(); ctx.save(); const tr = tremer(T, I('f41') + .3, 9, 3 + 8 * p); ctx.translate(tr.sx, tr.sy);
+  luz(260, 1500, 520, .25 + .35 * p, '220,235,255');
+  close('lucas-parado-medo-cima', 270, 1640, 400, { filtro: LU, sem: 45 }); ctx.restore();
+  tinta('#DCEBFF', p * p * .25, 'lighter'); sombraBorda(.8);
 }, { saida: 'corte' });
 
 // ------------------------------------------------------------------ exporta

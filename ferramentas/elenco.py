@@ -54,9 +54,7 @@ ELENCO = {
                          roupa="camiseta", camisa="#C97B8E", baixo="calca", calca="#C9B08A", tenis="#F7F4EE", tenis_cor="#C97B8E"),
     "figurante-09": dict(corpo="crianca", pele="#F2CDB0", cabelo="#8B5A2B", estilo="rabo", iris="#5A3B2A", cilios=True,
                          roupa="camiseta", camisa="#B49BE0", baixo="saia", calca="#F29BB8", tenis="#F7F4EE", tenis_cor="#B49BE0"),
-    # EP03 (a cidade onde ninguém podia olhar pro céu): o menino que narra, o pai e a mãe
-    "ep03-menino": dict(corpo="crianca", pele="#E2B08E", cabelo="#3A2A22", estilo="franja", iris="#5A3B2A",
-                        roupa="moletom", camisa="#5B6FA6", baixo="calca", calca="#3F4A5E", tenis="#F7F4EE", tenis_cor="#5B6FA6"),
+    # EP03 (a cidade onde ninguém podia olhar pro céu): o pai e a mãe do Lucas
     "ep03-pai": dict(corpo="adulto", pele="#D9A988", cabelo="#3B2E2A", estilo="curto", iris="#4A2E1C", barba=True,
                      roupa="cardiga", camisa="#5E7A78", baixo="calca", calca="#4A4A5E", tenis="#6A4E3E", tenis_cor="#8A6A54"),
     "ep03-mae": dict(corpo="adulta", pele="#EBC0A0", cabelo="#4A2E22", estilo="longo", iris="#5A3B2A", cilios=True,

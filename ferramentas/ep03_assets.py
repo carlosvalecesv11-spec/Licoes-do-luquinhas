@@ -2,8 +2,9 @@
 contorno fino #2C2F45, braços em gomo, mãos redondas, olhos grandes. Fantasia sombria: os cenários saem em tons frios
 (azul-escuro, roxo, cinza) e a luz quente fica só nas janelas, na porta de casa e na lembrança da mãe.
 
-- personagens/ep03/: menino (narrador), pai e mãe, de corpo inteiro, de costas, só a cabeça (closes) e bustos;
-  olhar pra cima/pro lado, chorando, olhos fechados (o compositor troca pro "-fechado" pra piscar)
+- personagens/ep03/: o Lucas (narrador, com a camiseta amarela de sempre), o pai e a mãe, de corpo inteiro e de costas;
+  olhar pra cima/pro lado, chorando, olhos fechados (o compositor troca pro "-fechado" pra piscar). Closes = o sprite
+  inteiro bem grande (nunca cabeça solta); a âncora "rosto" diz onde fica o rosto em cada sprite.
 - cenarios/ep03/: céu do entardecer, cidade em camadas, torre do sino, fachadas com janelas, rua deserta, prédio de 3 andares,
   sala, quarto (com a janela vazada pra ver lá fora), escada, janela de perto
 - props/ep03/: sino, ponteiros, poste virado pra baixo, cortina, bilhete, cama/cobertor, mão no vidro, moldura de janela do céu
@@ -91,9 +92,9 @@ def cabeca(nome, expr):
         s = re.sub(r'<path d="M[\d.]+ [\d.]+ l-?14 -10 M[\d.]+ [\d.]+ l-?14 -4"[^>]*/>', '', s)
     return s
 
-def cabeca_costas(nome):
-    """cabeça vista de trás: orelhas, nuca e cabelo"""
-    p = E.ELENCO[nome]; x, y = HX, HY; c = p["cabelo"]; pele = p["pele"]
+def cabeca_costas(p):
+    """cabeça vista de trás: orelhas, nuca e cabelo (p = entrada do ELENCO ou as cores do Lucas)"""
+    x, y = HX, HY; c = p["cabelo"]; pele = p["pele"]
     s = "".join(f'<ellipse cx="{x+l*130}" cy="{y+16}" rx="30" ry="38" fill="{pele}" stroke="{OL}" stroke-width="{OW}"/>' for l in (-1, 1))
     if p["estilo"] == "longo":
         s += E.cabelo(p, "tras")
@@ -112,11 +113,19 @@ E.POSES.update({
     "bracos-frente": ((150, 18), (150, 18), 3, True),
     "apontando-alto": ((10, -6), (35, 0), 3, True),
 })
+L.POSES["correndo"] = ((30, -115), (30, -115), 12, False)
+
+def rosto_elenco(nome):
+    """centro do rosto no sprite 600×1100 e a altura da cabeça (cabelo ao queixo) — o compositor usa pros closes"""
+    p = E.ELENCO[nome]; B = E.CORPOS[p["corpo"]]
+    top = 464; quadril = top + B["th"] + 96; sola = quadril + B["perna"] + 59
+    k = (B["altura"] + 8 - 302 * B["hk"]) / (sola - 452); pesc = E.PE - (sola - 452) * k
+    return [300, round(pesc + 8 + (HY + 18 - 462) * B["hk"], 1), round(324 * B["hk"], 1)]
 
 def sprite(nome, pose, expr, costas=False, inclina=0):
     _cab = E.cabeca
     if costas:
-        E.cabeca = lambda p, e: cabeca_costas(nome)
+        E.cabeca = lambda p, e: cabeca_costas(E.ELENCO[nome])
     else:
         E.cabeca = lambda p, e: (f'<g transform="rotate({inclina} {HX} {HY+120})">' if inclina else "<g>") + cabeca(nome, expr) + "</g>"
     try:
@@ -126,64 +135,96 @@ def sprite(nome, pose, expr, costas=False, inclina=0):
     if costas:   # de costas: o braço esquerdo dele fica do lado esquerdo da tela, as mãos trocam
         m = {"e": m["d"], "d": m["e"]}
         body = f'<g transform="translate(600 0) scale(-1 1)">{body}</g>'
-        if E.ELENCO[nome]["roupa"] == "moletom":   # capuz caído nas costas
-            pass
+    m["rosto"] = rosto_elenco(nome)
     return body, m
 
+# ------------------------------------------------------------------ Lucas (o protagonista, com a roupa de sempre)
+C_LUCAS = dict(L.C)    # cores originais (elenco.cabeca mexe em L.C quando desenha os outros)
+LUCAS_ROSTO = [300, round(L.PESCOCO_Y + 8 + (HY + 18 - 462) * L.CABECA_K, 1), round(324 * L.CABECA_K, 1)]
+
+def lucas_maos(pose):
+    bE, bD, pa, ab = L.POSES[pose]; r = {}
+    for lado, (a1, a2), k in ((-1, bE, "e"), (1, bD, "d")):
+        ox, oy = L.CX + lado * 112, 516
+        r1, r2 = math.radians(a1 * lado), math.radians((a1 + a2) * lado)
+        ex, ey = ox + math.sin(r1) * 118, oy + math.cos(r1) * 118; hx, hy = ex + math.sin(r2) * 100, ey + math.cos(r2) * 100
+        r[k] = [round(L.CX + (hx - L.CX) * L.CORPO_K, 1), round(1060 - (1060 - hy) * L.CORPO_K, 1)]
+    return r
+
+def lucas(pose, expr, inclina=0):
+    L.C = dict(C_LUCAS); orig = L.cabeca
+    if inclina:
+        L.cabeca = lambda e: f'<g transform="rotate({inclina} {HX} {HY+120})">' + orig(e) + "</g>"
+    try:
+        body = L.lucas(pose, expr)
+    finally:
+        L.cabeca = orig
+    return body, dict(lucas_maos(pose), rosto=LUCAS_ROSTO)
+
+def lucas_costas():
+    """o Lucas de costas: mesma camiseta amarela (sem o bolso, que é na frente), bermuda jeans e tênis"""
+    L.C = dict(C_LUCAS); C = L.C; CX = L.CX
+    bE, bD, pa, _ = L.POSES["parado"]
+    bermuda, _, pescoco = L.corpo()
+    tronco = (f'<rect x="{CX-128}" y="464" width="256" height="260" rx="86" fill="{C["camisa"]}" stroke="{OL}" stroke-width="{OW}"/>'
+              f'<path d="M{CX-86} 492 Q{CX-120} 590 {CX-92} 702" stroke="{C["camisa_s"]}" stroke-width="20" stroke-linecap="round" fill="none" opacity=".7"/>'
+              f'<path d="M{CX+94} 504 Q{CX+110} 580 {CX+98} 664" stroke="{C["camisa_l"]}" stroke-width="10" stroke-linecap="round" fill="none"/>'
+              f'<path d="M{CX-40} 470 Q{CX} 486 {CX+40} 470" fill="none" stroke="{C["camisa_s"]}" stroke-width="6"/>')
+    braco = L.braco(-1, *bE, False) + L.braco(1, *bD, False)
+    enc = lambda g: f'<g transform="translate({CX} 1060) scale({L.CORPO_K}) translate({-CX} -1060)">{g}</g>'
+    cab = cabeca_costas(dict(cabelo=C["cabelo"], pele=C["pele"], estilo="curto"))
+    cab = f'<g transform="translate({CX} {L.PESCOCO_Y+8:.1f}) scale({L.CABECA_K}) translate({-CX} -462)">{cab}</g>'
+    sombra = f'<ellipse cx="{CX}" cy="1050" rx="{215*L.CORPO_K:.0f}" ry="16" fill="{OL}" opacity=".15"/>'
+    m = lucas_maos("parado"); m = {"e": m["d"], "d": m["e"], "rosto": LUCAS_ROSTO}
+    return sombra + enc(L.perna(-1, pa) + L.perna(1, pa) + bermuda + pescoco + tronco + braco) + cab, m
+
+LUCAS = {   # arquivo: (pose, expressão, inclinação da cabeça)
+    "lucas-parado-neutro": ("parado", "neutro", 0), "lucas-parado-preocupado": ("parado", "preocupado:baixo", 0),
+    "lucas-parado-surpreso": ("parado", "surpreso", 0), "lucas-parado-surpreso-lado": ("parado", "surpreso:lado", 0),
+    "lucas-parado-lado": ("parado", "neutro:lado", 0), "lucas-parado-medo-lado": ("parado", "preocupado:lado-e", 0),
+    "lucas-parado-triste": ("parado", "triste", 0), "lucas-parado-feliz": ("parado", "feliz", 0),
+    "lucas-parado-cima": ("parado", "surpreso:cima", -7), "lucas-parado-medo-cima": ("parado", "preocupado:cima", -4),
+    "lucas-parado-dormindo": ("parado", "fechado", 0), "lucas-correndo": ("correndo", "surpreso:lado", 0),
+}
+
 PERS = {   # arquivo: (personagem, pose, expressão, opções)
-    "menino-parado-neutro": ("ep03-menino", "parado", "neutro", {}),
-    "menino-parado-preocupado": ("ep03-menino", "parado", "preocupado:baixo", {}),
-    "menino-parado-surpreso": ("ep03-menino", "parado", "surpreso", {}),
-    "menino-parado-surpreso-lado": ("ep03-menino", "parado", "surpreso:lado", {}),
-    "menino-parado-triste": ("ep03-menino", "parado", "triste", {}),
-    "menino-parado-cima": ("ep03-menino", "parado", "surpreso:cima", {"inclina": -6}),
-    "menino-correndo": ("ep03-menino", "correndo", "surpreso:lado", {}),
-    "menino-costas": ("ep03-menino", "parado", "neutro", {"costas": True}),
     "pai-costas": ("ep03-pai", "parado", "neutro", {"costas": True}),
     "mae-costas": ("ep03-mae", "parado", "neutro", {"costas": True}),
     "pai-parado-preocupado": ("ep03-pai", "parado", "preocupado:baixo", {}),
+    "pai-parado-preocupado-cima": ("ep03-pai", "parado", "preocupado:cima", {}),
     "pai-parado-neutro": ("ep03-pai", "parado", "serio", {}),
     "pai-parado-cima": ("ep03-pai", "parado", "serio:cima", {"inclina": -4}),
-    "pai-parado-fechado": ("ep03-pai", "parado", "fechado", {}),
+    "pai-parado-fechado": ("ep03-pai", "parado", "fechado", {"inclina": -4}),
     "mae-parado-feliz": ("ep03-mae", "parado", "feliz", {}),
     "mae-acenando-alegre": ("ep03-mae", "acenando", "alegre", {}),
     "mae-parado-chorando": ("ep03-mae", "parado", "triste+chorando", {}),
+    "mae-parado-chorando-baixo": ("ep03-mae", "parado", "triste:baixo+chorando", {}),
     "mae-apontando-chorando": ("ep03-mae", "apontando-alto", "triste:baixo+chorando", {}),
 }
 FECHADO = {  # expressão de olhos fechados pra piscar (mantém choro/inclinação)
     "triste+chorando": "fechado+chorando", "triste:baixo+chorando": "fechado+chorando",
 }
-CABECAS = {   # closes: só a cabeça (400×440, rosto centrado)
-    "menino-cabeca-neutro": ("ep03-menino", "neutro"), "menino-cabeca-preocupado": ("ep03-menino", "preocupado:baixo"),
-    "menino-cabeca-surpreso": ("ep03-menino", "surpreso"), "menino-cabeca-surpreso-lado": ("ep03-menino", "surpreso:lado"),
-    "menino-cabeca-triste": ("ep03-menino", "triste"), "menino-cabeca-cima": ("ep03-menino", "surpreso:cima"),
-    "menino-cabeca-medo-cima": ("ep03-menino", "preocupado:cima"), "menino-cabeca-dormindo": ("ep03-menino", "fechado"),
-    "menino-cabeca-lado": ("ep03-menino", "neutro:lado"), "menino-cabeca-lado-e": ("ep03-menino", "preocupado:lado-e"),
-    "pai-cabeca-preocupado": ("ep03-pai", "preocupado:baixo"), "pai-cabeca-preocupado-cima": ("ep03-pai", "preocupado:cima"),
-    "pai-cabeca-serio": ("ep03-pai", "serio"), "pai-cabeca-serio-cima": ("ep03-pai", "serio:cima"),
-    "pai-cabeca-fechado": ("ep03-pai", "fechado"),
-    "mae-cabeca-feliz": ("ep03-mae", "feliz"), "mae-cabeca-alegre": ("ep03-mae", "alegre"),
-    "mae-cabeca-chorando": ("ep03-mae", "triste+chorando"), "mae-cabeca-chorando-baixo": ("ep03-mae", "triste:baixo+chorando"),
-}
 
 def personagens():
+    import shutil
+    shutil.rmtree(os.path.join(ASSETS, "personagens", "ep03"), ignore_errors=True)
     n = 0
+    for arq, (pose, expr, inc) in LUCAS.items():
+        for suf, ex in (("", expr), ("-fechado", "fechado")):
+            if suf and expr == "fechado": continue
+            body, m = lucas(pose, ex, inc)
+            salvar(f"personagens/ep03/{arq}{suf}.svg", body, 600, 1100); ANC[f"ep03/{arq}{suf}.svg"] = m; n += 1
+    body, m = lucas_costas(); salvar("personagens/ep03/lucas-costas.svg", body, 600, 1100); ANC["ep03/lucas-costas.svg"] = m; n += 1
     for arq, (nome, pose, expr, op) in PERS.items():
         body, m = sprite(nome, pose, expr, **op)
         salvar(f"personagens/ep03/{arq}.svg", body, 600, 1100); ANC[f"ep03/{arq}.svg"] = m; n += 1
-        if not op.get("costas"):
+        if not op.get("costas") and expr != "fechado":
             fe = FECHADO.get(expr, "fechado")
             body, m = sprite(nome, pose, fe, **op)
             salvar(f"personagens/ep03/{arq}-fechado.svg", body, 600, 1100); ANC[f"ep03/{arq}-fechado.svg"] = m; n += 1
-    for arq, (nome, expr) in CABECAS.items():
-        fe = FECHADO.get(expr, "fechado")
-        for sufixo, ex in (("", expr), ("-fechado", fe)):
-            p = E.ELENCO[nome]
-            # mesmas cores de pele/cabelo que elenco.cabeca aplica
-            body = cabeca(nome, ex)
-            salvar(f"personagens/ep03/{arq}{sufixo}.svg", body, 400, 460, f"{HX-200} {HY-250} 400 460"); n += 1
-    body = cabeca_costas("ep03-menino")
-    salvar("personagens/ep03/menino-cabeca-costas.svg", body, 400, 460, f"{HX-200} {HY-250} 400 460"); n += 1
+    # rosto dos figurantes (pros closes nas janelas do céu)
+    for i in range(1, 10):
+        ANC[f"figurantes/figurante-{i:02d}.svg"] = {"rosto": rosto_elenco(f"figurante-{i:02d}")}
     return n
 
 # ------------------------------------------------------------------ props
@@ -215,7 +256,7 @@ def props():
          f'<path d="M560 14 L576 380 L548 382 L534 16 Z" fill="#D8CBAA" opacity=".7"/>'
          f'<rect x="230" y="-6" width="130" height="46" fill="#DCD6C2" opacity=".85" transform="rotate(-4 295 17)"/>')
     salvar("props/ep03/bilhete.svg", s, 600, 420, "0 -20 600 420"); n += 1
-    # cama vista de lado: cabeceira + colchão + travesseiro; cobertor separado (fica por cima da cabeça do menino)
+    # cama vista de lado: cabeceira + colchão + travesseiro; cobertor separado (fica por cima da cabeça do Lucas)
     s = (f'<rect x="20" y="60" width="60" height="420" rx="20" fill="#4A3E5E" stroke="{OL}" stroke-width="{OW}"/>'
          f'<rect x="60" y="300" width="1000" height="120" rx="30" fill="#5E668A" stroke="{OL}" stroke-width="{OW}"/>'
          f'<rect x="60" y="400" width="1000" height="80" rx="16" fill="#3E3554" stroke="{OL}" stroke-width="{OW}"/>'
@@ -238,9 +279,9 @@ def props():
     s += f'<path d="M150 250 Q190 300 250 270" fill="none" stroke="{escura(pele,.86)}" stroke-width="6" stroke-linecap="round"/>'
     s += f'<rect x="140" y="440" width="120" height="60" rx="20" fill="{E.ELENCO["ep03-mae"]["camisa"]}" stroke="{OL}" stroke-width="{OW}"/>'
     salvar("props/ep03/mao-vidro.svg", s, 400, 500); n += 1
-    # mão do menino puxando a cortina (punho de moletom)
-    c = E.ELENCO["ep03-menino"]
-    s = gomo(40, 300, 220, 200, 40, c["camisa"]) + f'<circle cx="214" cy="204" r="36" fill="{escura(c["camisa"],.9)}" stroke="{OL}" stroke-width="{OW}"/>'
+    # braço do Lucas puxando a cortina (manga amarela, antebraço de pele, mão redonda)
+    c = C_LUCAS
+    s = gomo(110, 262, 250, 192, 27, c["pele"]) + gomo(-10, 322, 90, 272, 40, c["camisa"])
     s += "".join(gomo(250, 190, 250 + math.cos(math.radians(a)) * 56, 190 + math.sin(math.radians(a)) * 56, 13, c["pele"]) for a in (-70, -40, -10, 20))
     s += f'<circle cx="250" cy="190" r="40" fill="{c["pele"]}" stroke="{OL}" stroke-width="{OW}"/>'
     salvar("props/ep03/mao-menino.svg", s, 360, 360); n += 1
@@ -441,7 +482,7 @@ def sala():
     return s
 
 def quarto():
-    """quarto do menino no escuro; janela grande à direita com o vidro vazado (x 600–960, y 360–980)"""
+    """quarto do Lucas no escuro; janela grande à direita com o vidro vazado (x 600–960, y 360–980)"""
     s = f'<path fill-rule="evenodd" d="M0 0 H1080 V1920 H0 Z M600 360 H960 V980 H600 Z" fill="#262A4A"/>'
     s += "".join(f'<path d="M{x} 0 V1440" stroke="#2C3052" stroke-width="22"/>' for x in range(40, 600, 110))
     s += f'<rect y="1440" width="1080" height="480" fill="#1E2038"/>' + "".join(f'<path d="M0 {y} H1080" stroke="#24263F" stroke-width="5"/>' for y in range(1480, 1920, 70))
