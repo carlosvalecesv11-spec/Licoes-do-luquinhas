@@ -138,16 +138,13 @@ const GRAOS = [0, 1, 2].map((n) => {
   for (let i = 0; i < d.data.length; i += 4) { const v = rnd(i / 4 + n * 99991) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
   x.putImageData(d, 0, 0); return c;
 });
+// acabamento LISO: sem granulado, sem tinta bege (o padrão dos vídeos de referência é cor chapada)
 function acabamento(T) {
-  g.save();
-  g.globalAlpha = .07; g.fillStyle = '#C9B8A2'; g.fillRect(0, 0, W, H);
-  g.globalCompositeOperation = 'overlay'; g.globalAlpha = .13; g.drawImage(GRAOS[Math.floor(T * 12) % 3], 0, 0, W, H);
-  g.restore(); vinhetaF(.34);
   g.save(); g.globalAlpha = .6; g.font = '700 30px Pop'; g.textAlign = 'right'; g.fillStyle = '#FFFFFF'; g.shadowColor = '#000'; g.shadowBlur = 6; g.fillText('Lições do Lucas', 1045, 72); g.restore();
 }
 function bolaRaw(x, y, rx, ry) { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); }
 function tinta(cor, a) { g.save(); g.globalAlpha = clamp(a); g.fillStyle = cor; g.fillRect(-600, -600, 2300, 3100); g.restore(); }
-function vinhetaF(a) { const gr = g.createRadialGradient(540, 960, 330, 540, 960, 1150); gr.addColorStop(0, 'rgba(8,8,26,0)'); gr.addColorStop(1, `rgba(8,8,26,${a})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+function vinhetaF(a) { a *= .4; const gr = g.createRadialGradient(540, 960, 330, 540, 960, 1150); gr.addColorStop(0, 'rgba(8,8,26,0)'); gr.addColorStop(1, `rgba(8,8,26,${a})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
 function sepia() { g.save(); g.globalCompositeOperation = 'color'; g.globalAlpha = .8; g.fillStyle = '#9A7650'; g.fillRect(0, 0, W, H); g.restore(); vinhetaF(.65); }
 function texto(txt, x, y, tam, cor, k = 1, gira = 0) {
   if (k <= 0) return;
