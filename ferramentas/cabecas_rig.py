@@ -65,5 +65,8 @@ for nome in ("pai", "pai-crianca", "mae", "avo", "avo-jovem", "bia"):
     grava(f"{nome}-chorando", E.cabeca(p, "triste") + lagrimas())
     grava(f"{nome}-costas", E.cabelo(p, "tras") + costas(p["pele"], p["cabelo"]))
 
+for nome, fig in (("k6", "figurante-06"), ("k7", "figurante-07"), ("k9", "figurante-09")):
+    for e in ("neutro", "feliz", "surpreso", "preocupado", "triste"):
+        L.C = dict(LUCAS); grava(f"{nome}-{e}", E.cabeca(E.ELENCO[fig], e))
 grava("ze-costas", costas(ze["pele"], ze["cabelo"], True))
 print(len(os.listdir(SAIDA)), "cabeças")

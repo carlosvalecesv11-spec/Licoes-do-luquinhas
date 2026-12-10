@@ -5,6 +5,7 @@ e termina com uma lição. O Lucas é o mascote: menino de camiseta amarela com 
 
 ## Estilo atual (v5) — usar este
 - **Antes de escrever roteiro:** leia `docs/guia-de-historia.md`.
+- **Antes de montar qualquer vídeo:** leia `docs/padrao-visual.md` (proporção de planos abertos, etiqueta da regra, luz, elenco, ritmo, fechamento). Ferramentas prontas em `compositor/mundo.js`.
 - **Animação:** boneco articulado em `compositor/rig.js` (cotovelo, joelho, frente e costas); as cabeças saem de
   `python3 ferramentas/cabecas_rig.py` (que usa o gerador do elenco) em `assets/rig/`.
 - **Exemplo aprovado:** `compositor/estilo.js` + `ferramentas/teste_estilo.py` (planos de 1–2 s, cenário por plano,
@@ -38,7 +39,7 @@ npx serve .   →  /compositor/episodio.html?ep=ep02-balao-no-pulso&t=10   # ver
 ## Narração
 - Quando o usuário mandar um áudio de narração, salve como `episodios/<ep>/narracao.mp3` e renderize de novo.
 - Se a narração não bater com as cenas, ajuste `"duracao"` de cada cena no `cenas.json` (em segundos) usando os tempos reais da fala
-  (dá pra medir com `ffmpeg -i narracao.mp3 -af silencedetect=n=-35dB:d=0.4 -f null -`). Sem `"duracao"`, a cena dura palavras ÷ 2,6 + 0,7 s.
+  (dá pra medir com `ffmpeg -i narracao.mp3 -af silencedetect=n=-35dB:d=0.4 -f null -`). Sem `"duracao"`, a cena dura palavras ÷ 2,6 + 0,7 s (estilo antigo; no estilo atual a referência é ≈ 3,3 palavras/s).
 
 ## Formato do `cenas.json`
 Cada cena: `fundo` (nome de `assets/cenarios`), `desfoque`, `texto` (narração; `*palavra*` fica amarela na legenda), `zoom` [início, fim], `foco`,
@@ -99,5 +100,5 @@ Pontos do pulso nos closes (pra prender o balão): `assets/ancoras-ep02.json`.
 - Traço do vídeo de referência: contorno fino azul-marinho #2C2F45, braços em gomos, olhos grandes, cores pastel, fundo desfocado.
 - Lucas sempre com a mesma roupa (camiseta amarela #F2C45A). Ninguém mais no elenco usa amarelo.
 - Toda história começa com "Nesse lugar," e a estrela é a cidade, não o Lucas.
-- Legenda: até 3 palavras por vez, Poppins Bold, o amarelo anda junto com a fala. Vídeos de 2:00 a 2:30.
+- Legenda: até 3 palavras por vez, Poppins Bold, o amarelo anda junto com a fala. Vídeos de 2:00 a 2:30 (≈ 430–480 palavras; fala de referência ≈ 3,3 palavras/s).
 - **Repositório público:** nunca adicionar fotos reais do Lucas ou da família.

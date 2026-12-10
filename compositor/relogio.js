@@ -16,15 +16,17 @@ P(0, 0, '', (k, t, T) => { cena(() => {
 }); vagalumes(12, T, 540, 900, 1100, 1400, .45); });
 
 P(0, .56, 'zoom', (k, t, T) => { cena(() => {
-  camera(1 + k * .08, 540, 1100);
-  ruaDia(T, -k * 50);
-  [['bia', 220, 1.0, '3 anos'], ['pai-crianca', 860, 1.0, '12 dias'], ['lucas', 540, 1.3, '9 anos']].forEach(([q, x, s, txt], i) => {
-    const v = eo(seg(k, i * .12, i * .12 + .35));
-    boneco(q, { x, y: i === 2 ? 1830 : 1660, s, T, fase: i * 2, relogio: 0, cabeca: piscada(T, 'neutro', i), cabecaGira: -.14 * v, maos: [[lerp(-40, 60, v), lerp(180, -20, v)], [40, 190]], cotovelos: [1, 1] });
-    texto(txt, x, (i === 2 ? 1830 : 1660) - 700 * s - 60 - Math.sin(T * 3 + i) * 10, 74, '#FFB84A', back(seg(k, .2 + i * .14, .45 + i * .14)));
-  });
-}); poeirinha(T, 12); });
-
+  camera(1.0 + k * .06, 540, 1080);
+  ruaDia(T, -k * 60);
+  gente(T, [
+    { q: 'bia', x: 130, y: 1600, s: .8, v: 26, etq: '3 anos', cab: 'feliz' },
+    { q: 'k7', x: 520, y: 1530, s: .62, v: -30, etq: '12 dias', urg: 1, cab: 'preocupado' },
+    { q: 'homem', x: 900, y: 1500, s: .66, v: -34 },
+    { q: 'k6', x: 800, y: 1700, s: .92, v: -22, etq: '5 anos', cab: 'feliz' },
+    { q: 'lucas', x: 330, y: 1790, s: 1.0, v: 18, etq: '9 anos', cab: 'neutro' },
+    { q: 'mulher', x: 650, y: 1580, s: .7, v: 30 },
+  ]);
+}); poeirinha(T, 10); });
 P(1, 0, 'whip', (k, t, T) => { const z = k > .52; cena(() => {
   camera(1.05 + k * .1, 470, 1060, z ? 26 * (1 - seg(k, .52, .8)) : 0, T);
   ceu(['#0C1030', '#2E3478']);
@@ -32,15 +34,19 @@ P(1, 0, 'whip', (k, t, T) => { const z = k > .52; cena(() => {
 }); if (z) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'saturation'; g.globalAlpha = seg(k, .52, .7); g.fillStyle = '#808080'; g.fillRect(0, 0, W, H); g.restore(); tinta('#FFFFFF', .9 * (1 - seg(k, .52, .66))); } vinhetaF(.6); });
 
 P(2, 0, 'corte', (k, t, T) => { cena(() => {
-  camera(1.04 + k * .06, 540, 900, 7, T);
-  desfocado(() => ruaDia(T));
-  const p = { x: 540, y: 2250, s: 2.3, T, chao: false, cabeca: 'bravo', suor: true };
-  const puxa = Math.abs(Math.sin(T * 13)) * 40;
-  p.maos = [alvo('lucas', p, 0, 590, 1470), alvo('lucas', p, 1, 500 + puxa, 1450 - puxa * .4)]; p.cotovelos = [1, -1];
-  lu(p);
-  for (let i = 0; i < 3; i++) { g.strokeStyle = OL; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(760, 1120 + i * 70); g.lineTo(850 + puxa, 1090 + i * 95); g.stroke(); }
+  camera(1.04 + k * .05, 540, 1120, 5, T);
+  ruaDia(T, -k * 40);
+  const puxa = Math.abs(Math.sin(T * 10));
+  const l = { x: 560, y: 1800, s: 1.1, T, cabeca: 'bravo', suor: true, relogio: 0 };
+  l.maos = [alvo('lucas', l, 0, 520, 1500), alvo('lucas', l, 1, 470 + puxa * 40, 1480 - puxa * 20)]; l.cotovelos = [1, -1];
+  gente(T, [
+    { q: 'bia', x: 190, y: 1640, s: .86, etq: '3 anos', cab: 'preocupado', extra: { maos: [[60, 20], [-30, 170]], cotovelos: [1, 1] } },
+    { q: 'k9', x: 880, y: 1620, s: .84, etq: '40 min', urg: 1, cab: 'surpreso', extra: { maos: [[-60, 30], [60, 40]], cotovelos: [1, -1] } },
+    { q: 'ze', x: 760, y: 1500, s: .62, v: -20 },
+    { q: 'lucas', x: 560, y: 1800, s: 1.1, extra: l, etq: '9 anos', cab: 'bravo' },
+  ]);
+  for (let i = 0; i < 3; i++) { g.strokeStyle = OL; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(640, 1420 + i * 50); g.lineTo(720 + puxa * 30, 1400 + i * 64); g.stroke(); }
 }); });
-
 P(3, 0, 'zoom', (k, t, T) => { cena(() => {
   const quatro = [['bia', 'bike', '#BFD4EA', 'feliz'], ['pai-crianca', 'urso', '#F2B9B4', 'neutro'], ['lucas', 'dente', '#CDE3AE', 'surpreso'], ['bia', 'bola', '#F4DB9C', 'preocupado']];
   quatro.forEach(([q, ic, cor, cab], i) => {
@@ -54,24 +60,23 @@ P(3, 0, 'zoom', (k, t, T) => { cena(() => {
   });
 }); });
 
-P(3, .6, 'corte', (k, t, T) => { cena(() => {
-  camera(1.0 + k * .1, 470, 1060, 0, T, Math.sin(T * 2) * .015);
-  ceu(['#131744', '#3A2F6B']);
-  pulso('?', 'conta o quê?');
-  for (let i = 0; i < 6; i++) texto('?', 130 + i * 170, 420 + Math.sin(T * 3 + i * 2) * 60 + (i % 2) * 130, 110 + (i % 3) * 40, '#FFD23F', back(seg(k, i * .07, i * .07 + .3)), Math.sin(T * 2 + i) * .2);
-}); vinhetaF(.5); });
-
-P(4, 0, 'escuro', (k, t, T) => { cena(() => {
-  camera(1.0 + k * .12, 540, 1050);
+P(4, 0, 'flash', (k, t, T) => { cena(() => {
+  camera(lerp(1.0, 1.1, k), 540, 1050);
+  const J = casaFora(T, true, { luz: [false, true, false] });
+  etiqueta(J[1].x + J[1].w / 2, J[1].y - 70, '2 dias', { T, urgente: 1, s: 1.3 });
+  cachorro(760, 1830, .9, T, 'parado', -1);
+  escuridao(.55, [[J[1].x + 95, J[1].y + 115, 520, 1], [860, 300, 300, .5]]);
+}); vagalumes(8, T, 540, 1350, 1000, 400, .5); planta(30, 2000, 1.3); vinhetaF(.55); });
+P(4, .5, 'escuro', (k, t, T) => { cena(() => {
+  camera(1.0 + k * .1, 540, 1050);
   sala(T, true);
   boneco('homem', { x: 250, y: 1690, s: .95, T: T * .3, cabeca: 'preocupado', cabecaGira: .12, quadril: 70, maos: [[10, 190], [60, 120]] });
   boneco('mulher', { x: 830, y: 1690, s: .95, T: T * .3, cabeca: 'preocupado', cabecaGira: -.12, quadril: 70, maos: [[-60, 120], [-10, 190]] });
   boneco('bia', { x: 540, y: 1640, s: .95, T: T * .3, relogio: 0, cabeca: 'triste', ...olhar(T) });
   mesa(540, 1360, 900); xicara(110, 1360, .6, T * .4); xicara(970, 1360, .6, T * .4 + 2);
-  noite('#6C70B0');
-  brilho(540, 420, 700, '255,196,110', .4); relogio(540, 330, 90, '2', 'dias', { semBanda: true, cor: '#FF6B5A' });
-}); vinhetaF(.65); });
-
+  escuridao(.72, [[540, 500, 760, 1], [280, 640, 300, .45]]);
+  relogio(540, 330, 90, '2', 'dias', { semBanda: true, cor: '#FF6B5A' });
+}); vinhetaF(.55); });
 P(5, 0, 'corte', (k, t, T) => { cena(() => {
   camera(lerp(1.0, 1.3, eio(k)), 540, 1150);
   parede('#8F86B8', '#857CB0'); chao(1560, '#6E5648');
@@ -94,18 +99,12 @@ P(5, .5, 'flash', (k, t, T) => { cena(() => {
 P(6, 0, 'whip', (k, t, T) => { cena(() => {
   camera(lerp(1.0, 1.12, k), 540, 1100);
   escola(T);
-  [['pai-crianca', 190, 'feliz'], ['bia', 540, 'triste'], ['lucas', 890, 'preocupado']].forEach(([q, x, cab], i) => {
+  [['pai-crianca', 190, 'feliz', '7 anos'], ['bia', 540, 'triste', '0'], ['lucas', 890, 'preocupado', '9 anos']].forEach(([q, x, cab, tx], i) => {
     boneco(q, { x, y: 1580, s: 1.05, T, fase: i, cabeca: cab, cabecaGira: i === 2 ? -.2 : 0, relogio: 0, maos: [[40, 110], [-40, 110]], cotovelos: [1, -1] });
     carteira(x, 1330, 320);
   });
+  for (const [q, x, tx] of [['pai-crianca', 190, '7 anos'], ['bia', 540, 'zerou'], ['lucas', 890, '9 anos']]) etiqueta(x, 1580 - ALTURA_CABECA(q) * 1.05 - 24, tx, { T, urgente: tx === 'zerou', s: .9 });
 }); poeirinha(T, 10); });
-
-P(6, .34, 'zoom', (k, t, T) => { cena(() => {
-  camera(1.02 + k * .08, 470, 1060, k < .2 ? 18 * (1 - k * 5) : 0, T);
-  desfocado(() => escola(T));
-  pulso('0', 'terça-feira', { pele: '#8E5A3B', manga: '#8EE3C8', cor: '#FFFFFF' });
-}); vinhetaF(.55); });
-
 P(6, .64, 'corte', (k, t, T) => { cena(() => {
   camera(lerp(1.0, 1.15, k), 540, 850);
   desfocado(() => escola(T));
@@ -116,21 +115,16 @@ P(6, .64, 'corte', (k, t, T) => { cena(() => {
 
 // ---------------------------------------------------------------- 2. lá em casa
 P(7, 0, 'flash', (k, t, T) => { cena(() => {
-  camera(lerp(1.04, 1.14, k), 540, 1200);
-  sala(T, false);
-  const carro = 300 + Math.sin(T * 3.4) * 130;
-  const p = { x: 650, y: 1830, s: 1.35, T, quadril: 112, inclina: -.12, cabeca: piscada(T, 'feliz'), pes: [[-150, -8], [60, 0]], joelhos: [-1, -1] };
-  p.maos = [alvo('lucas', p, 0, carro + 40, 1650), alvo('lucas', p, 1, 760, 1660)]; p.cotovelos = [1, -1];
+  camera(lerp(1.14, 1.0, eo(k)), 540, 1100);
+  casaFora(T, false, { luz: [true, false, true] });
+  const carro = 330 + Math.sin(T * 3.4) * 90;
+  const p = { x: 480, y: 1830, s: .98, T, quadril: 100, inclina: -.12, cabeca: piscada(T, 'feliz'), pes: [[-140, -8], [60, 0]], joelhos: [-1, -1], relogio: 0 };
+  p.maos = [alvo('lucas', p, 0, carro + 40, 1700), alvo('lucas', p, 1, 560, 1710)]; p.cotovelos = [1, -1];
+  cachorro(760, 1850, .95, T, 'abana', -1);
   lu(p);
-  ret(carro - 90, 1620, 180, 70, '#EF7D6D', 26, 8); ret(carro - 40, 1578, 90, 56, '#BFE3F0', 22, 8); for (const d of [-55, 55]) mao(carro + d, 1694, 28, '#3B3F66');
+  ret(carro - 80, 1680, 160, 62, '#EF7D6D', 24, 8); ret(carro - 34, 1640, 80, 50, '#BFE3F0', 20, 8); for (const d of [-48, 48]) mao(carro + d, 1750, 25, '#3B3F66');
+  etiqueta(480, 1830 - ALTURA_CABECA('lucas') * .98 - 14, '8 anos', { T, s: .95 });
 }); manha(.5); poeirinha(T); });
-
-P(7, .55, 'zoom', (k, t, T) => { cena(() => {
-  camera(1.0 + k * .08, 470, 1060);
-  desfocado(() => sala(T, false));
-  pulso('8', 'anos');
-}); texto('zZz', 780, 560 - k * 60, 120, '#FFFFFF', back(seg(k, .1, .4)), -.15); manha(.4); });
-
 P(8, 0, 'whip', (k, t, T) => { cena(() => {
   camera(lerp(1.1, 1.22, k), 500, 1050);
   const risca = seg(k, .35, .8);
@@ -152,10 +146,9 @@ P(9, 0, 'corte', (k, t, T) => { cena(() => {
   const p = { x: 470, y: 1800, s: 1.35, T, inclina: .5 * d, quadril: 30 * d, cabeca: ai ? 'triste' : 'preocupado', suor: ai };
   p.maos = [[-90, 90], [40, 250]]; p.cotovelos = [1, 1];
   boneco('pai', p);
-  ret(640, 1700, 190, 110, '#C99A6E', 12, 8);
+  cachorro(840, 1800, .8, T, ai ? 'olha' : 'parado', -1);
   if (ai) { brilho(300, 1210, 240, '255,80,60', .7); texto('ai!', 250, 760, 150, '#FF6B5A', back(seg(k, .45, .6)), -.18); }
-}); manha(.35); });
-
+}); manha(.35); planta(1060, 2000, 1.2); });
 P(10, 0, 'whip', (k, t, T) => { cena(() => {
   camera(lerp(1.0, 1.45, ei(k)), lerp(540, 810, ei(k)), lerp(1100, 1330, ei(k)));
   parede('#D9C2D6', '#D0B6CD'); janela(130, 430, 280, 360, false); quadrinho(700, 560, 180, 230); ret(-700, 1430, 2500, 30, '#B99AB4', 0, 6); chao(1460);
@@ -179,15 +172,14 @@ P(11, 0, 'escuro', (k, t, T) => { cena(() => {
   g.restore();
   manta(600, 1130, 1000, 620);
   mao(350, 1135, 44, '#D9A27C'); mao(560, 1125, 44, '#D9A27C');
-  noite('#9A9ED4', .85);
-  brilho(780, 560, 760, '255,184,90', .55);
+  escuridao(.74, [[780, 560, 760, 1], [300, 900, 330, .4]]);
 }); vinhetaF(.55); });
 
 P(11, .55, 'corte', (k, t, T) => { cena(() => {
   camera(1.08, 540, 1100);
   sala(T, true); abajur(920, 1620);
   colo(lerp(360, 650, k), 1760, 1.2, T, { anda: true, cabeca: 'feliz' });
-  noite('#7A7EC0'); luzAbajur(920, 1620);
+  escuridao(.72, [[920, 1250, 720, 1], [330, 640, 330, .4]]); luzAbajur(920, 1620);
 }); vinhetaF(.5); });
 
 P(12, 0, 'zoom', (k, t, T) => { cena(() => {
@@ -205,12 +197,6 @@ P(13, 0, 'flash', (k, t, T) => { const para = k > .55; cena(() => {
   ceu(para ? ['#2A1030', '#7A2F4E'] : ['#9FD3EC', '#F2EEDD']);
   pulso(para ? '6' : String(Math.ceil(2900 * Math.pow(1 - k / .55, 2) + 6)), para ? 'DIAS' : 'dias', { cor: para ? '#FF6B5A' : '#FFB84A' });
 }); if (para) { tinta('#FF4433', .45 * (1 - seg(k, .55, .75))); vinhetaF(.65); } });
-
-P(13, .74, 'corte', (k, t, T) => { cena(() => {
-  camera(lerp(1.05, 1.28, eo(k * 1.6)), 540, 800);
-  desfocado(() => cozinha(T, false));
-  close('lucas', 'surpreso', 3.0, 540, 800, { T, maos: [[70, -20], [-30, 160]], cotovelos: [1, -1] });
-}); vinhetaF(.45); });
 
 P(14, 0, 'whip', (k, t, T) => { cena(() => {
   camera(lerp(1.0, 1.18, eo(k * 2)), 540, 850);
@@ -241,12 +227,6 @@ P(15, 0, 'zoom', (k, t, T) => { cena(() => {
   close('pai', k < .6 ? 'preocupado' : 'surpreso', 2.4, 540, 760, { T, cabecaGira: .12, maos: [[60, 200], [-60, 200]], cotovelos: [1, -1] });
   mesa(540, 1230, 1300); xicara(820, 1230, 1.2, T);
 }); manha(.3); });
-
-P(15, .32, 'corte', (k, t, T) => { cena(() => {
-  camera(lerp(1.0, 1.1, k), 540, 760);
-  desfocado(() => cozinha(T, false));
-  close('pai', 'surpreso', 4.2, 540, 800, { T });
-}); vinhetaF(.55); });
 
 P(15, .62, 'whip', (k, t, T) => { cena(() => {
   camera(1.04 + k * .06, 620, 1100);
@@ -334,16 +314,6 @@ P(21, 0, 'whip', (k, t, T) => { cena(() => {
   for (let i = 0; i < 8; i++) brilho(560 + rnd(i) * 180, 1180 - ((T * 160 + i * 40) % 160), 16, '255,240,200', .7);
 }); manha(.35); });
 
-P(22, 0, 'corte', (k, t, T) => { cena(() => {
-  camera(lerp(1.0, 1.1, k), 540, 1000);
-  desfocado(() => sala(T, false));
-  const p = { x: 730, y: 2100, s: 1.9, T, quadril: 60, inclina: -.12, cabeca: 'preocupado', chao: false };
-  p.maos = [alvo('pai', p, 0, 470, 1330), [20, 230]]; p.cotovelos = [-1, -1];
-  lu({ x: 300, y: 2060, s: 1.85, T, cabeca: piscada(T, 'neutro'), cabecaGira: .14, chao: false });
-  boneco('pai', p);
-  ['bota', 'ovo', 'chave'].forEach((n, i) => icone(n, 230 + i * 300, 360 + Math.sin(T * 3 + i) * 18, back(seg(k, .1 + i * .2, .35 + i * .2))));
-}); manha(.3); vinhetaF(.45); });
-
 P(23, 0, 'escuro', (k, t, T) => { cena(() => {
   const abre = eio(seg(k, .35, .9));
   camera(1.0 + k * .14, 540, 1050);
@@ -383,12 +353,6 @@ P(25, 0, 'zoom', (k, t, T) => { cena(() => {
   texto('zero', 310, 1120, 100, '#FFB84A', back(seg(k, .1, .35))); texto('cirurgia', 780, 1120, 90, '#FF6B5A', back(seg(k, .4, .65)));
   circulo(310, 830, 210, 240, seg(k, .05, .4)); circulo(780, 830, 210, 240, seg(k, .35, .7));
 }); vinhetaF(.6); });
-
-P(26, 0, 'whip', (k, t, T) => { cena(() => {
-  camera(lerp(1.05, 1.25, eo(k * 1.5)), 540, 850);
-  ceu(['#EF7D6D', '#B8435A']); g.save(); g.translate(540, 820); g.rotate(T * .4); for (let i = 0; i < 16; i++) { g.rotate(6.283 / 16); forma('rgba(255,220,150,.18)', [[0, 0], [1600, -130], [1600, 130]], false); } g.restore();
-  close('lucas', 'bravo', 3.0, 540, 850, { T, maos: [[130, 120], [-130, 150]], cotovelos: [1, -1] });
-}); vinhetaF(.35); });
 
 P(27, 0, 'corte', (k, t, T) => { const bate = (t * 3.4) % 1, hit = bate > .55; cena(() => {
   camera(1.08, 470, 1060, hit ? 22 : 0, T);
@@ -437,16 +401,6 @@ P(30, 0, 'zoom', (k, t, T) => { cena(() => {
   g.font = '700 120px Pop'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#FFB84A'; g.fillText('3d 11:' + String(s).padStart(2, '0'), 545, 890);
 }); vinhetaF(.6); });
 
-P(31, 0, 'escuro', (k, t, T) => { cena(() => {
-  camera(lerp(1.0, 1.2, k), 540, 850);
-  sala(T, true);
-  const p = { x: 540, y: 850 + (178 + 190 + 112) * 3, s: 3, T, chao: false, cabeca: 'surpreso', maoNaFrente: true };
-  if (k > .4) { p.maos = [alvo('lucas', p, 0, 300, 770), alvo('lucas', p, 1, 780, 770)]; p.cotovelos = [-1, 1]; }
-  lu(p);
-  noite('#8488C8');
-  brilho(880, 500, 600, '255,184,90', .45);
-}); vinhetaF(.65); });
-
 function sofaNoite(T, o = {}) {
   sala(T, true); abajur(990, 1620);
   sofaTras(480, 1500, 840);
@@ -454,7 +408,8 @@ function sofaNoite(T, o = {}) {
   lu({ x: 360, y: 1690, s: 1.08, T, chao: false, cabeca: o.lucas || 'surpreso', cabecaGira: o.gira ?? .08, maos: [[20, 170], [-20, 170]], cotovelos: [1, -1] });
   sofaFrente(480, 1490, 840);
   manta(480, 1475, 600, 250);
-  noite('#7A7EC0'); luzAbajur(990, 1620);
+  escuridao(.74, [[990, 1260, 760, 1], [330, 640, 340, .45]]); luzAbajur(990, 1620);
+  cachorro(130, 1840, .85, T, 'dorme', 1);
 }
 P(32, 0, 'whip', (k, t, T) => { cena(() => { camera(lerp(.98, 1.14, k), 500, 1150); sofaNoite(T); }); vinhetaF(.55); });
 
@@ -589,11 +544,6 @@ P(45, .36, 'flash', (k, t, T) => { cena(() => {
   cozinha(T, false); levanta(T, 190 + Math.sin(T * 40) * 4, 'triste', { inc: -.12, suor: true, lucas: 'surpreso' });
   brilho(720, 1260, 300, '255,70,50', .75);
 }); texto('ai…', 800, 430, 140, '#FF6B5A', back(seg(k, 0, .3)), .15); vinhetaF(.55); });
-P(45, .68, 'corte', (k, t, T) => { cena(() => {
-  camera(1.06, 500, 1150);
-  cozinha(T, false); levanta(T, 190 * (1 - eio(k * 1.4)), 'triste', { quad: 80 * eio(k * 1.4), inc: -.22 * eio(k), suor: true });
-}); manha(.3); });
-
 P(46, 0, 'zoom', (k, t, T) => { cena(() => {
   camera(1.02 + k * .1, 540, 950);
   ceu(['#0A1238', '#1D3470']);
@@ -619,10 +569,9 @@ P(48, 0, 'whip', (k, t, T) => { cena(() => {
 }); manha(.25); vinhetaF(.5); });
 
 P(49, 0, 'corte', (k, t, T) => { cena(() => {
-  if (k < .5) { camera(1.05 + k * .16, 540, 760); desfocado(() => cozinha(T, false)); close('pai', 'triste', 3.4, 540, 760, { T: T * .5, cabecaGira: .1 }); }
-  else { camera(1.0 + (k - .5) * .3, 450, 1060); desfocado(() => cozinha(T, false)); pulso('0', '', { cor: '#FFFFFF' }); }
+  camera(1.0 + k * .3, 450, 1060);
+  desfocado(() => cozinha(T, false)); pulso('0', '', { cor: '#FFFFFF' });
 }); vinhetaF(.55); });
-
 P(50, 0, 'escuro', (k, t, T) => { cena(() => {
   camera(lerp(1.0, 1.14, k), 540, 800);
   desfocado(() => cozinha(T, false));
@@ -749,13 +698,6 @@ P(60, 0, 'whip', (k, t, T) => { cena(() => {
   colinho(T, 'pai', { s: 1.2, x: 270 });
 }); manha(.55); poeirinha(T, 18); vinhetaF(.4); });
 
-P(61, 0, 'corte', (k, t, T) => {
-  const m = eio(seg(k, .12, .62));
-  cena(() => { camera(1.2 + k * .06, 520, 1220); colinho(T, 'pai', { s: 1.2, x: 270 }); });
-  if (m > 0) { const q = QUADRO.getContext('2d'); cena(() => { camera(1.2 + k * .06, 520, 1220); colinho(T, 'pai-crianca', { s: 1.45, x: 285, inc: .55 }); sepia(); }); q.clearRect(0, 0, W, H); q.drawImage(cv, 0, 0); cena(() => { camera(1.2 + k * .06, 520, 1220); colinho(T, 'pai', { s: 1.2, x: 270 }); }); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = m; g.drawImage(QUADRO, 0, 0); g.restore(); }
-  manha(.5); poeirinha(T, 20); vinhetaF(.45);
-});
-
 // ---------------------------------------------------------------- 8. o final
 P(62, 0, 'escuro', (k, t, T) => { cena(() => {
   camera(lerp(1.0, 1.1, k), 540, 1150);
@@ -764,6 +706,7 @@ P(62, 0, 'escuro', (k, t, T) => { cena(() => {
   boneco('pai', { x: lerp(180, 420, eo(k)), y: 1770, s: 1.18, T, ...(k < .8 ? anda(T, 3, 34, 18) : {}), cabeca: 'feliz', inclina: .05 });
   lu({ x: 680, y: 1850, s: 1.05, T, quadril: -Math.abs(Math.sin(T * 7)) * 36, cabeca: 'feliz', maos: [[-80, -60], [80, -60]], cotovelos: [-1, 1] });
   bolsa(lerp(180, 420, eo(k)) - 150, 1700, .65);
+  cachorro(560, 1860, .8, T, 'corre', 1);
 }); manha(.6); poeirinha(T, 18); });
 
 P(63, 0, 'escuro', (k, t, T) => { cena(() => {
@@ -776,7 +719,7 @@ P(63, 0, 'escuro', (k, t, T) => { cena(() => {
   g.restore(); g.restore();
   sofaFrente(500, 1440, 880);
   manta(590, 1350, 640, 230);
-  noite('#9A9ED4', .85); luzAbajur(990, 1620);
+  escuridao(.74, [[990, 1260, 760, 1]]); luzAbajur(990, 1620);
 }); vinhetaF(.55); });
 
 P(64, 0, 'corte', (k, t, T) => { cena(() => {
@@ -792,7 +735,7 @@ P(64, 0, 'corte', (k, t, T) => { cena(() => {
     boneco('pai', { x: 540, y: 2150, s: 2.0, T: T * .5, chao: false, cabeca: k > .75 ? 'triste' : 'preocupado', cabecaGira: .14,
       maos: [[lerp(70, -20, d), lerp(90, 255, d)], [lerp(-70, 20, d), lerp(90, 255, d)]], cotovelos: [1, -1] });
   }
-  noite('#9A9ED4', .8); brilho(900, 600, 750, '255,184,90', .55);
+  escuridao(.72, [[960, 600, 760, 1], [300, 640, 300, .4]]);
 }); vinhetaF(.6); });
 
 P(65, 0, 'zoom', (k, t, T) => { cena(() => {
@@ -825,13 +768,11 @@ function indo(T, k, o = {}) {
 P(66, 0, 'escuro', (k, t, T) => { cena(() => { camera(1.04, 560, 1150); indo(T, k * .75); noite('#9A9AD0', .7); brilho(900, 1000, 600, '255,196,110', .35); }); poeirinha(T, 18); vinhetaF(.55); });
 
 P(67, 0, 'zoom', (k, t, T) => { cena(() => {
-  camera(lerp(1.0, 1.2, eio(k)), 540, 860);
-  ceu(['#2A1F4A', '#6A4262']); brilho(880, 500, 800, '255,196,110', .6);
-  close('pai', 'feliz', 2.0, 730, 560, { T: T * .6, cabecaGira: -.1 });
-  close('lucas', k > .45 && k < .52 ? 'sonhando' : 'neutro', 2.7, 410, 1020, { T, cabecaGira: -.14 });
-}); vagalumes(12, T, 540, 900, 1000, 1100, .55); vinhetaF(.5); });
-
-// surpresa no fim: os dois relógios guardados na gaveta da avó
+  camera(lerp(1.22, .9, eio(k)), 540, 1080);
+  const J = casaFora(T, true, { luz: [true, false, false] });
+  cachorro(760, 1830, .9, T, 'dorme', -1);
+  escuridao(.62, [[J[0].x + 95, J[0].y + 115, 560, 1], [860, 300, 300, .5]]);
+}); vagalumes(12, T, 540, 1300, 1000, 500, .6); planta(30, 2000, 1.3); vinhetaF(.5); });
 P(68, 0, 'escuro', (k, t, T) => { cena(() => {
   camera(lerp(1.12, 1.26, k), 540, 1150);
   const v = back(seg(k, .22, .5));
@@ -845,5 +786,6 @@ P(68, 0, 'escuro', (k, t, T) => { cena(() => {
 
 const NOMES = ['lucas-neutro', 'lucas-surpreso', 'lucas-preocupado', 'lucas-sonhando', 'lucas-feliz', 'lucas-triste', 'lucas-chorando', 'lucas-bravo', 'lucas-umolho', 'lucas-costas'];
 for (const q of ['pai', 'pai-crianca', 'mae', 'avo', 'avo-jovem', 'bia']) for (const e of ['neutro', 'feliz', 'surpreso', 'preocupado', 'fechado', 'emocionado', 'triste', 'chorando', 'costas']) NOMES.push(q + '-' + e);
-for (const q of ['homem', 'mulher']) for (const e of ['preocupado', 'fechado']) NOMES.push(q + '-' + e);
+for (const q of ['homem', 'mulher', 'ze', 'irma']) for (const e of ['neutro', 'preocupado', 'surpreso', 'fechado']) NOMES.push(q + '-' + e);
+for (const q of ['k6', 'k7', 'k9']) for (const e of ['neutro', 'feliz', 'surpreso', 'preocupado', 'triste']) NOMES.push(q + '-' + e);
 iniciar('../render/ep03-o-relogio/tempos.json', NOMES);

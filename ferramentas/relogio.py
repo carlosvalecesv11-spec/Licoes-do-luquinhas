@@ -22,24 +22,24 @@ FALAS = [
     ("Na segunda de manhã, o meu relógio mostrou seis dias.", .35), ("Minha mãe deixou o copo cair.", .35),
     ("Meu pai olhou, olhou de novo, e saiu sem tomar café.", .35), ("Perguntei se eu ia morrer.", .35),
     ("“Não, filho. Não é você.”", .45), ("Se não era eu… era quem?", .55),
-    ("Meu pai ficou estranho. Faltou no trabalho.", .15), ("Me ensinou a amarrar a bota.", .1), ("Me ensinou a fritar ovo.", .15),
+    ("Meu pai ficou estranho.", .15), ("Me ensinou a amarrar a bota.", .1), ("Me ensinou a fritar ovo.", .15),
     ("Parecia alguém deixando instrução.", .45), ("Na quinta, abri a gaveta dele.", .25),
-    ("Tinha um papel de hospital: o nome dele, cirurgia, e uma data.", .2), ("O dia depois do meu zero.", .6),
+    ("Tinha um papel do hospital: cirurgia, e uma data.", .2), ("O dia depois do meu zero.", .6),
     ("Tentei parar o relógio.", .1), ("Bati com a colher.", .15), ("Botei no congelador, com o braço junto.", .2),
     ("Enrolei com fita.", .15), ("Ele só continuava.", .5), ("Então eu decidi: se eu não dormisse, ele não zerava.", .35),
-    ("No domingo à noite, fiquei do lado do meu pai no sofá, de olho bem aberto.", .15), ("Faltavam dez minutos.", .35),
+    ("No domingo à noite, fiquei no sofá com meu pai, de olho bem aberto.", .15), ("Faltavam dez minutos.", .35),
     ("Ele me contava de quando eu cabia num braço só.", .25), ("A voz dele foi ficando longe.", 1.1),
     ("Quando abri o olho, era de manhã.", .35), ("Eu tava na minha cama.", .4), ("E o relógio marcava zero.", 1.1),
     ("Corri pro quarto dele.", .1), ("Cama arrumada. Banheiro vazio.", .15), ("Gritei “pai” até a garganta doer.", .6),
-    ("“Na cozinha.”", .45), ("Ele tava sentado, com uma bolsa no colo, pronto pro hospital.", .25), ("Agarrei a perna dele e não soltei.", .3),
-    ("Ele tentou me levantar. Parou no meio, fez uma careta e me pôs no chão.", .4), ("O médico ia operar as costas dele.", .15),
+    ("“Na cozinha.”", .45), ("Ele tava sentado, de bolsa no colo, pronto pro hospital.", .25), ("Agarrei a perna dele e não soltei.", .3),
+    ("Ele tentou me levantar, fez uma careta e me pôs no chão.", .4), ("O médico ia operar as costas dele.", .15),
     ("Depois disso, nunca mais podia pegar peso.", .45), ("“Então o que acabou, pai?”", .5), ("Ele olhou pro meu pulso.", .45),
     ("“Ontem. Quando eu te levei pra cama.”", .8), ("Foi a última vez que meu pai me carregou no colo.", .25), ("E eu tava dormindo.", 1.1),
     ("Chorei tanto que minha avó veio ver.", .3), ("Abriu a gaveta dela e tirou um relógio pequenininho, de criança.", .45),
     ("“É do seu pai.”", .4), ("Parado no zero há trinta anos.", .6), ("“Foi a última vez que aguentei ele no colo.", .2),
-    ("Eu tava com pressa. Botei ele no chão no meio da rua e mandei andar.”", .6), ("Meu pai não sabia. Ficou olhando pra ela.", .4),
-    ("Depois sentou no chão e deitou a cabeça no colo da minha avó.", .35), ("Daquele tamanho.", 1.1),
-    ("A cirurgia deu certo.", .3), ("Na noite em que ele voltou, deitei no sofá e fechei o olho, por costume.", .25),
+    ("Eu tava com pressa. Botei ele no chão e mandei andar.”", .6), ("Meu pai não sabia.", .4),
+    ("Depois deitou a cabeça no colo dela.", .35), ("Daquele tamanho.", 1.1),
+    ("A cirurgia deu certo.", .3), ("Quando ele voltou, deitei no sofá e fechei o olho, por costume.", .25),
     ("Ouvi ele parar do meu lado, sem poder fazer nada.", .55), ("Aí levantei, peguei a mão dele,", .15),
     ("e a gente foi andando até o quarto. Bem devagar.", .6), ("Dessa vez, eu prestei atenção.", 1.0),
 ]
@@ -121,7 +121,10 @@ def audio():
     INI = [0 if i == 0 else tempos[f]["ini"] + (tempos[f]["fim"] - tempos[f]["ini"]) * fr - (.1 if fr == 0 else 0) for i, (f, fr, _) in enumerate(PL)]
     def S(f, n=0, k=0.0):
         """instante k (0–1) do n-ésimo plano da fala f"""
-        i = [j for j, p in enumerate(PL) if p[0] == f][n]
+        L = [j for j, p in enumerate(PL) if p[0] == f]
+        if not L:  # fala sem plano próprio: usa o tempo da própria fala
+            return tempos[f]["ini"] + k * (tempos[f]["fim"] - tempos[f]["ini"])
+        i = L[min(n, len(L) - 1)]
         fim = INI[i + 1] if i + 1 < len(INI) else total
         return INI[i] + k * (fim - INI[i])
     def dur(f, n=0): return S(f, n, 1) - S(f, n)
@@ -147,7 +150,7 @@ def audio():
     poe(S(1, 0, .52), boom(1.1), .9); poe(S(1, 0, .52), sino(220, 2), .3)
     for i in range(5): poe(S(2, 0, .1 + i * .18), toc(), .45)
     for i in range(4): poe(S(3, 0, i * .14), pop(), .55)
-    for i in range(6): poe(S(3, 1, i * .07), pop(), .25)
+    for i in range(6): poe(S(3, 0, .6 + i * .07), pop(), .25)
     for q in np.arange(S(4), S(4, 0, 1), 1.0): poe(q, tique(1200), .4)
     for i in range(3): poe(S(5, 0, .2 + i * .3), sino(1900, .2), .12)
     poe(S(6, 1), boom(), .45); poe(S(6, 1, .1), tique(), .6)

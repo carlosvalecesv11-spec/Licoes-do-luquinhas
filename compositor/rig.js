@@ -17,6 +17,8 @@ Object.assign(CORPOS, {
   bia:  { pele: '#8E5A3B', camisa: '#8EE3C8', calca: '#8DB6EC', tenis: '#F7F4EE', acento: '#F29BB8', perna: 176, tronco: 186, tw: 188, braco: [100, 94], rb: [32, 23], rp: 30, hk: 1.0, bermuda: true },
   'pai-crianca': { pele: '#C98B62', camisa: '#5B8FD9', calca: '#5C5A6E', tenis: '#7A4E36', acento: '#A06A48', perna: 150, tronco: 170, tw: 180, braco: [94, 90], rb: [32, 23], rp: 30, hk: 1.0, bermuda: true },
 });
+for (const [n, pele, camisa, calca, acento] of [['k6', '#C98B62', '#F39A4A', '#7CC48A', '#5B8FD9'], ['k7', '#7A4A30', '#B49BE0', '#8DB6EC', '#F29BB8'], ['k9', '#F2CDB0', '#7CC48A', '#F29BB8', '#B49BE0']])
+  CORPOS[n] = Object.assign({}, CORPOS.bia, { pele, camisa, calca, acento });
 CORPOS['avo-jovem'] = Object.assign({}, CORPOS.avo, { camisa: '#6FAE8E', perna: 255, tronco: 245, manga: false });
 
 const mistura = (cor, alvo, f) => {

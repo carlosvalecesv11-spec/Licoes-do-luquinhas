@@ -10,7 +10,6 @@ function alvo(quem, p, i, wx, wy) {
   return [(wx - p.x) / s * (p.vira ? -1 : 1) - ox, (wy - p.y) / s - oy];
 }
 function mao(x, y, r, cor) { g.fillStyle = cor; g.strokeStyle = OL; g.lineWidth = 8; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.stroke(); }
-const piscada = (T, cab, f = 0) => ((T + f) % 3.1) < .12 ? 'fechado' : cab;
 function lagrima(x, y, T, f = 0, r = 1) {
   const k = (T * 1.1 + f) % 1;
   g.save(); g.translate(x, y + k * 150 * r); g.globalAlpha = 1 - k * k; g.fillStyle = '#BFE3FF'; g.strokeStyle = OL; g.lineWidth = 5 * r;

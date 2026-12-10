@@ -38,7 +38,7 @@ ELENCO = {
                       tenis="#9B7BC8", tenis_cor="#F7F4EE", meia=None),
     "mae": dict(corpo="adulta", pele="#D9A27C", cabelo="#2A1E19", estilo="rabo", enfeite="#F2907E", iris="#4A2E1C", cilios=True,
                 roupa="camiseta", camisa="#F2907E", baixo="calca", calca="#4E6FA8", tenis="#F7F4EE", tenis_cor="#F2907E"),
-    "pai": dict(corpo="adulto", pele="#C98B62", cabelo="#2A1E19", estilo="curto", iris="#4A2E1C", barba=True,
+    "pai": dict(corpo="adulto", pele="#C98B62", cabelo="#2A1E19", estilo="curto", iris="#4A2E1C", barba=True, oculos=True,
                 roupa="camiseta", camisa="#5B8FD9", baixo="calca", calca="#5C5A6E", tenis="#7A4E36", tenis_cor="#A06A48"),
     "pai-crianca": dict(corpo="crianca", pele="#C98B62", cabelo="#2A1E19", estilo="curto", iris="#4A2E1C",
                         roupa="camiseta", camisa="#5B8FD9", baixo="bermuda", calca="#5C5A6E", tenis="#7A4E36", tenis_cor="#A06A48"),

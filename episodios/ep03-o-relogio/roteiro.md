@@ -36,7 +36,7 @@ Se não era eu... era quem?
 
 *Na tela: bota, frigideira, papel do hospital na gaveta, colher no relógio, braço no congelador, fita. Número de dias caindo a cada corte. Noite no sofá.*
 
-Meu pai ficou estranho. Faltou no trabalho. Me ensinou a amarrar a bota. Me ensinou a fritar ovo. Parecia alguém deixando instrução.
+Meu pai ficou estranho. Me ensinou a amarrar a bota. Me ensinou a fritar ovo. Parecia alguém deixando instrução.
 
 Na quinta, abri a gaveta dele. Tinha um papel de hospital: o nome dele, "cirurgia" e uma data. O dia depois do meu zero.
 
@@ -44,7 +44,7 @@ Tentei parar o relógio. Bati com a colher. Botei no congelador, com o braço ju
 
 Então eu decidi: se eu não dormisse, ele não zerava.
 
-No domingo à noite, fiquei do lado do meu pai no sofá, de olho bem aberto. Faltavam dez minutos. Ele me contava de quando eu cabia num braço só. A voz dele foi ficando longe.
+No domingo à noite, fiquei no sofá com meu pai, de olho bem aberto. Faltavam dez minutos. Ele me contava de quando eu cabia num braço só. A voz dele foi ficando longe.
 
 ## 5. Zero
 
@@ -60,7 +60,7 @@ Corri pro quarto dele. Cama arrumada. Banheiro vazio. Gritei "pai" até a gargan
 
 "Na cozinha."
 
-Ele tava sentado, com uma bolsa no colo, pronto pro hospital. Agarrei a perna dele e não soltei. Ele tentou me levantar. Parou no meio, fez uma careta e me pôs no chão.
+Ele tava sentado, de bolsa no colo, pronto pro hospital. Agarrei a perna dele e não soltei. Ele tentou me levantar, fez uma careta e me pôs no chão.
 
 O médico ia operar as costas dele. Depois disso, nunca mais podia pegar peso.
 
@@ -78,15 +78,15 @@ Chorei tanto que minha avó veio ver. Abriu a gaveta dela e tirou um relógio pe
 
 "É do seu pai." Parado no zero há trinta anos.
 
-"Foi a última vez que aguentei ele no colo. Eu tava com pressa. Botei ele no chão no meio da rua e mandei andar."
+"Foi a última vez que aguentei ele no colo. Eu tava com pressa. Botei ele no chão e mandei andar."
 
-Meu pai não sabia. Ficou olhando pra ela. Depois sentou no chão e deitou a cabeça no colo da minha avó. Daquele tamanho.
+Meu pai não sabia. Depois deitou a cabeça no colo dela. Daquele tamanho.
 
 ## 8. O final
 
 *Na tela: noite, sofá, pés do pai parando do lado; mão pequena na mão grande; os dois de costas indo pro quarto.*
 
-A cirurgia deu certo. Na noite em que ele voltou, deitei no sofá e fechei o olho, por costume. Ouvi ele parar do meu lado, sem poder fazer nada.
+A cirurgia deu certo. Quando ele voltou, deitei no sofá e fechei o olho, por costume. Ouvi ele parar do meu lado, sem poder fazer nada.
 
 Aí levantei, peguei a mão dele, e a gente foi andando até o quarto. Bem devagar.
 
